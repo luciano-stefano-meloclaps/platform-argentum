@@ -1,6 +1,6 @@
 ---
 name: revision-de-ui
-description: "Revisa código de interfaz contra las Web Interface Guidelines: accesibilidad, foco, formularios, animación, tipografía, imágenes, gestos táctiles, áreas seguras, `theme-color` e hidratación (el modo oscuro se activa al cerrar la migración del ADR 0032). Usala al revisar una pantalla, un componente, o cuando se pida auditar accesibilidad o UX."
+description: "Revisa código de interfaz contra las Web Interface Guidelines: accesibilidad, foco, formularios, animación, tipografía, imágenes, gestos táctiles, áreas seguras, `theme-color` e hidratación (el modo oscuro se activa al cerrar la migración del ADR 0033). Usala al revisar una pantalla, un componente, o cuando se pida auditar accesibilidad o UX."
 argument-hint: <archivo-o-patrón>
 allowed-tools: Read Glob Grep
 ---
@@ -26,7 +26,7 @@ adelante** (ADR 0012), con una prosa épica de registro alto. La versión para
 chicos más chicos está **pospuesta, no cancelada** — ver
 `docs/decisiones-pendientes.md`. Eso no afloja ningún piso de accesibilidad:
 este producto se usa en pantallas baratas, de brillo bajo y a veces al sol
-(ADR 0032), y una prosa épica —más larga y más densa que una llana— se
+(ADR 0033), y una prosa épica —más larga y más densa que una llana— se
 sostiene mejor con ese piso, no peor. Cuando haya que ordenar los hallazgos,
 estas categorías van primero:
 
@@ -47,8 +47,8 @@ excepciones se anotan acá. Estas reglas no se reportan:
   inglés; el español se escribe en mayúscula de oración.
 - **[no aplica todavía]** `color-scheme: dark` y el `background-color` explícito
   del `<select>` nativo, en *Dark Mode & Theming*: el modo oscuro es parte del
-  sistema (ADR 0032), pero se activa recién cuando migren todas las pantallas
-  (`identidad-argentum`, §7). Ese ticket borra esta excepción.
+  sistema (ADR 0033), pero se activa recién cuando migren todas las pantallas
+  (`identidad-argentum`, §8). Ese ticket borra esta excepción.
   `<meta name="theme-color">` sí aplica, contra el fondo claro de la página.
 
 ## Precedencia

@@ -25,7 +25,7 @@ _Evitar_: item, registro, elemento, artículo, contenido
 **Tipo**:
 La clase a la que pertenece una entidad y que determina qué campos tiene. El
 conjunto de tipos no está cerrado: agregar uno es una operación barata y
-esperada.
+esperada. El lector no lo ve: lo que ve es el **capítulo**.
 _Evitar_: categoría, clase, modelo, colección
 
 **Descriptor**:
@@ -50,7 +50,7 @@ _Evitar_: atributos, propiedades, payload, campos extra
 
 **Ficha**:
 La página que muestra una entidad completa a un lector. Es el destino: a ella
-llevan la lámina y el listado de una sala. Nombra solo la página; el archivo de
+llevan la lámina y el listado del catálogo. Nombra solo la página; el archivo de
 contenido que la alimenta es la **ficha curada**.
 _Evitar_: detalle, página de detalle, perfil, vista
 
@@ -70,16 +70,15 @@ El escenario nunca se funde dentro de la semblanza (ADR 0012). Su voz la rige la
 skill `voz-narrativa`.
 _Evitar_: introducción, biografía, descripción, bajada
 
-**Sala**:
-Cada uno de los agrupamientos fijos del catálogo, uno por tipo de entidad. Es la
-unidad de navegación de la portada: el lector entra a una sala y encuentra las
-entidades de ese tipo. No hay entidad fuera de una sala, y no hay sala sin un
-tipo que la nombre. La relación es de una vía: una sala puede existir antes de
-que su tipo tenga **descriptor** (tipo previsto, sala vacía, con conteo cero),
-pero un tipo sin descriptor no existe todavía para el sistema —lo define el
-**registro de descriptores**— y no puede tener entidades. La sala no agrega un
-tipo: lo anuncia.
-_Evitar_: categoría, sección, colección
+**Capítulo**:
+Cada uno de los cinco agrupamientos fijos del catálogo, por tema y siempre en
+este orden: **Historia**, **Geografía**, **Arquitectura**, **Cultura** y
+**Próceres**. Es como el lector recorre el catálogo, y cada uno tiene su color y
+su ícono. No es el **tipo**: el tipo dice qué campos tiene una entidad; el
+capítulo, bajo qué tema se la encuentra. Cada tipo pertenece a un solo capítulo,
+así que ninguna entidad queda afuera ni está en dos. Un capítulo puede reunir
+varios tipos, o ninguno todavía: entonces está vacío y lo dice (ADR 0034).
+_Evitar_: sala, categoría, sección, colección, lección
 
 **Lámina**:
 La presentación destacada de una entidad en la vidriera de la portada: una pieza
@@ -169,7 +168,7 @@ de metales en orden ascendente: **Hierro**, **Cobre**, **Plata**, **Oro** y
 **Litio**. Sus umbrales de puntos se definen en la etapa de progreso (ADR 0031).
 **No se sube ni se baja, y no se compite con nadie.** Es una función pura del
 total de puntos: no se guarda, se calcula al leer. Los nombres vienen de la
-identidad visual (ADR 0032); los umbrales son un número de producto y se pueden
+identidad visual (ADR 0033); los umbrales son un número de producto y se pueden
 mover sin ADR.
 _Evitar_: nivel, rango, ranking, emblema, medalla, insignia, bronce
 

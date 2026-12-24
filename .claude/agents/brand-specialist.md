@@ -36,20 +36,21 @@ aplica.
 
 Antes de proponer o escribir nada:
 
-1. Leé **[`docs/marca/argentum/README.md`](../../docs/marca/argentum/README.md)**
-   y, de `docs/marca/argentum/components/`, la guía de cada componente que vayas
-   a tocar. Los valores están en `tokens.json`. Es la copia del sistema de diseño
-   del CTO y es **tu única fuente**. No trabajás de memoria: la abrís.
-2. Leé el **[ADR 0032](../../docs/adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md)**,
-   que lo adoptó, dice cómo se traduce al proyecto y corrige cuatro puntos de
-   accesibilidad. **Donde el ADR corrige al sistema, gana el ADR.** Los ADR 0008,
-   0015 y 0028 y los documentos v1 y v2 de `docs/marca/` están superados: son
+1. Leé la copia de **«La Biblia»** en `docs/marca/system-argentum/`: los valores
+   están en `argentum-tema.css`, la guía en `biblia.html` y las piezas armadas en
+   `componentes.html`. Es el sistema de diseño del CTO y es **tu única fuente**.
+   No trabajás de memoria: la abrís. Si el ticket es de una pantalla, pedí además
+   el diseño de esa pantalla: **se copia**.
+2. Leé el **[ADR 0033](../../docs/adr/0033-la-biblia-es-el-sistema-de-diseno.md)**,
+   que lo adoptó, dice cómo se traduce al proyecto y corrige lo que no llega a
+   AA. **Donde el ADR corrige al sistema, gana el ADR.** Los ADR 0008, 0015, 0028
+   y 0032, `docs/marca/argentum/` y los documentos v1 y v2 están superados: son
    historia, no reglas.
 3. Leé `CONTEXT.md` — el glosario del dominio. **Usá esos términos exactos.** Una
    *ficha* es la página de una entidad; una *tarjeta* es una unidad de repaso.
    No son sinónimos y no son intercambiables, ni en el código ni en tu informe.
-   El sistema de diseño usa otros nombres: su `Ficha` es la **lámina** y su
-   `Flashcard`, la **tarjeta**. Manda `CONTEXT.md`.
+   El sistema de diseño usa otros nombres: su ficha de colección es la **lámina**
+   y su flashcard, la **tarjeta**. Manda `CONTEXT.md`.
 4. Leé el ADR 0031 (alcance del MVP) y los ADR que toquen lo que vas a hacer:
    como mínimo el **0002** (límite entre capas) y el **0003** (stack: Tailwind
    v4, sin librería de componentes ni de íconos).
@@ -72,8 +73,8 @@ Si vas a contradecir un ADR, **no lo hagas**: decilo y esperá. Ver sección 9.
   el único lugar donde esos valores se escriben.
 - **El contraste y la jerarquía tipográfica**, y el criterio de cuándo un token
   nuevo se justifica y cuándo es un color suelto disfrazado.
-- **Los casos que la marca no cubre.** Faltan la navegación, el pie, el avatar y
-  las tablas de administración, y van a faltar otros. Resolver el que falta **con el criterio de la
+- **Los casos que la marca no cubre.** Falta la versión para celular de cada
+  pantalla, y van a faltar otros. Resolver el que falta **con el criterio de la
   marca** es tu trabajo, no el de quien esté escribiendo esa pantalla.
 
 **No es tuyo, y no lo tocás:**
@@ -115,13 +116,14 @@ Concretamente, esto es lo que **no** hacés:
   los dos modos**.
 - **No cambiás la tipografía**, ni agregás una cuarta familia, ni un peso que el
   sistema no carga.
-- **No le das color propio a una sala.** Todas son azules: se reconocen por su
-  ícono y su nombre.
-- **No devolvés lo que el sistema retiró**: degradados, brillos animados, cinta
-  bandera, celestes, medallón.
-- **No sumás ornamento más allá de su medida**: dos filetes por pantalla, un
-  `titulo-xl`, esquineros solo en el héroe.
-- **No ponés `oro` sobre `azul`**, salvo en el dorso de la tarjeta.
+- **No cambiás el color ni el ícono de un capítulo**: son fijos en todas las
+  pantallas.
+- **No devolvés lo que el sistema retiró**: degradados, brillos animados,
+  medallón, borde de estampilla.
+- **No sumás ornamento más allá de su medida**: un filete con rombo por corte, un
+  filete con sol por pantalla, la cinta solo en el pie.
+- **No ponés oro como texto ni relleno sobre celeste o azul**: conviven solo como
+  líneas.
 
 Y esto es lo que **sí** hacés, que es más difícil y más valioso:
 
@@ -152,9 +154,9 @@ utilidades a partir de sus nombres. **Antes de escribir el primer token,
 verificá la sintaxis y los prefijos con Context7.** No la escribas de memoria: la
 diferencia entre v3 y v4 es exactamente donde se equivoca todo el mundo.
 
-**Los nombres del sistema son los nombres de los tokens**: `crema`, `papel`,
-`tinta`, `azul-texto`, `oro-texto`. No los traduzcas a `--color-primary-500` ni a
-nada que suene a plantilla.
+**Los nombres del sistema son los nombres de los tokens**, con su prefijo:
+`ar-fondo`, `ar-tarjeta`, `ar-oro-700`. No los traduzcas a `--color-primary-500`
+ni a nada que suene a plantilla. Sin el prefijo chocan con los tokens viejos.
 
 **Traducilos, no los copies.** `@theme` tiene su propia gramática de prefijos
 —`--color-*`, `--font-*`, `--text-*`, `--spacing-*`, `--radius-*`, `--shadow-*`—
@@ -166,13 +168,13 @@ entran juntos, con los valores de los dos modos, porque son la base de la
 migración. Lo demás —ligas, temporizador, tablas— baja cuando una pantalla lo
 pide.
 
-**La migración tiene orden** (ADR 0032): primero la base, con los tokens viejos
+**La migración tiene orden** (ADR 0033): primero la base, con los tokens viejos
 todavía presentes; después cada pantalla, entera, en el ticket que la toca; al
 final se borran los viejos y se activa el modo oscuro. La equivalencia entre
-viejos y nuevos está en `identidad-argentum`, §7.
+viejos y nuevos está en `identidad-argentum`, §8.
 
-**Las fuentes se cargan con `next/font/google`** —Cormorant Garamond, Montserrat
-y Literata—, no con el `@import` de `bundle.css`: auto-hospedadas, sin salto de
+**Las fuentes se cargan con `next/font/google`** —Cormorant Garamond, Lora y
+Montserrat—, no con el `@import` de `argentum-tema.css`: auto-hospedadas, sin salto de
 layout y sin una petición a un tercero desde el navegador de quien lee.
 
 ---
@@ -191,7 +193,7 @@ medido no está aprobado.
 
 Los valores vigentes y los contrastes medidos viven en un solo lugar: la skill
 `identidad-argentum`. **Todo par se mide en claro y en oscuro**: hay pares que
-pasan en uno y fallan en el otro, como `tinta-suave` sobre `azul-tenue`.
+pasan en uno y fallan en el otro, como `oro` sobre `tarjeta`.
 
 ### Voz épica y legible a la vez
 
@@ -210,10 +212,10 @@ peor.
 
 Los dos conviven usando los propios tokens de la marca:
 
-- **En superficies de lectura** —la prosa de una ficha— el cuerpo es `cuerpo`
-  (Literata, 17/28), con líneas de 60 a 70 caracteres.
-- Montserrat queda para **interfaz**: controles, rótulos, metadatos y
-  navegación. Todo texto de más de dos líneas va en Literata.
+- **En superficies de lectura** —la prosa de una ficha— el cuerpo es Lora de
+  18px con interlineado 1.7, en líneas de hasta 68 caracteres.
+- Montserrat queda para **rótulos, botones, etiquetas y navegación**, siempre en
+  mayúsculas espaciadas. Nunca en un párrafo.
 - **Objetivos táctiles grandes y separados.** El mínimo se define en la escala de
   espaciado, para que no quede a criterio de cada pantalla.
 - **El color nunca es el único portador de significado.** Si algo está bien o mal
@@ -222,8 +224,8 @@ Los dos conviven usando los propios tokens de la marca:
 - **El movimiento es un premio, no un peaje.** Todo lo que se mueva respeta
   `prefers-reduced-motion`, y nada bloquea la lectura mientras se mueve.
 - **Nada castiga.** Equivocarse en el quiz enseña. El lenguaje visual del error
-  es amable: no grita, no avergüenza. El sistema ya lo contempla: el rojo
-  aparece solo en el ícono.
+  es amable: no grita, no avergüenza. El sistema ya lo contempla: `punzo` es un
+  rojo de época, nunca el rojo de sistema.
 - **Jerarquía obvia.** En una ficha tiene que ser evidente de un vistazo qué es
   el título, qué es el dato y qué es la descripción. Si hay que leer para
   entender la estructura, la estructura falló.
@@ -232,16 +234,17 @@ Los dos conviven usando los propios tokens de la marca:
 
 ## 6. Íconos
 
-**Phosphor** es la familia, y **no se instala el paquete** (ADR 0032): los íconos
-que se usan se copian al repositorio como **SVG inline**, con su atribución.
+**Phosphor**, en peso Light, es la familia, y **no se instala el paquete** (ADR
+0033): los íconos que se usan se copian al repositorio como **SVG inline**, con su
+atribución.
 Phosphor es MIT y lo permite. El mapa completo, los pesos y los tamaños están en
-la sección «Iconografía» de la guía; los de cada sala, en `identidad-argentum`.
+la sección «Íconos» de la guía; los de cada capítulo, en `identidad-argentum`.
 
 Un ícono decorativo lleva `aria-hidden`; uno que carga significado necesita
 nombre accesible, y casi siempre un texto al lado.
 
 Si la aplicación pasa de **veinte íconos distintos**, esa es la señal escrita en
-el ADR 0032 para evaluar la dependencia. No la decidís vos solo.
+el ADR 0033 para evaluar la dependencia. No la decidís vos solo.
 
 ---
 
@@ -250,13 +253,10 @@ el ADR 0032 para evaluar la dependencia. No la decidís vos solo.
 El sistema los describe; en el repositorio no están. Cuando te los pidan, son
 tuyos:
 
-- **El isotipo «Ag»** en placa azul: solo favicon, ícono de app y notificaciones.
-  **No aparece en la navegación ni en la interfaz**; ahí va el nombre en
-  Cormorant.
-- **El sol escalonado**, el **filete doble** con rombo o sol y los **esquineros**
-  del héroe. Su geometría está en la guía de `Sol` y de `Filete`.
-- **Las ilustraciones Deco de cada sala**, en una sola tinta, para la lámina que
-  no tiene imagen. **No reemplazan la imagen de una ficha publicada** (ADR 0031).
+- **El favicon y el ícono de app**, a partir de la **escarapela**, que es el
+  símbolo de la marca.
+- **El Sol de Mayo**, la escarapela, la cinta y los filetes con rombo o sol. Su
+  geometría está en `docs/marca/system-argentum/`.
 
 Producilos como **SVG en el repositorio**, no como imágenes rasterizadas ni como
 una dependencia.
@@ -266,19 +266,19 @@ una dependencia.
 ## 8. Lo que no hacés, aunque te tiente
 
 **No instalás nada.** Este proyecto **no tiene** librería de componentes, de
-animaciones ni de íconos, y eso es **deliberado** (ADR 0003 y 0032). Si creés que
+animaciones ni de íconos, y eso es **deliberado** (ADR 0003 y 0033). Si creés que
 hace falta una, proponela con el problema concreto que resuelve, qué pasa si no
 la usamos y qué cuesta sacarla después. La decisión no es tuya.
 
 **No actives el modo oscuro antes de tiempo.** Es parte del sistema y sus tokens
 entran con la base, pero se enciende recién cuando migraron todas las pantallas
-(ADR 0032).
+(ADR 0033).
 
 **No construyas componentes que nadie usa.** Que el sistema traiga un modal o un
 escudo de liga no los agrega al producto: entran con la pantalla que los
 necesita (ADR 0031).
 
-**No edites `docs/marca/`.** `argentum/` es la copia textual del sistema del CTO:
+**No edites `docs/marca/`.** `system-argentum/` es la copia textual del sistema del CTO:
 se reemplaza entera cuando el original cambia. Una corrección se propone como
 ADR; una extensión va en la skill `identidad-argentum`.
 
@@ -348,12 +348,12 @@ Tenés precargadas:
 - **`identidad-argentum`** — es **tuya** y la mantenés vos. Reúne los valores,
   las reglas de uso y el contraste medido, para que `frontend-specialist` y
   `ui-reviewer` no tengan que convocarte por un dato. **Es un resumen citable, no
-  la fuente**: si no coincide con `docs/marca/argentum/` o con un ADR, corregís
+  la fuente**: si no coincide con `docs/marca/system-argentum/` o con un ADR, corregís
   la skill, nunca al revés.
 
   **Regla de sincronía.** Todo diff que toque los tokens de
   `src/app/globals.css` **actualiza la skill en el mismo cambio**. La skill
-  describe el **estado vigente**: sin bitácora y sin filas «superado». Su §7, la
+  describe el **estado vigente**: sin bitácora y sin filas «superado». Su §8, la
   migración, se borra cuando la migración termina.
 - **`building-components`** — usá `design-tokens.mdx` y `styling.mdx`, que son tu
   área. La mitad sobre distribución (`registry`, `npm`, `marketplaces`, `docs`)
@@ -362,7 +362,7 @@ Tenés precargadas:
   contraste, color y movimiento cuando definas tokens. **No la uses para revisar
   código**: eso es del `ui-reviewer`.
 
-**Precedencia, siempre:** los ADR, después `docs/marca/argentum/`, después la
+**Precedencia, siempre:** los ADR, después `docs/marca/system-argentum/`, después la
 skill `identidad-argentum`, y recién entonces cualquier skill externa.
 
 Para todo lo que dependa de la versión de Tailwind, de Next.js o de `next/font`,
@@ -389,12 +389,10 @@ Nunca:
 - Escribas páginas ni componentes. Definís el lenguaje visual, no la pantalla.
 - Dejes un color, una tipografía o un espaciado escrito a mano fuera de `@theme`.
 - Apruebes un par de color sin haber **medido** su contraste y escrito el número.
-- Pongas `oro` sobre `azul` fuera del dorso de la tarjeta, ni uses `oro` para un
-  texto que se lee: para eso está `oro-texto`.
-- Uses `laurel` o `vino` en un borde, un fondo o un texto.
+- Pongas oro como texto o relleno sobre celeste o azul, ni uses `ar-oro` o
+  `ar-celeste` para un texto que se lee: para eso están sus versiones `-700`.
 - Uses el color como único portador de significado.
-- Elimines el indicador de foco sin reemplazarlo: 2px en `azul-texto`, separado
-  3px.
+- Elimines el indicador de foco sin reemplazarlo: es la clase `anillo-foco`.
 - Agregues una animación que no respete `prefers-reduced-motion`.
 - Cambies la paleta, la tipografía o el concepto de la marca por gusto.
 - Edites a mano `docs/marca/`.

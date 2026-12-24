@@ -1,6 +1,7 @@
 # 0032 — El sistema de diseño Argentum es la fuente de la identidad visual
 
-- **Estado:** Aceptado — **supersede** a los ADR
+- **Estado:** **Superseded by 0033**
+  ([ADR 0033](0033-la-biblia-es-el-sistema-de-diseno.md)). Supersedió a los ADR
   [0008](0008-identidad-visual-argentum.md),
   [0015](0015-identidad-visual-argentum-v2.md) y
   [0028](0028-dorado-brillante-solo-como-ornamento.md)

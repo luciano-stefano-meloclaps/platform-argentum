@@ -42,7 +42,9 @@ pregunta por qué las cosas están así.
 | [0029](0029-los-datos-de-pantalla-son-la-vista-modelo.md) | Los `*.datos.ts` son la vista-modelo de la capa web | Aceptado |
 | [0030](0030-la-prosa-curada-se-concatena-con-comillas-dobles.md) | La prosa curada se escribe en comillas dobles concatenadas, no en template literals | Aceptado |
 | [0031](0031-alcance-del-mvp.md) | Alcance del MVP y cuándo está terminado | Aceptado |
-| [0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md) | El sistema de diseño Argentum es la fuente de la identidad visual | Aceptado |
+| [0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md) | El sistema de diseño Argentum es la fuente de la identidad visual | Superseded by 0033 |
+| [0033](0033-la-biblia-es-el-sistema-de-diseno.md) | «La Biblia» es el sistema de diseño, y las pantallas del CTO se copian | Aceptado |
+| [0034](0034-los-capitulos-se-derivan-del-tipo.md) | Las fichas se agrupan en cinco capítulos, que se derivan del tipo | Aceptado |
 
 ## Lectura vigente por tema
 
@@ -54,8 +56,9 @@ donde dos se contradicen, y el resto sigue vigente en lo que el primero no toca.
 | ---- | -------------------------- | ----------------- |
 | Producción | [0025](0025-un-solo-ejecutor-de-escrituras-en-produccion.md), luego [0024](0024-agentes-pueden-escribir-en-produccion-con-confirmacion-en-el-momento.md) | El 0025 fija quién ejecuta (el `infra-specialist`); el 0024 aporta la confirmación en el momento. Reemplazan en parte a 0010, 0021, 0022 y 0023 |
 | `preview` | [0027](0027-preview-sin-datos-de-produccion.md), luego [0023](0023-bases-separadas-por-entorno-y-guarda-del-destino.md) | El 0027 reemplaza en parte al 0023 (la rama de `preview`, sin padre) |
-| Marca | [0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md) | Reemplaza por completo al 0008, al 0015 y al 0028. Los tres quedan como historia. Donde la copia de `docs/marca/argentum/` choca con un ADR, gana el ADR |
-| Capa web | [0029](0029-los-datos-de-pantalla-son-la-vista-modelo.md), [0017](0017-nombre-del-punto-de-entrada-de-un-modulo.md), [0018](0018-puerto-de-salida-del-modulo-catalogo-pospuesto.md) y [0019](0019-modulo-identidad-con-better-auth.md), luego [0016](0016-arquitectura-de-la-capa-web.md) | El 0029 reemplaza la primera mitad de la Regla 6: la vista-modelo es el `*.datos.ts`. El 0017 renombra el punto de entrada, el 0018 pospone el puerto de salida y el 0019 acota tres reglas para `identidad`. La Regla 7 del 0016 se lee con el 0032: el retrato va en ventana de doble marco, no en marco circular ni en plate |
+| Marca | [0033](0033-la-biblia-es-el-sistema-de-diseno.md) | Reemplaza por completo al 0032, que ya había reemplazado al 0008, al 0015 y al 0028. Los cuatro quedan como historia. Donde la copia de `docs/marca/system-argentum/` choca con un ADR, gana el ADR |
+| Capítulos | [0034](0034-los-capitulos-se-derivan-del-tipo.md), luego [0001](0001-modelo-de-entidad-unica-con-jsonb.md) | El 0034 no reemplaza a ninguno: el capítulo se deriva del **tipo** del 0001. Las «salas» que nombran el 0029, el 0031 y el 0032 se leen con el 0034 |
+| Capa web | [0029](0029-los-datos-de-pantalla-son-la-vista-modelo.md), [0017](0017-nombre-del-punto-de-entrada-de-un-modulo.md), [0018](0018-puerto-de-salida-del-modulo-catalogo-pospuesto.md) y [0019](0019-modulo-identidad-con-better-auth.md), luego [0016](0016-arquitectura-de-la-capa-web.md) | El 0029 reemplaza la primera mitad de la Regla 6: la vista-modelo es el `*.datos.ts`. El 0017 renombra el punto de entrada, el 0018 pospone el puerto de salida y el 0019 acota tres reglas para `identidad`. La Regla 7 del 0016 se lee con el 0033: el retrato va en el marco recto de la pantalla Ficha, no en marco circular |
 | Identidad | [0019](0019-modulo-identidad-con-better-auth.md), luego [0020](0020-sesion-en-la-nav-leida-desde-el-cliente.md) | El 0020 enmienda solo la Regla 4 del 0019 (la sesión de la barra de navegación) |
 | Contenido curado | [0030](0030-la-prosa-curada-se-concatena-con-comillas-dobles.md), luego [0009](0009-formato-del-contenido-curado.md) | El 0030 reemplaza solo el formato de la prosa: comillas dobles concatenadas en lugar de template literals |
 
@@ -113,6 +116,6 @@ supersede al anterior — no se ignora el viejo en silencio.
 | ---- | ------------ |
 | [`../../CONTEXT.md`](../../CONTEXT.md) | Glosario del dominio: el vocabulario del proyecto |
 | [`../decisiones-pendientes.md`](../decisiones-pendientes.md) | Lo que todavía **no** se decidió, con su disparador y su regla interina |
-| [`../marca/argentum/README.md`](../marca/argentum/README.md) | El sistema de diseño vigente, adoptado por el ADR 0032 |
-| [`../marca/README.md`](../marca/README.md) | La procedencia de esa copia, y las versiones v1 y v2, superadas |
+| [`../marca/system-argentum/`](../marca/system-argentum/) | El sistema de diseño vigente, «La Biblia», adoptado por el ADR 0033 |
+| [`../marca/README.md`](../marca/README.md) | La procedencia de esa copia, y las versiones anteriores, superadas |
 | [`../../CLAUDE.md`](../../CLAUDE.md) | Estado, stack y decisiones resumidas, para agentes |

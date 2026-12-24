@@ -107,8 +107,8 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 
 ## 5. Qué entra en `docs/marca/`
 
-> **Actualizada por el ADR 0032 (2026-12-23).** El sistema vigente es la copia de
-> `docs/marca/argentum/`, que se reemplaza entera y no se edita a mano. Lo demás
+> **Actualizada por el ADR 0033 (2026-12-24).** El sistema vigente es la copia de
+> `docs/marca/system-argentum/`, que se reemplaza entera y no se edita a mano. Lo demás
 > sigue igual: las extensiones nuevas van en la skill `identidad-argentum`.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):** los documentos de
@@ -120,7 +120,7 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
     y objetivo táctil del #58 en v2 §6, que se quedan donde están.
 - **Las extensiones nuevas no van ahí.** Un token, un componente o una regla de
   uso que la marca no traía se escribe en la skill `identidad-argentum`, que es
-  la fuente citable de lo vigente.
+  un resumen citable, no la fuente.
 - **Contexto.** Hoy conviven tres capas: el documento de v1, el de v2 y los ADR
   que los corrigen (0008, 0015, 0028). Si además las extensiones nuevas se
   escriben dentro de los documentos, ya no se distingue qué trajo la marca, qué
@@ -132,8 +132,8 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 
 ## 6. El prefijo `cat` de los tokens significa *tipo*, y el `provisorio` se va con su condición
 
-> **Vence con la migración del ADR 0032 (2026-12-23).** Las salas dejan de tener
-> color propio, así que los tokens `cat-*` y `*-provisorio` se borran.
+> **Vence con la migración del ADR 0033 (2026-12-24).** El color pasa a ser del
+> capítulo, así que los tokens `cat-*` y `*-provisorio` se borran.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):**
   - Los tokens `--color-cat-*` conservan el nombre. `cat` es un nombre heredado

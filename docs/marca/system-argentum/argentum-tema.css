@@ -1,0 +1,89 @@
+/* Argentum · única fuente de verdad del sistema de diseño.
+   Regla: ninguna página define variables propias. La guía de uso está en «Argentum Biblia». */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@600&display=swap');
+
+/* 1 · Lo que no cambia con el tema */
+:root{
+--ar-fuente-titulo:"Cormorant Garamond",Georgia,serif;
+--ar-fuente-texto:"Lora",Georgia,serif;
+--ar-fuente-rotulo:"Montserrat",system-ui,sans-serif;
+--ar-fs-s:12px;--ar-fs-m:15px;--ar-fs-l:18px;--ar-fs-xl:22px;--ar-fs-2xl:28px;--ar-fs-3xl:34px;--ar-fs-4xl:44px;
+--ar-fs-display:clamp(44px,5.4vw,80px);--ar-fs-capitulo:clamp(56px,7vw,96px);--ar-fs-lamina:80px;
+--ar-lh-display:1;--ar-lh-titulo:1.15;--ar-lh-texto:1.5;--ar-lh-lectura:1.7;
+--ar-tracking:0.16em;
+--ar-esp-1:4px;--ar-esp-2:8px;--ar-esp-3:12px;--ar-esp-4:16px;--ar-esp-5:24px;--ar-esp-6:32px;--ar-esp-7:48px;--ar-esp-8:72px;
+--ar-radio-s:2px;--ar-radio:4px;--ar-radio-marco:8px;--ar-radio-pill:999px;
+--ar-btn-s:44px;--ar-btn-m:48px;--ar-btn-l:56px;
+--ar-filete-sep:-5px;
+--ar-levante:translateY(-1px);--ar-levante-tarjeta:translateY(-4px);
+--ar-transicion:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+
+/* 2 · Tema claro (por defecto) */
+:root,[data-tema]{
+color-scheme:light;
+--ar-fondo:#f7f6f2;--ar-superficie:#fdfdfb;--ar-tarjeta:#efeee9;--ar-noche:#1a1816;
+--ar-texto:#201f1d;--ar-texto-suave:#5f6266;--ar-crema:#fdfaf3;--ar-sobre-color:var(--ar-crema);
+--ar-linea:#d6d1c6;--ar-velo:rgba(0,0,0,0.6);
+--ar-oro:#b68235;--ar-oro-700:#7d5411;
+--ar-celeste:#5b93c4;--ar-celeste-700:#2f628f;
+--ar-marino:#0f3a64;--ar-vino:#7a3b3f;--ar-violeta:#6b4f8f;--ar-laurel:#3f6b4b;--ar-punzo:#a8342b;--ar-cobre:#8a4b22;
+--ar-sombra:0 20px 40px -24px rgba(32,31,29,0.4);--ar-sombra-modal:0 30px 60px -24px rgba(0,0,0,0.6);
+}
+
+/* 3 · Tema oscuro */
+[data-tema="oscuro"]{
+color-scheme:dark;
+--ar-fondo:#141516;--ar-superficie:#232427;--ar-tarjeta:#232427;--ar-noche:#1b1c1e;
+--ar-texto:#ece4d4;--ar-texto-suave:#a9acb0;--ar-sobre-color:var(--ar-noche);
+--ar-linea:#3f4246;
+--ar-oro-700:#d9ad6a;
+--ar-celeste:#7fb0dc;--ar-celeste-700:#aacdec;
+--ar-marino:#9fc0de;--ar-vino:#d9969a;--ar-violeta:#b8a1da;--ar-laurel:#86b893;--ar-punzo:#e88c83;--ar-cobre:#dba27c;
+--ar-sombra:0 20px 40px -20px rgba(0,0,0,0.7);
+}
+
+/* 4 · Derivados: se calculan solos en los dos temas. Tinte = 14 % del color sobre la superficie. */
+:root,[data-tema]{
+--ar-oro-100:color-mix(in srgb,var(--ar-oro) 14%,var(--ar-superficie));
+--ar-celeste-100:color-mix(in srgb,var(--ar-celeste) 14%,var(--ar-superficie));
+--ar-marino-100:color-mix(in srgb,var(--ar-marino) 14%,var(--ar-superficie));
+--ar-vino-100:color-mix(in srgb,var(--ar-vino) 14%,var(--ar-superficie));
+--ar-violeta-100:color-mix(in srgb,var(--ar-violeta) 14%,var(--ar-superficie));
+--ar-laurel-100:color-mix(in srgb,var(--ar-laurel) 14%,var(--ar-superficie));
+--ar-punzo-100:color-mix(in srgb,var(--ar-punzo) 14%,var(--ar-superficie));
+--ar-cobre-100:color-mix(in srgb,var(--ar-cobre) 14%,var(--ar-superficie));
+--ar-plata-100:color-mix(in srgb,var(--ar-texto-suave) 14%,var(--ar-superficie));
+--ar-filete-oro:color-mix(in srgb,var(--ar-oro) 50%,transparent);
+--ar-filete-oro-tenue:color-mix(in srgb,var(--ar-oro) 20%,transparent);
+--ar-filete-celeste:color-mix(in srgb,var(--ar-celeste) 45%,transparent);
+--ar-filete-propio:color-mix(in srgb,currentColor 35%,transparent);
+}
+
+/* 5 · Base */
+*,*::before,*::after{box-sizing:border-box;font-variant-numeric:lining-nums;}
+body{margin:0;background:var(--ar-fondo);color:var(--ar-texto);font:400 var(--ar-fs-m)/var(--ar-lh-texto) var(--ar-fuente-texto);}
+h1,h2,h3{margin:0;font-family:var(--ar-fuente-titulo);font-weight:400;line-height:var(--ar-lh-titulo);}
+p,figure,blockquote{margin:0;}
+a{color:var(--ar-oro-700);text-underline-offset:3px;}a:hover{color:var(--ar-texto);}
+:focus-visible{outline:2px solid var(--ar-oro)!important;outline-offset:3px!important;}
+::selection{background:var(--ar-filete-oro);}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;}}
+
+/* 6 · Adornos. El color se cambia con «color»; el ancho, con «width». */
+.ar-sol,.ar-sol-chico{display:block;flex-shrink:0;background:currentColor;color:var(--ar-oro);-webkit-mask:url(sol-de-mayo.svg) center/contain no-repeat;mask:url(sol-de-mayo.svg) center/contain no-repeat;width:240px;aspect-ratio:240/90;}
+.ar-sol-chico{-webkit-mask-image:url(sol-de-mayo-chico.svg);mask-image:url(sol-de-mayo-chico.svg);width:100px;aspect-ratio:100/40;}
+.ar-escarapela{display:flex;flex-shrink:0;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:3px solid var(--ar-celeste);outline:1px solid var(--ar-filete-celeste);outline-offset:2px;background:repeating-conic-gradient(var(--ar-filete-celeste) 0deg 2deg,transparent 2deg 12deg);}
+.ar-escarapela::after{content:"";width:36%;height:36%;border-radius:50%;background:var(--ar-celeste);}
+.ar-rombo{width:7px;height:7px;flex-shrink:0;display:inline-block;transform:rotate(45deg);background:currentColor;}
+.ar-raya{width:28px;height:5px;flex-shrink:0;display:inline-block;border:solid currentColor;border-width:1px 0;}
+.ar-filete{height:5px;border:solid var(--ar-filete-oro);border-width:1px 0;}
+.ar-filete-rombo,.ar-filete-sol,.ar-cinta{display:flex;align-items:center;color:var(--ar-celeste);}
+.ar-filete-rombo::before,.ar-filete-rombo::after,.ar-filete-sol::before,.ar-filete-sol::after{content:"";flex:1;min-width:0;height:5px;border:solid currentColor;border-width:1px 0;}
+.ar-filete-sol{align-items:flex-end;}
+.ar-filete-rombo>i{position:relative;flex-shrink:0;width:13px;height:13px;margin:0 30px;transform:rotate(45deg);border:1px solid currentColor;background:linear-gradient(var(--ar-oro),var(--ar-oro)) center/3px 3px no-repeat;}
+.ar-filete-rombo>i::before,.ar-filete-rombo>i::after{content:"";position:absolute;width:5px;height:5px;background:currentColor;top:16px;left:-10px;}
+.ar-filete-rombo>i::after{top:-10px;left:16px;}
+.ar-cinta::before,.ar-cinta::after{content:"";flex:1;min-width:0;height:9px;border:solid currentColor;border-width:3px 0;}
+.ar-cinta>.ar-escarapela{margin:0 var(--ar-esp-4);}
+.ar-marco{position:absolute;inset:12px;border:1px solid var(--ar-filete-oro);outline:1px solid var(--ar-filete-celeste);outline-offset:-7px;border-radius:var(--ar-radio);pointer-events:none;}

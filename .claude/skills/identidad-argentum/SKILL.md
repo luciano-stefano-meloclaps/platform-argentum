@@ -1,6 +1,6 @@
 ---
 name: identidad-argentum
-description: Los tokens y las reglas vigentes de la identidad visual Argentum (ADR 0032) — color en modo claro y oscuro, tipografía, ornamento, componentes, íconos, contraste medido y la equivalencia con los tokens viejos que todavía hay en el código. Usala al escribir o revisar código de interfaz, para no tener que convocar al brand-specialist por un dato.
+description: Los tokens y las reglas vigentes de la identidad visual Argentum (ADR 0033, «La Biblia») — color en modo claro y oscuro, tipografía, filetes y adornos, capítulos, componentes, íconos, contraste medido y la equivalencia con los tokens viejos que todavía hay en el código. Usala al escribir o revisar código de interfaz, para no tener que convocar al brand-specialist por un dato.
 argument-hint: <archivo-o-token>
 allowed-tools: Read Glob Grep
 ---
@@ -11,235 +11,255 @@ Esto es para consultar: los valores ya están decididos y medidos. Dueño:
 `brand-specialist`.
 
 **Precedencia.** ADR
-[0032](../../../docs/adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md) →
-copia del sistema en
-[`docs/marca/argentum/`](../../../docs/marca/argentum/README.md) → esta skill. Si
-esta skill no coincide con las dos primeras, se corrige la skill. Los documentos
-v1 y v2 de `docs/marca/` están superados.
+[0033](../../../docs/adr/0033-la-biblia-es-el-sistema-de-diseno.md) → copia del
+sistema en
+[`docs/marca/system-argentum/`](../../../docs/marca/system-argentum/) → esta
+skill. Dentro de la copia, los valores son los de `argentum-tema.css`, la guía es
+`biblia.html` y las piezas armadas, `componentes.html`.
 
-**El código todavía no migró.** `src/app/globals.css` conserva los tokens
-viejos. Antes de tocar una pantalla leé la §7.
+**Las pantallas del CTO se copian**, aspecto y composición. Son privadas: quien
+toma un ticket de pantalla se las pide a la sesión principal.
+
+**`docs/marca/argentum/` y los documentos v1 y v2 están superados.** El código
+todavía no migró: antes de tocar una pantalla leé la §8.
 
 ---
 
-## 1. Color
+## 1. Los nombres
+
+Cada variable del sistema conserva su nombre en Tailwind, **con el prefijo
+`ar-`**: `--ar-oro-700` es `text-ar-oro-700`. El prefijo no es decorativo: los
+tokens viejos usan `crema`, `celeste-700` y `laurel` con otros valores.
+
+| En el sistema | Clase |
+| --- | --- |
+| `--ar-<color>` | `bg-ar-…`, `text-ar-…`, `border-ar-…` |
+| `--ar-fuente-titulo/texto/rotulo` | `font-ar-titulo`, `font-ar-texto`, `font-ar-rotulo` |
+| `--ar-fs-*` | `text-ar-s`, `text-ar-m` … `text-ar-display`, `text-ar-capitulo`, `text-ar-lamina` |
+| `--ar-radio-s/·/marco/pill` | `rounded-ar-s`, `rounded-ar`, `rounded-ar-marco`, `rounded-ar-pill` |
+| `--ar-sombra`, `--ar-sombra-modal` | `shadow-ar`, `shadow-ar-modal` |
+| `--ar-esp-1` a `-8` | La escala numérica: `1 2 3 4 6 8 12 18` (4 a 72px) |
+| `--ar-btn-s/m/l` | `h-11`, `h-12`, `h-14` (44, 48 y 56px) |
+
+## 2. Color
 
 | Token | Claro | Oscuro | Para qué |
 | --- | --- | --- | --- |
-| `crema` | `#FBF7F0` | `#08101D` | Fondo de página. Nunca blanco puro |
-| `papel` | `#FFFDF8` | `#283D5A` | Tarjetas, diálogos, campos |
-| `crema-honda` | `#F3EADB` | `#0F1A2C` | Bandas alternas, pie, ventana de la lámina |
-| `linea` | `#E3D6BF` | `#405A7A` | Separadores finos. Solo ornamento |
-| `linea-fuerte` | `#8C7B58` | `#8AA3BF` | Borde de campos y controles |
-| `tinta` | `#1B2633` | `#F4ECDC` | Texto principal |
-| `tinta-suave` | `#5A6270` | `#B9C3CF` | Texto secundario y ayudas |
-| `azul` | `#0A3D66` | `#215A92` | **Relleno**: botón primario, dorso de la tarjeta |
-| `on-azul` | `#FBF7F0` | `#FBF7F0` | Texto y ornamento sobre `azul` |
-| `azul-texto` | `#0A3D66` | `#A3D2F2` | **Trazo**: enlaces, bordes, íconos, foco, todas las salas |
-| `azul-tenue` | `#E6EDF3` | `#36587F` | Hover del botón secundario, medalla |
-| `oro` | `#E3BE5C` | `#F0D283` | Ornamento. **Nunca para leer**, salvo en el dorso de la tarjeta |
-| `oro-texto` | `#86651A` | `#ECCA70` | Dorado que se lee: romanos, rótulos, cifras |
-| `on-oro` | `#1B2633` | `#1B2633` | Texto sobre `oro` |
-| `laurel` | `#2F6B45` | `#8FD0A8` | Correcto. **Solo íconos** |
-| `vino` | `#A8322D` | `#F4978C` | Error. **Solo íconos** |
+| `fondo` | `#F7F6F2` | `#141516` | Página y opciones de respuesta |
+| `superficie` | `#FDFDFB` | `#232427` | Modales, formularios y marcos |
+| `tarjeta` | `#EFEEE9` | `#232427` | Fichas del listado, tarjetas, portadas y pie |
+| `noche` | `#1A1816` | `#1B1C1E` | Siempre oscura: dorso de la tarjeta, avisos, retratos |
+| `texto` | `#201F1D` | `#ECE4D4` | Texto principal |
+| `texto-suave` | `#5F6266` | `#A9ACB0` | Bajadas, ayudas y botón neutro |
+| `crema` | `#FDFAF3` | igual | Texto sobre `noche` |
+| `sobre-color` | `#FDFAF3` | `#1B1C1E` | Texto y filete sobre un relleno pleno |
+| `linea` | `#D6D1C6` | `#3F4246` | Divisores y bordes neutros |
+| `velo` | `rgba(0,0,0,.6)` | igual | Detrás de los modales |
+| `oro` | `#B68235` | igual | **Trazos**: marcos, sol, barras de avance |
+| `oro-700` | `#7D5411` | `#D9AD6A` | **Texto** en oro, enlaces y todo hover |
+| `celeste` | `#5B93C4` | `#7FB0DC` | **Trazos**: filetes, cinta, escarapela |
+| `celeste-700` | `#2F628F` | `#AACDEC` | **Texto**: rótulos de sección |
+| `marino` | `#0F3A64` | `#9FC0DE` | Botón primario y secundario. Capítulo Próceres |
+| `vino` | `#7A3B3F` | `#D9969A` | Capítulo Historia |
+| `violeta` | `#6B4F8F` | `#B8A1DA` | Capítulo Arquitectura |
+| `laurel` | `#3F6B4B` | `#86B893` | Capítulo Cultura, y aciertos |
+| `punzo` | `#A8342B` | `#E88C83` | Errores |
+| `cobre` | `#8A4B22` | `#DBA27C` | «En repaso» |
 
-- **Ligas**, solo dentro del escudo: `liga-hierro` `#4A4540`/`#746C63`,
-  `liga-cobre` `#9A5A2B`, `liga-plata` `#5F6B77`, `oro`, `liga-litio`
-  `#2A5A9E`/`#3367AD`. Fuera del MVP (ADR 0031).
-- **Tinte.** El único fondo teñido es `azul-texto` al 7% (13% en hover), con
-  `color-mix`. Lo llevan filtros, etiquetas y opciones del quiz.
-- **Sombra.** Una sola, `sombra-carta`: `0 6px 10px rgba(10,61,102,.18)` en
-  claro y `0 6px 12px rgba(0,0,0,.55)` en oscuro. Para láminas, tarjetas y
-  avisos.
+- **Tintes.** Cada color tiene el suyo, terminado en `-100`: el 14% del color
+  sobre `superficie`. Se calcula solo. Va con borde y texto de su misma familia.
+  `plata-100` sale de `texto-suave`.
+- **Filetes.** `filete-oro` (oro al 50%), `filete-oro-tenue` (20%, el sol de
+  fondo), `filete-celeste` (45%) y `filete-propio` (el color del texto al 35%: el
+  segundo borde de cualquier botón).
+- **Oro y azul no se pisan.** El oro no va como texto ni relleno sobre celeste o
+  azul. Conviven solo como líneas, una al lado de la otra.
+- **Sin degradados.** La profundidad la dan los filetes y las tres superficies.
 
-## 2. Tipografía
+### Capítulos
 
-| Familia | Clase | Pesos | Para qué |
+| Capítulo | Trazo e ícono | Texto | Ícono de Phosphor |
 | --- | --- | --- | --- |
-| Cormorant Garamond | `font-display` | 600, y 500 itálica | Títulos, citas y cifras |
-| Montserrat | `font-ui` | 500, 600, 700 | Controles, navegación, rótulos |
-| Literata | `font-lectura` | 400, 600 | Todo texto de más de dos líneas |
+| I · Historia | `vino` | `vino` | `scroll` |
+| II · Geografía | `celeste-700`; el rombo, `celeste` | `celeste-700` | `mountains` |
+| III · Arquitectura | `violeta` | `violeta` | `buildings` |
+| IV · Cultura | `laurel` | `laurel` | `music-notes` |
+| V · Próceres | `marino` | `marino` | `feather` |
 
-Se cargan con `next/font/google`. Nunca con `@import`.
+Color e ícono son fijos en todas las pantallas, y el nombre va siempre escrito:
+el color nunca es lo único que distingue. El dato vive en `src/app/capitulos.ts`,
+y qué hace cada pantalla con un capítulo vacío lo dice el ADR 0034.
 
-| Estilo | Tamaño/línea y peso | Dónde |
+## 3. Tipografía
+
+| Familia | Clase | Pesos | Oficio |
+| --- | --- | --- | --- |
+| Cormorant Garamond | `font-ar-titulo` | 400 y 600, itálica 400 | Títulos, preguntas, cifras y citas. Desde 22px |
+| Lora | `font-ar-texto` | 400 y 600, itálica 400 | Lectura, bajadas y formularios. De 12 a 22px |
+| Montserrat | `font-ar-rotulo` | 600 | Botones, rótulos, etiquetas y navegación. Siempre en mayúsculas espaciadas, nunca en párrafos |
+
+| Tamaño | Medida | Dónde |
 | --- | --- | --- |
-| `titulo-xl` | 56/60, 600, −0.01em | Héroe y portada. **Uno por pantalla** |
-| `titulo-l` | 40/46, 600 | Título de la ficha de una entidad |
-| `titulo-m` | 28/34, 600 | Respuesta de la tarjeta, título de diálogo |
-| `titulo-s` | 22/24, 600 | Nombre en la lámina |
-| `cita` | 22/30, 500 itálica | Pregunta de la tarjeta, citas |
-| `cifra` | 44/48, 600 | Aciertos y cifras destacadas |
-| `seccion` | 20/28, 600 | Enunciado del quiz, título de grupo |
-| `rotulo` | 11/16, 700, 0.2em, mayúsculas | Sobretítulos, pistas, «✓ Correcta» |
-| `boton` | 12/20, 600, 0.16em, mayúsculas | Todos los botones |
-| `opcion` | 16/24, 600 | Opciones del quiz |
-| `ui` · `ui-s` | 14/20 · 12/16, 500 | Navegación y controles · ayudas |
-| `cuerpo` · `cuerpo-s` | 17/28 · 13/18, 400 | Lecturas · bajadas breves |
+| `capitulo` | 56 a 96px | Portada, romano y nombre de capítulo |
+| `display` | 44 a 80px | Título de pantalla |
+| `4xl` · `3xl` | 44 · 34px | Título de sección y cifras · subsección y pregunta del quiz |
+| `2xl` | 28px | Nombre en la ficha del listado, logotipo |
+| `xl` | 22px | Bajada, en itálica |
+| `l` | 18px | Lectura larga |
+| `m` | 15px | Interfaz, botones medianos y grandes |
+| `s` | 12px | Rótulos, etiquetas y notas |
 
-- **La clase es `text-` más el nombre:** `text-titulo-xl`, `text-rotulo`,
-  `text-cuerpo`. Ya trae familia, peso, itálica y mayúsculas; no fija el color.
-- En celular, el título de portada baja un escalón:
-  `text-titulo-l md:text-titulo-xl`.
-- Ningún texto baja de **11px**.
-- La medida de lectura es de 60 a 70 caracteres.
-- Las mayúsculas las aplica el estilo. El texto se escribe «Empezar el juego».
+- **No hay tamaños intermedios**, y ningún texto baja de 12px.
+- **Peso.** Cuanto más grande el título, más liviano: 400 en títulos.
+- **Interlineado.** 1 en portadas, 1.15 en títulos, 1.5 en interfaz y 1.7 en
+  lectura larga.
+- **Mayúsculas** con 0.16em de espaciado. Las aplica el estilo: el texto se
+  escribe «Ver más».
+- **Itálica** para bajadas, citas y notas; nunca para enfatizar un botón.
+- **Números** alineados arriba (`lining-nums`); miles con punto: 1.280.
+- Las líneas de lectura no pasan los 68 caracteres.
+- Se cargan con `next/font/google`, nunca con el `@import` de
+  `argentum-tema.css`.
 
-## 3. Espacio, forma y movimiento
+## 4. Espacio, forma y movimiento
 
-- **Espacio.** `espacio-1/2/3/4/6/8/12/16` son 4, 8, 12, 16, 24, 32, 48 y 64px:
-  la escala numérica de Tailwind (`p-4`, `gap-6`). No se declara otra.
-- **Radios.** `radio-0` (láminas, ventanas), `radio-suave` 4px (todo lo que se
-  toca; 2px en filetes interiores) y `radio-pleno` (círculos y píldoras).
-- **Corte.** Una sola columna por debajo de 520px en la grilla del quiz.
-- **Movimiento.** 150ms en hover; 600ms en el giro de la tarjeta, que se
-  desactiva con `prefers-reduced-motion`.
-- **Hover.** Cambia el fondo un paso; nunca el tamaño.
+- **Ancho máximo.** 1280px en catálogo e inicio; 1180px en ficha y acceso.
+- **Aire.** 24px de borde de página, 32px entre tarjetas, 48px entre bloques y
+  72px entre secciones.
+- **Radios.** 2px en etiquetas y barras, 4px en botones y tarjetas, 8px en
+  portadas, paneles y pie. La cápsula, solo en estados.
+- **Hover.** El primario pasa a relleno `oro-700`. El resto, y lo elegido: fondo
+  `oro-100`, texto y borde `oro-700`. Los botones suben 1px; las tarjetas, 4px, y
+  ganan `sombra`.
+- **Movimiento.** 0,2s en todo, siempre con `motion-safe`.
+- **Deshabilitado.** 45% de opacidad y sin hover.
 
-## 4. Ornamento
+## 5. Filetes y adornos
 
-- **Filete doble**: dos líneas finas con un rombo o un sol al centro. **Máximo
-  dos por pantalla.**
-- **Doble línea `oro`** bajo la navegación y sobre el pie.
-- **Esquineros** finos de `oro`, con un rombo, solo en el héroe.
-- **Encabezado numerado**: romano en `oro-texto`, título en Cormorant y doble
-  regla («I · Explorá por sala»). El romano es decorativo: `aria-hidden`.
-- **Sol escalonado**: el único motivo ilustrativo. No es un ícono ni el logo.
-- **Marco interior**: a 4px en los botones; a 6 y 10px en la tarjeta.
-- **Isotipo «Ag»**: solo favicon e ícono de app, nunca en la navegación.
-- Sin degradados y sin brillos animados.
+**El doble filete es la firma**: un borde de 1px y un segundo filete 5px hacia
+adentro, con `outline` y `outline-offset` negativo. En la tarjeta, `oro` y
+`filete-oro`. En un botón, su color y `filete-propio`.
 
-## 5. Componentes
+| Adorno | Dónde |
+| --- | --- |
+| **Marco de portada**: oro afuera, celeste adentro | Cabecera, acceso y pie |
+| **Sol de Mayo** | Portadas: pleno en oro, o tenue de fondo, apoyado abajo |
+| **Escarapela** | Símbolo de la marca, a la izquierda del nombre. 28px en la barra |
+| **Filete con rombo** | Separa secciones. Uno por corte, nunca dos seguidos |
+| **Filete con sol** | Abre un bloque importante. Uno por pantalla |
+| **Cinta** celeste y blanca | Solo en el pie |
+| **Raya de rótulo** | Abre el rótulo de cada sección, en su color |
+| **Rombo** | Viñeta, en el color del capítulo |
 
-La guía de cada uno está en `docs/marca/argentum/components/<Nombre>/README.md` y
-sus medidas en `components/bundle.css`. Son **especificación**: se escriben en
-React y Tailwind, no se importan. **Leé la guía antes de construir uno.**
+Son ornamento: `aria-hidden`.
+
+## 6. Componentes
+
+Su aspecto está en `componentes.html`. Son **especificación**: se escriben en
+React y Tailwind, no se importan.
 
 | En el sistema | En este proyecto (`CONTEXT.md`) |
 | --- | --- |
-| `Ficha` | La **lámina** y el ítem del listado de una sala. No es la ficha, que es la página de una entidad |
-| `Flashcard` | La **tarjeta**. En el MVP es de verdadero o falso, con el dato correcto en el dorso (ADR 0031) |
-| `Filtro`, `Etiqueta` | El filtro y la etiqueta de una **sala** |
-| `OpcionQuiz`, `GrillaQuiz`, `Progreso` | Las opciones y el avance de una **partida** |
-| `Boton`, `Campo`, `Casilla`, `Interruptor`, `Pestanas`, `Alerta`, `Aviso`, `Modal`, `EstadoVacio`, `Rotulo`, `Filete`, `Sol` | Igual |
-| `Temporizador`, `EscudoLiga` | Fuera del MVP |
-| `EstadoContenido` | Llega con `moderacion` |
+| Ficha o tarjeta de colección | La **lámina** y el ítem del listado. No es la ficha, que es la página de una entidad. Su resumen va entero, sin cortar |
+| Flashcard | La **tarjeta**: frente en `tarjeta`, dorso en `noche` con rótulo en oro |
+| Opciones del quiz | Parejas entre sí; el color aparece recién al responder |
+| Ligas, racha, puntos, contrarreloj | Fuera del MVP (ADR 0031) |
 
-**La barra** no viene en el sistema; su forma quedó definida en #125 y vive en
-`src/app/header.tsx` y `nav-principal.tsx`. Logotipo en `titulo-m` y destinos en
-`ui`, sobre `crema`, con una doble línea `oro` debajo. El destino actual va
-subrayado en `azul-texto`, además del color. En celular son dos renglones, con
-todos los destinos a la vista. Es el modelo para el pie (#276).
+- **Una acción por pantalla:** un solo botón primario. El resto, secundarios,
+  neutros, tonales o de texto.
+- **Estados:** acierto `laurel`, error `punzo`, aviso `oro-700`, dato
+  `celeste-700`. Siempre con ícono y palabra.
+- **Modales:** doble filete del color de lo que pasa.
 
-- **Botón primario**: relleno `azul`, letra `on-azul`. Uno solo por pantalla.
-- **Borrar o deshacer algo sin vuelta**: relleno `tinta`, letra `crema`.
-- **Error de un campo**: borde de 2px y mensaje en `tinta`; la cruz en `vino`.
+## 7. Reglas de uso
 
-## 6. Reglas de uso
-
-1. **La sala se reconoce por su ícono y su nombre**, nunca por un color propio.
-2. `laurel` y `vino` no pintan bordes, fondos ni textos. Única excepción: los
-   rombos del progreso de una partida.
-3. El color nunca es el único portador de significado: acierto y error llevan
-   además ícono y palabra.
-4. `oro` no va sobre `azul`, salvo en el dorso de la tarjeta.
-5. **Foco**: anillo sólido de 2px en `azul-texto`, separado 3px. Dentro de una
-   superficie `azul` no se ve: ahí va en `on-azul`.
-6. **Objetivo táctil** de 44×44px como mínimo. La cruz de cerrar del sistema
-   dibuja 28px: su área se amplía.
-7. **Íconos**: Phosphor, copiados como SVG inline con su atribución (MIT), con
-   `currentColor`. `regular` siempre; `fill` solo para el estado activo y el
-   ícono de sala en el quiz y la tarjeta. No se instala el paquete (ADR 0032).
-   Medidas: 16 en etiquetas, 20 junto a texto, 24 en navegación, 32 en estados
-   vacíos.
-8. **Salas**: Próceres `Medal`, Monumentos `Bank`, Naturaleza `Mountains`,
-   Comidas `ForkKnife`, Fechas `CalendarDot`, Animales `PawPrint`. El sistema
-   dice «Paisajes» donde el proyecto dice **Naturaleza**: rige el nombre del
-   proyecto (`decisiones-pendientes.md` §13).
-9. **Texto de interfaz**: voseo, oraciones cortas, mayúscula de oración, sin
-   emojis. Un error dice qué pasó y qué hacer, y al errar una respuesta se anima
-   sin castigar. La prosa de las fichas la rige `voz-narrativa`, no esta skill.
-10. **Dos modos, los mismos tokens**: nunca un hex suelto en una pantalla. Todo
-    par de color se comprueba en claro y en oscuro.
+1. **El color nunca va solo:** lo acompañan un ícono o un texto.
+2. **Oro y celeste base son para trazos.** Para leer, sus versiones `-700`.
+3. **Foco:** la clase `anillo-foco`, y ninguna otra forma: 2px en `oro-700`,
+   separado 3px. Sobre `noche` va en `oro`. Reemplaza al segundo filete, porque
+   los dos usan `outline`.
+4. **Objetivo táctil** de 44×44px como mínimo.
+5. **Íconos:** Phosphor en peso **Light**, copiados como SVG inline con su
+   atribución (MIT) y `currentColor`. No se instala el paquete. 18px en botones y
+   listas, 22 en avisos, 28 en capítulos y 80 en la lámina. La versión rellena,
+   solo para lo ya activado. Un botón con solo ícono lleva `aria-label`. Nunca
+   emojis.
+6. **Texto de interfaz:** voseo rioplatense, frases cortas, sin retos: «Casi: fue
+   Julio A. Roca». La prosa de las fichas la rige `voz-narrativa`.
+7. **Nunca un hex suelto en una pantalla.** Si falta un valor, se le pregunta al
+   `brand-specialist`.
 
 ### Contraste medido (claro / oscuro)
 
-Piso: 4.5:1 en texto, 3:1 en bordes de controles e íconos.
+Piso: 4.5:1 en texto, 3:1 en bordes de controles, íconos y foco.
 
-| Primer plano | sobre `crema` | sobre `papel` | sobre `crema-honda` | sobre `azul-tenue` |
+| Primer plano | sobre `fondo` | sobre `superficie` | sobre `tarjeta` | sobre su tinte |
 | --- | --- | --- | --- | --- |
-| `tinta` | 14.34 / 16.22 | 15.06 / 9.38 | 12.83 / 14.84 | 12.96 / 6.25 |
-| `tinta-suave` | 5.76 / 10.68 | 6.05 / 6.18 | 5.15 / 9.77 | 5.20 / **4.12: no usar** |
-| `azul-texto` | 10.50 / 11.85 | 11.03 / 6.85 | 9.40 / 10.84 | 9.49 / 4.57 |
-| `oro-texto` | 5.06 / 12.02 | 5.31 / 6.95 | 4.53 / 11.00 | 4.57 / 4.63 |
-| `laurel` (ícono) | 5.94 / 10.67 | 6.24 / 6.17 | 5.32 / 9.76 | 5.37 / 4.11 |
-| `vino` (ícono) | 6.22 / 8.76 | 6.54 / 5.07 | 5.57 / 8.01 | 5.63 / 3.38 |
-| `linea-fuerte` (borde) | 3.86 / 7.32 | 4.06 / 4.24 | 3.46 / 6.70 | 3.49 / **2.82: no usar** |
+| `texto` | 15.23 / 14.47 | 16.17 / 12.28 | 14.18 / 12.28 | — |
+| `texto-suave` | 5.67 / 8.02 | 6.02 / 6.81 | 5.28 / 6.81 | 4.95 / 5.22 |
+| `oro` | 3.12 / 5.43 | 3.31 / 4.61 | **2.90** / 4.61 | **2.87** / 3.80 |
+| `oro-700` | 6.17 / 8.82 | 6.55 / 7.49 | 5.74 / 7.49 | 5.68 / 6.18 (`oro-100`) |
+| `celeste` | 3.03 / 7.96 | 3.21 / 6.76 | **2.82** / 6.76 | **2.79** / 5.18 |
+| `celeste-700` | 5.95 / 11.02 | 6.32 / 9.35 | 5.54 / 9.35 | — |
+| `marino` | 10.73 / 9.64 | 11.39 / 8.18 | 9.99 / 8.18 | 8.88 / 6.06 |
+| `vino` | 7.69 / 7.64 | 8.17 / 6.49 | 7.16 / 6.49 | 6.53 / 5.05 |
+| `violeta` | 6.18 / 7.96 | 6.57 / 6.76 | 5.76 / 6.76 | 5.38 / 5.17 |
+| `laurel` | 5.68 / 8.09 | 6.04 / 6.87 | 5.29 / 6.87 | 4.97 / 5.25 |
+| `punzo` | 6.09 / 7.41 | 6.46 / 6.29 | 5.66 / 6.29 | 5.19 / 4.91 |
+| `cobre` | 6.24 / 8.25 | 6.63 / 7.00 | 5.81 / 7.00 | 5.38 / 5.34 |
+| `linea` | 1.41 / 1.81 | 1.49 / 1.54 | 1.31 / 1.54 | — |
 
-| Otros pares | Claro / oscuro |
-| --- | --- |
-| `on-azul` sobre `azul` | 10.50 / 6.68 |
-| `oro` sobre `azul` (dorso de la tarjeta) | 6.30 / 4.84 |
-| `azul-texto` sobre su tinte al 7%, en `crema` · `papel` | 9.30 / 10.45 · 9.79 / 5.88 |
-| `azul-texto` sobre su tinte al 13%, en `crema` · `papel` | 8.36 / 9.16 · 8.74 / 5.14 |
-| `crema` sobre `tinta` (botón de peligro) | 14.34 / 16.22 |
-| `on-oro` sobre `oro` | 8.59 / 10.39 |
-| `oro` sobre `crema` | **1.67** / 12.93: ornamento, nunca texto |
+`sobre-color` sobre `marino`: 11.13 / 8.99. Sobre `oro-700`: 6.40 / 8.23.
 
-## 7. Migración
+**Lo que está en negrita no sirve para nada que informe.** `oro` y `celeste` base
+sobre `tarjeta` son solo ornamento; si el trazo o el ícono dice algo, va en su
+`-700`.
 
-Se borra esta sección cuando se cierre la migración (ADR 0032).
+**Donde la pantalla del CTO y esta tabla chocan, gana el ADR 0033:**
 
-- Una pantalla **nueva o rehecha** usa solo los tokens de la §1 y la §2. Si
-  todavía no están en `globals.css`, falta el ticket de base: se frena y se
-  avisa, no se escriben hex a mano.
-- Una pantalla **sin migrar** sigue con los suyos. Una corrección chica no la
-  migra a medias: una pantalla está entera en un sistema o en el otro.
-- El **modo oscuro no se activa** hasta que migren todas las pantallas.
-- Los colores en `globals.css` llevan el prefijo de Tailwind:
-  `azul-texto` → `--color-azul-texto` → `text-azul-texto`.
-- El foco es una sola clase, `anillo-foco`, que ya trae `:focus-visible`. Si el
-  anillo cae sobre un fondo `azul`, se suma `focus-visible:outline-on-azul`.
-- La forma, igual: `rounded-radio-suave` y `shadow-sombra-carta`. En la lámina,
-  que tiene el borde dentado, `drop-shadow-sombra-carta`.
-- Literata se carga sin precarga mientras nadie la usa. El primer ticket que la
-  lleve a una pantalla le quita `preload: false` en `layout.tsx`.
-- El modo oscuro está declarado en `[data-theme="dark"]`, y el atributo va en
-  `<html>`. Lo pone solo el ticket de cierre. **No uses `dark:`** en una pantalla:
-  en Tailwind sigue al sistema operativo, no a ese atributo.
+- El borde de un control —filtro, campo, opción del quiz— va en `texto-suave`.
+  `linea` es solo divisor.
+- Sección actual, filtro elegido y borde de campo que informan: `oro-700`.
+- El texto de ejemplo de un campo, en `texto-suave`.
+- Sobre `noche` solo van `crema`, `oro` y `celeste`. El borde de un botón ahí, en
+  `crema`.
+- La barra de avance lleva su cifra escrita al lado.
+
+## 8. Migración
+
+Se borra esta sección cuando se cierre la migración (#273).
+
+- Una pantalla **nueva o rehecha** usa solo los tokens `ar-`. Una **sin migrar**
+  sigue con los suyos: una pantalla está entera en un sistema o en el otro.
+- **El modo oscuro no se activa** hasta que migren todas. Está declarado en
+  `[data-tema="oscuro"]`, y el atributo va en `<html>`: lo pone solo el ticket de
+  cierre. **No uses `dark:`**: en Tailwind sigue al sistema operativo.
+- `text-titulo-*`, `text-rotulo`, `font-ui`, `font-lectura`, `azul`, `tinta`,
+  `papel` y los demás tokens del ADR 0032 se retiran con la base nueva. Si
+  encontrás uno, está viejo.
 
 | Token viejo | Token nuevo |
 | --- | --- |
-| `blanco` | `papel` |
-| `celeste-50` | `azul-tenue`, o el tinte al 7% |
-| `celeste-150`, `celeste-400`, `celeste-600`, `celeste-cinta` | Sin equivalente: se retiran con la cinta y la franja |
-| `celeste-700`, `celeste-900` como fondo | `azul` |
-| `celeste-text` | `azul-texto` |
-| `accent`, `accent-300/400/600`, `dorado-filete`, `dorado-borde` | `oro` |
-| `accent-700/800`, `dorado-text`, `*-dorado-provisorio` | `oro-texto` |
-| `dorado-bg` | `crema-honda` |
-| `arena-borde`, `arena-borde-suave`, `borde-default` | `linea` |
-| `borde-strong` | `linea-fuerte` |
-| `texto-titulo`, `texto-cuerpo` | `tinta` |
-| `texto-secundario`, `texto-terciario` | `tinta-suave` |
-| `texto-sobre-celeste` | `on-azul` |
-| `cat-*` (los tres de cada tipo) | `azul-texto` y su tinte al 7% |
-| `ok`, `error`, `alerta` | `laurel`, `vino` y `oro-texto` en el ícono; texto en `tinta` |
-| `ok-bg`, `error-bg`, `alerta-bg` | `papel` |
-| `laurel-*` | Sin equivalente: `laurel` es solo para lo correcto |
-| `acento-repaso-*` | `azul-texto` |
-| `tarjetas-carta-provisorio` | `papel` |
-| `foco` · `foco-invertido` | `azul-texto` · `on-azul` |
-| `.au`, `.au-dark`, `.shiny`, `.filete-dorado` | Se retiran: `oro` plano u `oro-texto` |
-| `font-titulo` | `font-display`, en 600 (antes 400) |
-| `font-cuerpo` | `font-ui` en controles, `font-lectura` en textos |
-| `rounded-sm/md/lg/xl` | `radio-suave`, o `radio-0` en láminas |
-| `shadow-sombra-*` | `sombra-carta`, o ninguna |
-| `p-xs … p-2xl` | La escala numérica: `p-1`, `p-2`, `p-3`, `p-4`, `p-6`, `p-8` |
+| `crema`, `celeste-50` | `ar-fondo` |
+| `blanco` | `ar-superficie`, o `ar-tarjeta` en una tarjeta |
+| `celeste-700`, `celeste-900` como fondo | `ar-marino` |
+| `celeste-text` | `ar-celeste-700` en rótulos, `ar-oro-700` en enlaces |
+| `celeste-150/400/600`, `celeste-cinta` | `ar-celeste` |
+| `accent*`, `dorado-filete`, `dorado-borde` | `ar-oro` |
+| `accent-700/800`, `dorado-text`, `*-dorado-provisorio` | `ar-oro-700` |
+| `dorado-bg` | `ar-oro-100` |
+| `arena-borde*`, `borde-default`, `borde-strong` | `ar-linea` |
+| `texto-titulo`, `texto-cuerpo` | `ar-texto` |
+| `texto-secundario`, `texto-terciario` | `ar-texto-suave` |
+| `texto-sobre-celeste` | `ar-sobre-color` |
+| `cat-*` | El color del capítulo y su tinte |
+| `ok*` · `error*` · `alerta*` | `ar-laurel` · `ar-punzo` · `ar-oro-700`, y sus tintes |
+| `.au`, `.au-dark`, `.shiny`, `.filete-dorado` | Se retiran: `ar-oro` plano |
+| `font-titulo` | `font-ar-titulo` |
+| `font-cuerpo` | `font-ar-texto`, o `font-ar-rotulo` en botones y rótulos |
 
-## 8. Cuándo convocar al `brand-specialist`
+## 9. Cuándo convocar al `brand-specialist`
 
-- Un token nuevo, o un par de color que no está medido acá.
-- Un componente que el sistema no trae: pie, avatar y tablas de
-  administración están sin especificar.
+- Un valor o un par de color que no está acá.
+- La versión para celular de una pantalla: el diseño no la trae.
 - Una diferencia entre esta skill, la copia y un ADR.

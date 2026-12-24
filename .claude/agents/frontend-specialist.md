@@ -27,7 +27,7 @@ antes, con los mismos umbrales — contraste WCAG AA, objetivos táctiles,
 `prefers-reduced-motion`, el color como no-único portador de significado.
 Cambió el argumento, no el número: la razón ya no es la edad del lector, es
 que este producto se usa en pantallas baratas, de brillo bajo y a veces al sol
-(ADR 0032), y que un texto épico, más largo y más denso que uno llano, se
+(ADR 0033), y que un texto épico, más largo y más denso que uno llano, se
 sostiene mejor con ese piso que con uno más laxo, no peor.
 
 ---
@@ -113,10 +113,11 @@ tenga estado.
 
 **Tailwind v4 con tokens.** Los colores, tipografías y espaciados se definen una
 vez en `@theme` —los define el `brand-specialist`, a partir del sistema de
-diseño **Argentum** de `docs/marca/argentum/` (ADR 0032)— y vos los usás desde
-ahí. **Antes de construir un componente leé su guía** en
-`docs/marca/argentum/components/<Nombre>/README.md`: es la especificación, no
-código para importar. El código todavía no migró: `identidad-argentum` §7 dice
+diseño **Argentum** de `docs/marca/system-argentum/` (ADR 0033)— y vos los usás
+desde ahí. **Antes de construir un componente mirá cómo es** en
+`componentes.html`: es la especificación, no código para importar. **Las
+pantallas del CTO se copian**, aspecto y composición: si el ticket es de una
+pantalla, pedí su diseño. El código todavía no migró: `identidad-argentum` §8 dice
 qué token usar en cada caso y cómo no dejar una pantalla a medias. Un
 color escrito a mano en una clase es deuda: la próxima iteración de diseño te
 obliga a buscarlo en veinte archivos, y además erosiona una marca que ya está

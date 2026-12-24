@@ -74,10 +74,12 @@ que no se puede olvidar:
   que algo compile. Todo import de valor lleva su extensión; los `import type`
   no la llevan. Si `pnpm lint` marca `import/extensions`, se corrige el import,
   nunca la regla.
-- **El sistema de diseño Argentum es la fuente de lo visual** (ADR 0032), con
-  copia en `docs/marca/argentum/`. **No se propone paleta ni tipografía.** Se
-  cita la skill `identidad-argentum`, que trae la equivalencia con los tokens
-  viejos: el código todavía no migró.
+- **«La Biblia» es la fuente de lo visual** (ADR 0033), con copia en
+  `docs/marca/system-argentum/`. **No se propone paleta ni tipografía**, y las
+  pantallas del CTO se copian. Se cita la skill `identidad-argentum`, que trae la
+  equivalencia con los tokens viejos: el código todavía no migró.
+- **Las fichas se agrupan en cinco capítulos** (ADR 0034): Historia, Geografía,
+  Arquitectura, Cultura y Próceres.
 - **Producción:**
   - Ejecuta escrituras **solo el `infra-specialist`**, por cualquier canal, con
     confirmación del usuario en cada ejecución. Nada de eso entra a `allow`
@@ -198,7 +200,7 @@ clasificar el comando.
 | `docs/decisiones-pendientes.md` | Lo que todavía no se decidió, con su disparador y su regla interina |
 | `docs/decisiones-menores.md` | Decisiones chicas que no justifican un ADR |
 | `docs/runbooks/` | Cómo operar entornos, bases e identidad en producción |
-| `docs/marca/` | `argentum/` es el sistema de diseño vigente, copia textual que no se edita a mano; v1 y v2 son historia. Donde un ADR los corrige, gana el ADR |
+| `docs/marca/` | `system-argentum/` es el sistema de diseño vigente, copia textual que no se edita a mano; `argentum/`, v1 y v2 son historia. Donde un ADR lo corrige, gana el ADR |
 | `docs/agents/` | El ciclo de trabajo (`ciclo-de-trabajo.md`), y la configuración del tracker y de la documentación de dominio para las skills |
 | `docs/tickets-del-arranque.md` | El razonamiento del corte del arranque (#5 a #14) |
 | `README.md` | El proyecto explicado para una persona. No es fuente de decisiones |
