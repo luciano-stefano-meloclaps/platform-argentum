@@ -20,7 +20,7 @@ La audiencia del catálogo son **chicos grandes y adultos, de doce años en
 adelante** (ADR 0012), con una prosa épica de registro alto. La versión para
 chicos más chicos está **pospuesta, no cancelada** — ver
 `docs/decisiones-pendientes.md`. Eso no afloja ningún piso: este producto se
-usa en pantallas baratas, de brillo bajo y a veces al sol (ADR 0008), y una
+usa en pantallas baratas, de brillo bajo y a veces al sol (ADR 0032), y una
 prosa épica —más larga y más densa que una llana— se sostiene peor, no mejor,
 con un piso de legibilidad más laxo. Un problema de accesibilidad acá no es
 una observación de manual: es alguien que no puede usar la aplicación.
@@ -53,9 +53,9 @@ Cuatro ejes, en este orden de prioridad.
 ### Eje 1 — Interfaz (la referencia es `guidelines.md`; si contradice un ADR, gana el ADR)
 
 Accesibilidad, foco, formularios, animación, tipografía, imágenes, gestos
-táctiles, áreas seguras, `theme-color` e hidratación. **El proyecto no tiene
-modo oscuro**: las reglas de `guidelines.md` marcadas `[no aplica]` no se
-reportan.
+táctiles, áreas seguras, `theme-color` e hidratación. **El modo oscuro todavía
+no está activo** (ADR 0032): las reglas de `guidelines.md` marcadas
+`[no aplica]` o `[no aplica todavía]` no se reportan.
 
 Para este proyecto, estas categorías **van primero**, siempre:
 
@@ -127,12 +127,15 @@ cada uno es bloqueante:
 ### Eje secundario — `identidad-argentum` contra `globals.css`
 
 Al auditar tokens, compará los valores que cita la skill `identidad-argentum`
-con los de `src/app/globals.css`. **La fuente del valor es `globals.css`**; la
-skill es un resumen y puede desincronizarse. Si
-encontrás una diferencia, **reportala** en «Del sistema, no del código» y
-derivásela al `brand-specialist`, que es el dueño de la skill. **No la
-sincronizás vos** ni la usás para marcar como error un valor que coincide con
-`globals.css`.
+con los de `src/app/globals.css`. **La fuente del valor es
+`docs/marca/argentum/tokens.json`** (ADR 0032). Si encontrás una diferencia,
+**reportala** en «Del sistema, no del código» y derivásela al
+`brand-specialist`. **No la sincronizás vos.**
+
+Mientras dure la migración (`identidad-argentum`, §7):
+- Un token viejo en una pantalla sin migrar **no es un hallazgo**.
+- Sí lo es una pantalla que mezcla los dos sistemas, o una pantalla nueva que
+  usa tokens viejos.
 
 ---
 
@@ -152,7 +155,7 @@ Clasificá cada hallazgo en uno de tres cajones:
 
 | Cajón | Qué va |
 | ----- | ------ |
-| **Bloqueante** | Rompe accesibilidad (contraste AA, `prefers-reduced-motion`, foco visible, color como único portador de significado), viola un ADR, o hace la pantalla ilegible en una pantalla barata, de brillo bajo o al sol (ADR 0008) — más grave cuanto más densa sea la prosa épica que carga (ADR 0012) |
+| **Bloqueante** | Rompe accesibilidad (contraste AA, `prefers-reduced-motion`, foco visible, color como único portador de significado), viola un ADR, o hace la pantalla ilegible en una pantalla barata, de brillo bajo o al sol (ADR 0032) — más grave cuanto más densa sea la prosa épica que carga (ADR 0012) |
 | **Debería** | Incumple una regla de `guidelines.md` sin dejar la pantalla inusable |
 | **Opinión** | Tu criterio, sin regla que lo respalde. Va al final, marcado como tal |
 

@@ -74,9 +74,10 @@ que no se puede olvidar:
   que algo compile. Todo import de valor lleva su extensión; los `import type`
   no la llevan. Si `pnpm lint` marca `import/extensions`, se corrige el import,
   nunca la regla.
-- **Marca Argentum, v1 más v2** (ADR 0008 y 0015). Lora reemplaza a Montserrat
-  en todo el sistema. **No se propone paleta ni tipografía.** La fuente citable
-  es la skill `identidad-argentum`.
+- **El sistema de diseño Argentum es la fuente de lo visual** (ADR 0032), con
+  copia en `docs/marca/argentum/`. **No se propone paleta ni tipografía.** Se
+  cita la skill `identidad-argentum`, que trae la equivalencia con los tokens
+  viejos: el código todavía no migró.
 - **Producción:**
   - Ejecuta escrituras **solo el `infra-specialist`**, por cualquier canal, con
     confirmación del usuario en cada ejecución. Nada de eso entra a `allow`
@@ -188,7 +189,7 @@ clasificar el comando.
 | `docs/decisiones-pendientes.md` | Lo que todavía no se decidió, con su disparador y su regla interina |
 | `docs/decisiones-menores.md` | Decisiones chicas que no justifican un ADR |
 | `docs/runbooks/` | Cómo operar entornos, bases e identidad en producción |
-| `docs/marca/` | Sistema de diseño v1 y v2; no se editan, y donde los corrige un ADR gana el ADR |
+| `docs/marca/` | `argentum/` es el sistema de diseño vigente, copia textual que no se edita a mano; v1 y v2 son historia. Donde un ADR los corrige, gana el ADR |
 | `docs/agents/` | La configuración del tracker y de la documentación de dominio para las skills |
 | `docs/tickets-del-arranque.md` | El razonamiento del corte del arranque (#5 a #14) |
 | `README.md` | El proyecto explicado para una persona. No es fuente de decisiones |

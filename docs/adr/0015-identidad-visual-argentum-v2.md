@@ -1,6 +1,8 @@
 # 0015 — Identidad visual Argentum v2: giro museístico e institucional
 
-- **Estado:** Aceptado — **supersede parcialmente** al
+- **Estado:** **Superseded by 0032**
+  ([ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)).
+  Mientras rigió, **supersedía parcialmente** al
   [ADR 0008](0008-identidad-visual-argentum.md): concepto/encuadre, logotipo,
   paleta de celeste/dorado/error y tipografía. El sistema de ligas, los
   íconos y la carga de fuentes del 0008 siguen vigentes.

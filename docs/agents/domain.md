@@ -11,11 +11,10 @@ repositorio antes de explorar el código.
 - [`CONTEXT.md`](../../CONTEXT.md) en la raíz — el glosario del dominio.
 - [`docs/adr/`](../adr/) — las decisiones que tocan el área en la que vas a
   trabajar. Empezá por el [índice](../adr/README.md).
-- [`docs/marca/sistema-de-diseno.md`](../marca/sistema-de-diseno.md) y
-  [`docs/marca/sistema-de-diseno-v2.md`](../marca/sistema-de-diseno-v2.md) — la
-  identidad visual, si vas a tocar algo que se ve. **Se leen juntos**: v1 la
-  adopta el ADR 0008, y el giro museístico de v2 lo adopta el ADR 0015, que
-  supersede parcialmente al 0008. Donde no coincidan, gana el ADR.
+- [`docs/marca/argentum/`](../marca/argentum/README.md) — el sistema de diseño,
+  si vas a tocar algo que se ve. Lo adopta el
+  [ADR 0032](../adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md), que
+  gana donde no coincidan. Los documentos v1 y v2 están superados.
 
 Los dos existen y están escritos. No es un repositorio donde haya que
 "proceder en silencio" ante su ausencia: acá están, y **no leerlos es un error**.
@@ -51,8 +50,10 @@ Casos que se confunden seguido en este proyecto:
   esquema. Nunca se usa "migración" para el contenido.
 - **Rebanada** atraviesa todas las capas y queda usable. **Cimiento** no, porque
   todavía no hay capas.
-- Las **ligas** son **Cobre, Plata, Oro y Litio**. No son emblemas, no son
-  niveles y ya no hay una de bronce.
+- Las **ligas** son **Hierro, Cobre, Plata, Oro y Litio**. No son emblemas, no
+  son niveles y ya no hay una de bronce.
+- La `Ficha` del sistema de diseño es la **lámina**, y su `Flashcard`, la
+  **tarjeta**. En el código van los nombres del glosario.
 
 Si el concepto que necesitás no está en el glosario, es una señal: o estás
 inventando lenguaje que el proyecto no usa —reconsideralo— o hay un hueco real, y
