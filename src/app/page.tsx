@@ -1,4 +1,5 @@
 import { obtenerEstadisticasCatalogo } from "./estadisticas-catalogo.datos.ts";
+import { Header } from "./header.tsx";
 import { Hero } from "./hero.tsx";
 import { LaminasDestacadas } from "./laminas-destacadas.tsx";
 import { SalasDelCatalogo } from "./salas-del-catalogo.tsx";
@@ -33,10 +34,13 @@ export default async function Home() {
   const totalFichas = estadisticas.find((estadistica) => estadistica.id === "fichas-publicadas")?.valor ?? 0;
 
   return (
-    <main id="contenido" className="flex flex-1 flex-col">
-      <Hero />
-      <SalasDelCatalogo />
-      <LaminasDestacadas totalFichas={totalFichas} />
-    </main>
+    <>
+      <Header />
+      <main id="contenido" className="flex flex-1 flex-col">
+        <Hero />
+        <SalasDelCatalogo />
+        <LaminasDestacadas totalFichas={totalFichas} />
+      </main>
+    </>
   );
 }

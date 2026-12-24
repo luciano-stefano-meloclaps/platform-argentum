@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { obtenerEntidadDeFicha } from "./ficha-entidad.datos.ts";
 import { FichaEntidad } from "./ficha-entidad.tsx";
+import { Header } from "../header.tsx";
 
 /**
  * La pantalla "Ficha" rediseñada, contra el mock de `ficha-entidad.datos.ts`.
@@ -31,8 +32,11 @@ export default async function PaginaDeFicha() {
   if (entidad === undefined) notFound();
 
   return (
-    <main id="contenido" className="py-2xl">
-      <FichaEntidad entidad={entidad} />
-    </main>
+    <>
+      <Header />
+      <main id="contenido" className="py-2xl">
+        <FichaEntidad entidad={entidad} />
+      </main>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Header } from "../header.tsx";
 import { obtenerQuizMock } from "./quiz-pregunta.datos.ts";
 import { QuizPregunta } from "./quiz-pregunta.tsx";
 
@@ -24,11 +25,14 @@ export default async function PaginaDeQuiz() {
   const quiz = await obtenerQuizMock();
 
   return (
-    <QuizPregunta
-      pregunta={quiz.pregunta}
-      progreso={quiz.progreso}
-      aciertos={quiz.aciertos}
-      errores={quiz.errores}
-    />
+    <>
+      <Header seccion="quiz" />
+      <QuizPregunta
+        pregunta={quiz.pregunta}
+        progreso={quiz.progreso}
+        aciertos={quiz.aciertos}
+        errores={quiz.errores}
+      />
+    </>
   );
 }
