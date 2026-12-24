@@ -17,7 +17,7 @@ El **formato del mensaje** (tipos, alcance, Cambios/Razones, `Ticket: #n`) es de
    ```bash
    rtk pnpm typecheck && rtk pnpm lint && rtk pnpm test
    ```
-   Más `rtk pnpm build` si el ticket toca el build. Si algo falla, no se
+   Más `rtk pnpm build` si el ticket toca el build o una pantalla. Si algo falla, no se
    commitea: se devuelve al especialista con la salida.
 5. Nada de secretos, `.env`, correos, rutas absolutas ni artefactos de build.
 6. `rtk git add <archivo> <archivo>`. **Nunca** `git add -A` ni `git add .`.

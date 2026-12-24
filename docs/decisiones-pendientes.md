@@ -372,7 +372,7 @@ límites. Si pretende cambiar alguno, lo tiene que justificar ahí mismo.
 **Regla interina.** Cada especialista escribe las pruebas de su área, y el
 `delivery-specialist` lista en su informe de cierre cada criterio de aceptación
 del ticket: los verificados, con el comando o la prueba que los cubre, y los
-que quedan «a verificar por el usuario». A esto se suman tres límites que
+que quedan «a ver por el CTO». A esto se suman tres límites que
 también van a regir para el agente cuando llegue:
 
 1. **Sin dobles de la base.** Las pruebas de los módulos corren contra
