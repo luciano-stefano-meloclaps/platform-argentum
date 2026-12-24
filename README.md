@@ -279,8 +279,8 @@ usuario**, en su propio tiempo.
 | [`docs/adr/`](docs/adr/) | Decisiones arquitectónicas, con su contexto y sus alternativas |
 | [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md) | Lo que **todavía no** se decidió, con su disparador y su regla interina |
 | [`docs/runbooks/`](docs/runbooks/) | Operación: entornos y bases, identidad en producción, migrar e importar en producción |
-| [`docs/marca/sistema-de-diseno.md`](docs/marca/sistema-de-diseno.md) | La identidad **Argentum** v1.0: paleta, tipografía y reglas de aplicación |
-| [`docs/marca/sistema-de-diseno-v2.md`](docs/marca/sistema-de-diseno-v2.md) | El giro museístico de Argentum ([ADR 0015](docs/adr/0015-identidad-visual-argentum-v2.md)): logotipo, concepto y tipografía nuevos |
+| [`docs/marca/argentum/`](docs/marca/argentum/README.md) | El sistema de diseño **Argentum**: color, tipografía, ornamento, componentes y modos claro y oscuro ([ADR 0032](docs/adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md)) |
+| [`docs/marca/`](docs/marca/README.md) | La procedencia de esa copia y las versiones anteriores, v1 y v2, superadas |
 | [`docs/tickets-del-arranque.md`](docs/tickets-del-arranque.md) | El corte del arranque en diez cimientos, y su razonamiento |
 | [`docs/agents/`](docs/agents/) | Configuración de las skills de ingeniería: tracker de issues y documentación de dominio |
 | [`.claude/skills/`](.claude/skills/) | Skills del proyecto: `convenciones-git`, `revision-de-ui`, `voz-narrativa`, `investigacion-historica` e `identidad-argentum` |

@@ -465,3 +465,19 @@ segundos, con todos sus consumidores arrancando a la vez, sin reinicio
 automático y con `prefers-reduced-motion` intacto. Las condiciones completas
 están en el §4 de ese ADR. La entrada queda solo como marcador, para no
 renumerar.
+
+---
+
+## 13. «Naturaleza» o «Paisajes» como nombre de la sala
+
+**Qué está pendiente.** El sistema de diseño (ADR 0032) llama **Paisajes** a la
+sala que el proyecto llama **Naturaleza** (tipo `naturaleza`).
+
+**Por qué no se decide hoy.** Los dos nombres no abarcan lo mismo: un árbol o
+una planta entran en Naturaleza y no en Paisajes. Qué contiene la sala es una
+decisión de producto, y todavía no hay ninguna ficha de ese tipo.
+
+**Disparador.** Se escribe el descriptor o la primera ficha de esa sala.
+
+**Regla interina.** Rige **Naturaleza** en el código y en la interfaz, con el
+ícono `Mountains` que el sistema asigna a Paisajes.

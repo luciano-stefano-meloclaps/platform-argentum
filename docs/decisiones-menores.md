@@ -107,6 +107,10 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 
 ## 5. Qué entra en `docs/marca/`
 
+> **Actualizada por el ADR 0032 (2026-12-23).** El sistema vigente es la copia de
+> `docs/marca/argentum/`, que se reemplaza entera y no se edita a mano. Lo demás
+> sigue igual: las extensiones nuevas van en la skill `identidad-argentum`.
+
 - **Decisión (2026-10-04, auditoría de marca y UI):** los documentos de
   `docs/marca/` (sistema de diseño v1 y v2) son el insumo histórico que
   adoptaron los ADR 0008 y 0015, y no se reescriben. Solo reciben dos cosas:
@@ -127,6 +131,9 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 - **Ejecuta:** el `brand-specialist`, al registrar cualquier extensión.
 
 ## 6. El prefijo `cat` de los tokens significa *tipo*, y el `provisorio` se va con su condición
+
+> **Vence con la migración del ADR 0032 (2026-12-23).** Las salas dejan de tener
+> color propio, así que los tokens `cat-*` y `*-provisorio` se borran.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):**
   - Los tokens `--color-cat-*` conservan el nombre. `cat` es un nombre heredado
