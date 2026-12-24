@@ -40,6 +40,11 @@ tokens viejos usan `crema`, `celeste-700` y `laurel` con otros valores.
 | `--ar-sombra`, `--ar-sombra-modal` | `shadow-ar`, `shadow-ar-modal` |
 | `--ar-esp-1` a `-8` | La escala numérica: `1 2 3 4 6 8 12 18` (4 a 72px) |
 | `--ar-btn-s/m/l` | `h-11`, `h-12`, `h-14` (44, 48 y 56px) |
+| `--ar-tracking`, `--ar-lh-*` | `tracking-ar`, `leading-ar-display`, `-titulo`, `-texto`, `-lectura` |
+
+Cada `text-ar-*` ya trae su interlineado: 1 en `lamina`, `display` y `capitulo`,
+1.15 de `2xl` a `4xl` y 1.5 de `s` a `xl`. La lectura larga suma
+`leading-ar-lectura`.
 
 ## 2. Color
 
@@ -153,6 +158,24 @@ adentro, con `outline` y `outline-offset` negativo. En la tarjeta, `oro` y
 
 Son ornamento: `aria-hidden`.
 
+**Ya están hechos.** Como clases, en `src/app/globals.css`: `ar-doble-filete`,
+`ar-filete`, `ar-raya`, `ar-rombo`, `ar-marco`, `ar-escarapela`, `ar-sol` y
+`ar-sol-chico` (para menos de 120px). El color se cambia con `text-ar-…`; en una
+tarjeta, el doble filete suma `border-ar-oro outline-ar-filete-oro`. Como
+componentes, en `src/app/adornos.tsx`: `FileteConRombo`, `FileteConSol` y `Cinta`.
+
+### La barra y la portada
+
+- La pantalla migrada va en un contenedor `ar-pantalla`, con su ancho máximo y
+  `p-6`. La barra la pone cada pantalla, no el `layout`.
+- **Con portada** (Inicio y Catálogo): `<Portada seccion="…" fondo={sol}>` con el
+  título adentro, y después `<main>` sin `id`.
+- **Sin portada** (Ficha, juegos y acceso): `<header><Barra … /></header>` y
+  `<main id="contenido">`.
+- **En celular**, extensión nuestra: la barra va en dos renglones, con «vista
+  previa» debajo de la palabra; la portada, a 12px del borde, y su marco, a 8px.
+- `Header` es la barra de las pantallas sin migrar. No la uses en una nueva.
+
 ## 6. Componentes
 
 Su aspecto está en `componentes.html`. Son **especificación**: se escriben en
@@ -224,6 +247,8 @@ sobre `tarjeta` son solo ornamento; si el trazo o el ícono dice algo, va en su
 - Sobre `noche` solo van `crema`, `oro` y `celeste`. El borde de un botón ahí, en
   `crema`.
 - La barra de avance lleva su cifra escrita al lado.
+- Delante del sol de fondo va solo `texto` (11.73 en claro): `texto-suave` ahí baja
+  a 4.37.
 
 ## 8. Migración
 
