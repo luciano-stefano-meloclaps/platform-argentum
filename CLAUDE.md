@@ -8,8 +8,6 @@ viejo.
 
 ## Estado actual
 
-- Next.js 16, Tailwind v4, ESLint 9 y Vitest. PostgreSQL 18 local en Docker,
-  base gestionada en Neon, aplicación desplegada en Vercel.
 - **Dos módulos existen**:
   - `catalogo`: punto de entrada `src/catalogo/catalogo.ts`, con tres funciones
     (`listarPorTipo`, `obtenerPorSlug`, `listarSlugs`), sus descriptores y la
@@ -18,13 +16,6 @@ viejo.
     Auth, con email y contraseña más Google (ADR 0019 y 0020). En producción
     espera sus variables de Vercel (#123).
 - **Todavía no existen** `moderacion`, `aprendizaje` ni `progreso`.
-- Contenido curado: **una** ficha, `contenido/procer/manuel-belgrano.ts`.
-- Rutas en `src/app/`:
-  - **Reales:** `/`, `/catalogo`, `/catalogo/[slug]`, `/ingresar`,
-    `/registrarse` y la ruta de protocolo `/api/auth/[...all]`.
-  - **Presentación con datos simulados:** `/ficha`, `/tarjetas`, `/quiz` y
-    `/quiz/resultado`.
-- Migraciones en `drizzle/`: la tabla `entidad` y las tablas de Better Auth.
 
 **El árbol se entrega verde.** Quien termina un ticket corre esto antes de
 decir que terminó:
@@ -44,6 +35,8 @@ Catálogo sobre Argentina para aprender: fichas, tarjetas de repaso, quiz
 individual y panel de progreso. Más adelante, propuestas de usuarios con
 moderación.
 
+- **MVP:** alcance y condición de terminado en el ADR 0031. Progreso, ligas,
+  panel y cuentas son de la etapa siguiente.
 - **Lector:** de doce años en adelante.
 - **Prosa:** épica, de registro alto, sin simplificar (ADR 0012). La regla
   verificable está en la skill `voz-narrativa`.
@@ -81,9 +74,10 @@ que no se puede olvidar:
   que algo compile. Todo import de valor lleva su extensión; los `import type`
   no la llevan. Si `pnpm lint` marca `import/extensions`, se corrige el import,
   nunca la regla.
-- **Marca Argentum, v1 más v2** (ADR 0008 y 0015). Lora reemplaza a Montserrat
-  en todo el sistema. **No se propone paleta ni tipografía.** La fuente citable
-  es la skill `identidad-argentum`.
+- **El sistema de diseño Argentum es la fuente de lo visual** (ADR 0032), con
+  copia en `docs/marca/argentum/`. **No se propone paleta ni tipografía.** Se
+  cita la skill `identidad-argentum`, que trae la equivalencia con los tokens
+  viejos: el código todavía no migró.
 - **Producción:**
   - Ejecuta escrituras **solo el `infra-specialist`**, por cualquier canal, con
     confirmación del usuario en cada ejecución. Nada de eso entra a `allow`
@@ -98,15 +92,22 @@ El proyecto avanza por **rebanadas con ticket** (issues de GitHub en
 `luciano-stefano-meloclaps/platform-argentum`). **Nada entra al historial sin
 un ticket que lo explique.**
 
+**El CTO no revisa cada cambio: el equipo trabaja solo y le informa por tanda.**
+El ciclo completo, las condiciones para mergear, quién resuelve cada duda y qué
+es siempre del CTO están en **`docs/agents/ciclo-de-trabajo.md`**.
+
+**Si sos la sesión principal, sos el orquestador.** Leé ese archivo al empezar a
+trabajar tickets, y no lo delegues en otro agente. Si el CTO dice «seguí», tomás
+el próximo ticket del «Orden de trabajo» (hoy, en #269) y no parás a preguntar
+entre uno y otro.
+
 ```
-arquitecto     alcance y ADR
-entrega        corte en rebanadas → APROBACIÓN → issues → reparte UN ticket
-especialista   escribe el código, deja el árbol verde, termina
-entrega        verifica contra el ticket → commit
-usuario        verifica el commit → entrega: push + PR contra development
-usuario        verifica el PR    → entrega: merge a development y cierra el ticket
-entrega        abre el PR development → main (si hay conflictos, antes reconcilia)
-usuario        mergea ese PR a main (merge commit, no squash) y despliega, cuando quiere
+orquestador    elige el próximo ticket libre, abre la rama y lo reparte
+especialista   construye y deja el árbol verde
+otro agente    revisa; lo que bloquea vuelve al especialista
+entrega        verifica contra el ticket → commit → PR → merge a development → cierra
+orquestador    sigue con el próximo; por tanda, le informa al CTO
+CTO            mergea development → main (merge commit, no squash) y despliega
 ```
 
 - **Commits.**
@@ -117,7 +118,7 @@ usuario        mergea ese PR a main (merge commit, no squash) y despliega, cuand
 - **Ramas.** `main` no recibe trabajo directo: ningún agente pushea ni mergea a
   `main`. Los PR de trabajo van contra `development`; el único PR contra `main`
   es `development` → `main`, que abre el `delivery-specialist` y mergea el
-  usuario. Si tiene conflictos, el `delivery-specialist` los resuelve antes en
+  CTO. Si tiene conflictos, el `delivery-specialist` los resuelve antes en
   `chore/<n>-reconcile-main`, con PR contra `development`
   (`docs/decisiones-menores.md` §7).
 - **Tracker.**
@@ -127,7 +128,8 @@ usuario        mergea ese PR a main (merge commit, no squash) y despliega, cuand
   - Detalle en `docs/agents/issue-tracker.md`.
 - **Regla de proceso vigente.** Hasta que el catálogo tenga entre cinco y ocho
   fichas curadas (#30), no se crean agentes, skills ni ADR de proceso nuevos.
-  Las rebanadas son de producto. Un arreglo de una guarda existente sí entra.
+  Las rebanadas son de producto. Un arreglo de una guarda existente sí entra. El
+  ciclo de trabajo fue una excepción pedida por el CTO.
 
 ## Equipo
 
@@ -137,8 +139,9 @@ orienta.
 
 | Nivel | Agente | Dueño de |
 | ----- | ------ | -------- |
-| 1 | `super-architect` | Qué se construye y por qué: alcance, ADR, `CONTEXT.md`, `docs/` |
-| 2 | `delivery-specialist` | El corte, los tickets, el reparto, los commits con ticket, y el push, el PR y el merge contra `development` |
+| — | La sesión principal | Orquestar: el próximo ticket, el reparto y el informe al CTO |
+| 1 | `super-architect` | Qué se construye y por qué: alcance, ADR, `CONTEXT.md`, `docs/`. La última parada de una duda antes del CTO |
+| 2 | `delivery-specialist` | El corte, los tickets, los commits con ticket, y el push, el PR y el merge contra `development` |
 | 3 | `backend-specialist` | Los cinco módulos, contratos, autorización y validación, `contenido/` y su importación |
 | 3 | `frontend-specialist` | Pantallas, componentes, estilos y accesibilidad |
 | 3 | `database-specialist` | Esquema, migraciones e índices; lee Neon, no escribe |
@@ -146,7 +149,7 @@ orienta.
 | backend | `narrative-specialist` | La voz de la prosa de cada ficha (skill `voz-narrativa`) |
 | backend | `historiador-specialist` | Investigar y contrastar fuentes; un dossier, nunca prosa (ADR 0014) |
 | frontend | `brand-specialist` | La identidad Argentum y sus tokens |
-| frontend | `ui-reviewer` | Auditar una pantalla terminada; reporta, no corrige |
+| frontend | `ui-reviewer` | Auditar una pantalla terminada; reporta, no corrige, y lo que bloquea frena el merge |
 | transversal | `typescript-specialist` | Los tipos que cruzan una costura; diseña y reporta, no escribe |
 
 **Agentes del plugin de Vercel.** Son consultores. No reciben tickets y los
@@ -195,8 +198,8 @@ clasificar el comando.
 | `docs/decisiones-pendientes.md` | Lo que todavía no se decidió, con su disparador y su regla interina |
 | `docs/decisiones-menores.md` | Decisiones chicas que no justifican un ADR |
 | `docs/runbooks/` | Cómo operar entornos, bases e identidad en producción |
-| `docs/marca/` | Sistema de diseño v1 y v2; no se editan, y donde los corrige un ADR gana el ADR |
-| `docs/agents/` | La configuración del tracker y de la documentación de dominio para las skills |
+| `docs/marca/` | `argentum/` es el sistema de diseño vigente, copia textual que no se edita a mano; v1 y v2 son historia. Donde un ADR los corrige, gana el ADR |
+| `docs/agents/` | El ciclo de trabajo (`ciclo-de-trabajo.md`), y la configuración del tracker y de la documentación de dominio para las skills |
 | `docs/tickets-del-arranque.md` | El razonamiento del corte del arranque (#5 a #14) |
 | `README.md` | El proyecto explicado para una persona. No es fuente de decisiones |
 
@@ -240,20 +243,10 @@ cita:
 
 ## Setup al clonar
 
-0. **En Windows**, antes de clonar, activá el Modo de programador
-   (Configuración → Sistema → Para programadores) y cloná con
-   `git clone -c core.symlinks=true …`. Las skills de terceros de
-   `.claude/skills/` son symlinks hacia `.agents/skills/`: si alguna aparece
-   como un archivo de una línea con una ruta, no carga. Se versionan como
-   symlinks; no se reemplazan por copias.
-1. Corré `claude` en la raíz y aceptá el diálogo de confianza y el servidor MCP
-   `context7` de `.mcp.json`.
-2. *(Opcional)* Exportá `CONTEXT7_API_KEY` en tu shell o en
-   `.claude/settings.local.json`. Nunca va en `.claude/settings.json` ni en
-   `.mcp.json`.
-3. El plugin `vercel@claude-plugins-official` está habilitado en
-   `.claude/settings.json` a propósito, para todo el equipo. El de Neon es
-   personal y va en `.claude/settings.local.json` (ADR 0021).
+Los pasos están en `README.md`, «Puesta en marcha». Dos reglas valen siempre:
+
+- Las skills de terceros se versionan como symlinks; no se reemplazan por copias.
+- `CONTEXT7_API_KEY` nunca va en `.claude/settings.json` ni en `.mcp.json`.
 
 ## Principio de arquitectura
 

@@ -38,27 +38,36 @@ alrededor de ese hecho: agregar un tipo nuevo tiene que ser barato (ver
 
 ### MVP
 
-- **Catálogo de lectura.** Listado y ficha por entidad, para todos los tipos.
+La definición completa, con la condición que dice cuándo está **terminado**, está
+en el [ADR 0031](docs/adr/0031-alcance-del-mvp.md). En resumen:
+
+- **Catálogo de lectura.** Listado y ficha, con cinco próceres publicados.
 - **Tarjetas de repaso.** Con la respuesta del lado de atrás.
-- **Quiz de preguntas.** Individual, con puntaje. Las preguntas y sus opciones
-  se generan a partir del propio catálogo, no se redactan a mano.
+- **Quiz de preguntas.** Individual, con los aciertos de la partida al final.
+
+Las tarjetas, las preguntas y sus opciones se generan a partir del propio
+catálogo, no se redactan a mano. No hace falta cuenta y no se guarda progreso.
+
+### Después del MVP
+
+La etapa siguiente:
+
+- **Cuentas.** El módulo ya existe (ADR 0019), pero ninguna pantalla exige
+  sesión y el MVP no depende de él.
 - **Progreso y panel de resultados.** Qué respondiste bien, qué mal, en qué
   temas fallás más.
-- **Puntos y ligas.** El puntaje cae en una liga fija: Cobre, Plata, Oro o
+- **Puntos y ligas.** Los puntos caen en una liga fija: Cobre, Plata, Oro o
   Litio, los metales del suelo argentino. **No se sube ni se baja de liga, y no
   se compite con nadie.** Es un incentivo, no un ranking.
 
-Las cuentas existen (ADR 0019), pero ninguna pantalla exige sesión y el
-progreso todavía no se guarda. **A quién se le atribuye el progreso de un
-visitante, y si se reconcilia con su cuenta cuando se registra, es una decisión
-abierta a propósito**: la audiencia arranca a los doce años
-(ADR 0012) y a esa edad se sigue siendo menor, así que persistir un
-identificador por navegador sigue siendo una decisión sobre datos de menores,
-no un detalle de implementación —la dimensión se aflojó con la nueva audiencia,
-pero no desapareció—. Está registrada, con su disparador y su regla interina,
-en [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md).
+**A quién se le atribuye el progreso de un visitante, y si se reconcilia con su
+cuenta cuando se registra, es una decisión abierta a propósito**: la audiencia
+arranca a los doce años (ADR 0012) y a esa edad se sigue siendo menor, así que
+persistir un identificador por navegador es una decisión sobre datos de menores,
+no un detalle de implementación. Está registrada, con su disparador y su regla
+interina, en [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md).
 
-### Después del MVP
+Más adelante:
 
 - **Propuestas de la comunidad.** Los usuarios proponen altas, modificaciones y
   bajas de contenido; **nada se publica sin que un administrador lo apruebe.**
@@ -137,6 +146,23 @@ aplicación (`pnpm dev`, `pnpm build`) usa sus valores y no los de `.env`, aunqu
 `pnpm db:migrate` y `drizzle.config.ts` sigan leyendo `.env`. Si la aplicación y
 las migraciones parecen apuntar a bases distintas, mirá primero si hay un
 `.env.local` olvidado.
+
+### Claude Code al clonar
+
+0. **En Windows**, antes de clonar, activá el Modo de programador
+   (Configuración → Sistema → Para programadores) y cloná con
+   `git clone -c core.symlinks=true …`. Las skills de terceros de
+   `.claude/skills/` son symlinks hacia `.agents/skills/`: si alguna aparece
+   como un archivo de una línea con una ruta, no carga. Se versionan como
+   symlinks; no se reemplazan por copias.
+1. Corré `claude` en la raíz y aceptá el diálogo de confianza y el servidor MCP
+   `context7` de `.mcp.json`.
+2. *(Opcional)* Exportá `CONTEXT7_API_KEY` en tu shell o en
+   `.claude/settings.local.json`. Nunca va en `.claude/settings.json` ni en
+   `.mcp.json`.
+3. El plugin `vercel@claude-plugins-official` está habilitado en
+   `.claude/settings.json` a propósito, para todo el equipo. El de Neon es
+   personal y va en `.claude/settings.local.json` (ADR 0021).
 
 ### Variables de identidad y entornos de Vercel
 
@@ -237,13 +263,13 @@ clasifican con etiquetas de tipo, área y prioridad; el esquema está en
 [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
 
 El trabajo con ticket llega a la rama **`development`**: el
-`delivery-specialist` pushea la rama de la rebanada y abre el *pull request*
-contra `development` —nunca contra `main`—, y lo mergea. Cada uno de esos dos
-pasos, push y merge, requiere la verificación explícita del usuario antes de
-ejecutarse.
+`delivery-specialist` pushea la rama de la rebanada, abre el *pull request*
+contra `development` —nunca contra `main`— y lo mergea cuando las pruebas pasan y
+otro agente revisó el cambio. No espera una aprobación por paso: el equipo avanza
+solo e informa por tanda. El detalle está en
+[`docs/agents/ciclo-de-trabajo.md`](docs/agents/ciclo-de-trabajo.md).
 
-Mergear `development` a `main` y desplegar sigue siendo **enteramente del
-usuario**, en su propio tiempo.
+Mergear `development` a `main` y desplegar es **siempre del dueño del proyecto**.
 
 ## Documentación
 
@@ -253,10 +279,10 @@ usuario**, en su propio tiempo.
 | [`docs/adr/`](docs/adr/) | Decisiones arquitectónicas, con su contexto y sus alternativas |
 | [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md) | Lo que **todavía no** se decidió, con su disparador y su regla interina |
 | [`docs/runbooks/`](docs/runbooks/) | Operación: entornos y bases, identidad en producción, migrar e importar en producción |
-| [`docs/marca/sistema-de-diseno.md`](docs/marca/sistema-de-diseno.md) | La identidad **Argentum** v1.0: paleta, tipografía y reglas de aplicación |
-| [`docs/marca/sistema-de-diseno-v2.md`](docs/marca/sistema-de-diseno-v2.md) | El giro museístico de Argentum ([ADR 0015](docs/adr/0015-identidad-visual-argentum-v2.md)): logotipo, concepto y tipografía nuevos |
+| [`docs/marca/argentum/`](docs/marca/argentum/README.md) | El sistema de diseño **Argentum**: color, tipografía, ornamento, componentes y modos claro y oscuro ([ADR 0032](docs/adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md)) |
+| [`docs/marca/`](docs/marca/README.md) | La procedencia de esa copia y las versiones anteriores, v1 y v2, superadas |
 | [`docs/tickets-del-arranque.md`](docs/tickets-del-arranque.md) | El corte del arranque en diez cimientos, y su razonamiento |
-| [`docs/agents/`](docs/agents/) | Configuración de las skills de ingeniería: tracker de issues y documentación de dominio |
+| [`docs/agents/`](docs/agents/) | El ciclo de trabajo de los agentes, y la configuración del tracker de issues y de la documentación de dominio |
 | [`.claude/skills/`](.claude/skills/) | Skills del proyecto: `convenciones-git`, `revision-de-ui`, `voz-narrativa`, `investigacion-historica` e `identidad-argentum` |
 | [`CLAUDE.md`](CLAUDE.md) | Contexto del proyecto para Claude Code, y el equipo de agentes |
 

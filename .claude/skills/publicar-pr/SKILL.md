@@ -1,21 +1,17 @@
 ---
 name: publicar-pr
-description: Push, PR y merge de una rebanada contra development, con los dos portones del usuario, y cierre de los tickets. Usala cuando una rebanada ya está commiteada y toca publicarla.
-when_to_use: Cuando el delivery-specialist terminó el commit y pregunta al usuario si publica, o cuando el usuario ya dijo que sí al push o al merge.
+description: Push, PR y merge de una rebanada contra development, con el permiso permanente del CTO, y cierre de los tickets. Usala cuando una rebanada ya está commiteada y revisada.
+when_to_use: Cuando el delivery-specialist terminó el commit y toca publicarlo, o cuando hay que abrir el PR de development a main.
 ---
 
 # Publicar: push, PR y merge
 
-Hooks que lo hacen cumplir: `bloquear-git-push.sh` y `limitar-gh.sh`. Nunca
+El push y el merge a `development` tienen permiso permanente del CTO
+(`docs/agents/ciclo-de-trabajo.md`): no se pregunta, se cumplen las condiciones.
+Hooks que ponen el límite: `bloquear-git-push.sh` y `limitar-gh.sh`. Nunca
 `main`, nunca forzado, `--base development` siempre literal.
 
-## Portón 1 — antes del push
-
-Terminá el turno con sha, título y qué quedó hecho, y preguntá si lo publicás.
-**Sin un sí explícito del usuario no se pushea.** Un "seguí" de otro ticket no
-vale.
-
-Con el sí:
+## 1. Push y PR
 
 ```bash
 rtk git push -u origin <rama>
@@ -31,33 +27,48 @@ Cuerpo, corto y con esta forma (sin `Closes` ni `Fixes`):
 - #12 — <título>
 ## Criterios de aceptación
 - Verificado con <comando>: <criterio>
-- A verificar por el usuario: <criterio>
+- A ver por el CTO: <criterio>
+## Revisión
+- <quién revisó, y qué bloqueaba y se corrigió>
 ```
 
-Comentá cada issue con el número de PR, dejalo **abierto** y mové su tarjeta a
-**`En revisión`** (`publicar-issues`, sección «Mover la tarjeta»).
+Mové la tarjeta a **`En revisión`** (`publicar-issues`, sección «Mover la
+tarjeta»).
 
-## Portón 2 — antes del merge
+## 2. Antes de mergear
 
-Terminá el turno con el número de PR y preguntá si lo mergeás. Con el sí:
+- Las condiciones de `ciclo-de-trabajo.md` están cumplidas.
+- El PR no es de los que esperan al CTO: guardas y permisos, texto o imagen de
+  una ficha, o borrado de datos.
+- Las verificaciones del PR terminaron en verde y es mergeable:
+  ```bash
+  rtk gh pr checks <n> --watch
+  rtk gh pr view <n> --json baseRefName,mergeable,mergeStateStatus
+  ```
+
+Si una verificación falla, no se mergea: vuelve al especialista con la salida.
+
+## 3. Merge
 
 ```bash
 rtk gh pr merge <n> --squash
 ```
 
-(`--merge` o `--rebase` solo si el usuario lo pidió.)
+Con `--merge` solo la reconciliación con `main` (`release-a-main.md`).
 
-## Cierre de tickets
+## 4. Cierre de tickets
 
-Solo con el PR mergeado en `development`; se comprueba, no se supone:
+Solo con el PR mergeado; se comprueba, no se supone:
 
 ```bash
 rtk gh pr view <n> --json state,mergedAt
 rtk gh issue close <t> --comment "Mergeado en development por el PR #<n>."
 ```
 
-Un ticket con algún criterio sin marca («verificado con…» o «a verificar por el
-usuario») sigue abierto.
+Un ticket con un criterio sin verificar y sin la marca «a ver por el CTO» sigue
+abierto. Después, sacá `bloqueada` a los tickets que quedaron libres.
 
-Si el usuario dice que no a un portón: no insistas, dejá el estado como está y
-reportalo. El merge a `main` y el despliegue son del usuario.
+## Si algo te frena
+
+Un permiso denegado no se rodea: dejá el PR abierto y reportalo. El resto del
+ciclo sigue.
