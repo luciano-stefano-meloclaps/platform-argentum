@@ -138,6 +138,23 @@ aplicación (`pnpm dev`, `pnpm build`) usa sus valores y no los de `.env`, aunqu
 las migraciones parecen apuntar a bases distintas, mirá primero si hay un
 `.env.local` olvidado.
 
+### Claude Code al clonar
+
+0. **En Windows**, antes de clonar, activá el Modo de programador
+   (Configuración → Sistema → Para programadores) y cloná con
+   `git clone -c core.symlinks=true …`. Las skills de terceros de
+   `.claude/skills/` son symlinks hacia `.agents/skills/`: si alguna aparece
+   como un archivo de una línea con una ruta, no carga. Se versionan como
+   symlinks; no se reemplazan por copias.
+1. Corré `claude` en la raíz y aceptá el diálogo de confianza y el servidor MCP
+   `context7` de `.mcp.json`.
+2. *(Opcional)* Exportá `CONTEXT7_API_KEY` en tu shell o en
+   `.claude/settings.local.json`. Nunca va en `.claude/settings.json` ni en
+   `.mcp.json`.
+3. El plugin `vercel@claude-plugins-official` está habilitado en
+   `.claude/settings.json` a propósito, para todo el equipo. El de Neon es
+   personal y va en `.claude/settings.local.json` (ADR 0021).
+
 ### Variables de identidad y entornos de Vercel
 
 El módulo `identidad` (Better Auth, ADR 0019) necesita `BETTER_AUTH_SECRET`,

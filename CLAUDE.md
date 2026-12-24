@@ -8,8 +8,6 @@ viejo.
 
 ## Estado actual
 
-- Next.js 16, Tailwind v4, ESLint 9 y Vitest. PostgreSQL 18 local en Docker,
-  base gestionada en Neon, aplicación desplegada en Vercel.
 - **Dos módulos existen**:
   - `catalogo`: punto de entrada `src/catalogo/catalogo.ts`, con tres funciones
     (`listarPorTipo`, `obtenerPorSlug`, `listarSlugs`), sus descriptores y la
@@ -18,13 +16,6 @@ viejo.
     Auth, con email y contraseña más Google (ADR 0019 y 0020). En producción
     espera sus variables de Vercel (#123).
 - **Todavía no existen** `moderacion`, `aprendizaje` ni `progreso`.
-- Contenido curado: **una** ficha, `contenido/procer/manuel-belgrano.ts`.
-- Rutas en `src/app/`:
-  - **Reales:** `/`, `/catalogo`, `/catalogo/[slug]`, `/ingresar`,
-    `/registrarse` y la ruta de protocolo `/api/auth/[...all]`.
-  - **Presentación con datos simulados:** `/ficha`, `/tarjetas`, `/quiz` y
-    `/quiz/resultado`.
-- Migraciones en `drizzle/`: la tabla `entidad` y las tablas de Better Auth.
 
 **El árbol se entrega verde.** Quien termina un ticket corre esto antes de
 decir que terminó:
@@ -240,20 +231,10 @@ cita:
 
 ## Setup al clonar
 
-0. **En Windows**, antes de clonar, activá el Modo de programador
-   (Configuración → Sistema → Para programadores) y cloná con
-   `git clone -c core.symlinks=true …`. Las skills de terceros de
-   `.claude/skills/` son symlinks hacia `.agents/skills/`: si alguna aparece
-   como un archivo de una línea con una ruta, no carga. Se versionan como
-   symlinks; no se reemplazan por copias.
-1. Corré `claude` en la raíz y aceptá el diálogo de confianza y el servidor MCP
-   `context7` de `.mcp.json`.
-2. *(Opcional)* Exportá `CONTEXT7_API_KEY` en tu shell o en
-   `.claude/settings.local.json`. Nunca va en `.claude/settings.json` ni en
-   `.mcp.json`.
-3. El plugin `vercel@claude-plugins-official` está habilitado en
-   `.claude/settings.json` a propósito, para todo el equipo. El de Neon es
-   personal y va en `.claude/settings.local.json` (ADR 0021).
+Los pasos están en `README.md`, «Puesta en marcha». Dos reglas valen siempre:
+
+- Las skills de terceros se versionan como symlinks; no se reemplazan por copias.
+- `CONTEXT7_API_KEY` nunca va en `.claude/settings.json` ni en `.mcp.json`.
 
 ## Principio de arquitectura
 
