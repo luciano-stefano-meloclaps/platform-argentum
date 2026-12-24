@@ -1,67 +1,57 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { listarPorTipo } from "../../catalogo/catalogo.ts";
-import { Header } from "../header.tsx";
+import { Portada } from "../portada.tsx";
+import { obtenerCapitulosDelCatalogo } from "./listado-catalogo.datos.ts";
+import { ListadoCatalogo } from "./listado-catalogo.tsx";
 
 /**
- * La puerta de entrada al catálogo (ticket #33): lista las entidades de tipo
- * `procer` y enlaza cada una a su ficha en `/catalogo/<slug>` (ticket #32, en
- * paralelo — sin el tipo en la URL, ADR 0013).
+ * El Catálogo (ticket #274): todas las fichas publicadas, por capítulo, con
+ * filtros y buscador. Cada grupo se enlaza con `/catalogo#<capítulo>`.
  *
- * Server Component, sin ninguna API dinámica (sin `cookies`, `headers`,
- * `searchParams`): Next la prerenderiza en build. `listarPorTipo` es la única
- * llamada del módulo `catalogo` que esta pantalla necesita (ADR 0002) — la
- * capa web no toca la tabla `entidad`.
- *
- * Sin búsqueda, sin filtros y sin paginación: fuera del alcance de esta
- * rebanada.
+ * Next la prerenderiza en el build: no lee `searchParams` ni ninguna otra API
+ * dinámica, y el filtrado corre en el navegador.
  */
 export const metadata: Metadata = {
-  title: "Próceres | Argentum",
-  description: "El catálogo de próceres de Argentum, con acceso a la ficha de cada uno.",
+  title: "Catálogo | Argentum",
+  description: "Todas las fichas de Argentum, por capítulo, con un buscador por tema.",
 };
 
 export default async function PaginaCatalogo() {
-  const proceres = await listarPorTipo("procer");
+  const capitulos = await obtenerCapitulosDelCatalogo();
 
   return (
-    <>
-      <Header seccion="catalogo" />
-      <main id="contenido" className="mx-auto max-w-5xl px-lg py-2xl">
-        <h1 className="font-titulo text-h1 text-texto-titulo">Próceres</h1>
-        <p className="mt-sm max-w-2xl font-cuerpo text-body-lg text-texto-secundario">
-          Las fichas de próceres cargadas en el catálogo, una por una.
-        </p>
+    <div className="ar-pantalla">
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 p-6">
+        <Portada
+          seccion="catalogo"
+          fondo={
+            // Se apoya en la línea celeste del marco. En celular el texto termina más arriba, para no taparlo.
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-6 bottom-3.75 ar-sol w-60 text-ar-filete-oro-tenue md:right-14 md:bottom-4.75 md:w-95"
+            />
+          }
+        >
+          <div className="flex max-w-170 flex-col gap-4 pt-12 pb-18 md:pb-12">
+            <p className="flex items-center gap-3 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-celeste-700 uppercase">
+              <span aria-hidden="true" className="ar-raya" />
+              Catálogo
+            </p>
+            <h1 id="titulo-catalogo" className="font-ar-titulo text-ar-display">
+              Todas las fichas
+            </h1>
+            <p className="text-ar-xl text-pretty italic">Elegí un capítulo o buscá un tema.</p>
+          </div>
+        </Portada>
 
-        {proceres.length === 0 ? (
-          <p className="mt-2xl rounded-lg border border-borde-default bg-blanco p-lg font-cuerpo text-body text-texto-secundario">
-            Todavía no hay próceres cargados en el catálogo. Volvé a pasar más
-            adelante.
-          </p>
-        ) : (
-          <ul className="mt-2xl grid grid-cols-1 gap-lg sm:grid-cols-2 lg:grid-cols-3">
-            {proceres.map((procer) => (
-              <li key={procer.slug}>
-                <Link
-                  href={`/catalogo/${procer.slug}`}
-                  className="group block overflow-hidden rounded-xl border border-borde-default bg-blanco shadow-sombra-sm motion-safe:transition-shadow hover:shadow-sombra-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
-                >
-                  <div className="relative h-[92px] border-b-[3px] border-dorado-filete bg-celeste-400">
-                    <span className="absolute -top-[15px] left-xl inline-flex items-center rounded-sm bg-cat-proceres-bg px-sm py-xs text-chip uppercase text-cat-proceres-text">
-                      Prócer
-                    </span>
-                  </div>
-                  <div className="p-lg">
-                    <h2 className="font-titulo text-h3 text-texto-titulo">{procer.nombre}</h2>
-                    <p className="mt-xs line-clamp-3 font-cuerpo text-body text-texto-cuerpo">{procer.datos.resumen}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </main>
-    </>
+        {/* El título está en la portada, afuera del `<main>`: sin esto, la región no tendría nombre. */}
+        <main
+          aria-labelledby="titulo-catalogo"
+          className="flex flex-col gap-12 pb-12 max-md:-mx-3 md:px-[clamp(0px,4vw,--spacing(12))]"
+        >
+          <ListadoCatalogo capitulos={capitulos} />
+        </main>
+      </div>
+    </div>
   );
 }

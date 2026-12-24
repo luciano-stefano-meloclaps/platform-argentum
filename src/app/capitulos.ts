@@ -1,0 +1,60 @@
+import type { Entidad } from "../catalogo/catalogo.ts";
+
+/**
+ * Los cinco capítulos del catálogo, en su orden fijo, y a cuál pertenece cada
+ * tipo (ADR 0034). Es el único lugar donde está escrito.
+ *
+ * El número es del capítulo y no de la lista: Próceres es el V aunque sea el
+ * único con fichas. El `id` es también el ancla de su grupo en el listado
+ * (`/catalogo#proceres`), y el `icono`, el nombre del dibujo en `iconos.tsx`.
+ *
+ * El color va en clases de Tailwind, enteras, porque Tailwind lee el código como
+ * texto y no encuentra una clase armada por partes. `texto` sirve también para
+ * los trazos y el ícono, con `currentColor`. En Geografía el rombo es más claro
+ * que el resto: ese tono es solo para adornos (ADR 0033).
+ */
+export const CAPITULOS = [
+  {
+    id: "historia",
+    numero: "I",
+    nombre: "Historia",
+    icono: "scroll",
+    color: { texto: "text-ar-vino", rombo: "text-ar-vino", tinte: "bg-ar-vino-100" },
+  },
+  {
+    id: "geografia",
+    numero: "II",
+    nombre: "Geografía",
+    icono: "mountains",
+    color: { texto: "text-ar-celeste-700", rombo: "text-ar-celeste", tinte: "bg-ar-celeste-100" },
+  },
+  {
+    id: "arquitectura",
+    numero: "III",
+    nombre: "Arquitectura",
+    icono: "buildings",
+    color: { texto: "text-ar-violeta", rombo: "text-ar-violeta", tinte: "bg-ar-violeta-100" },
+  },
+  {
+    id: "cultura",
+    numero: "IV",
+    nombre: "Cultura",
+    icono: "music-notes",
+    color: { texto: "text-ar-laurel", rombo: "text-ar-laurel", tinte: "bg-ar-laurel-100" },
+  },
+  {
+    id: "proceres",
+    numero: "V",
+    nombre: "Próceres",
+    icono: "feather",
+    color: { texto: "text-ar-marino", rombo: "text-ar-marino", tinte: "bg-ar-marino-100" },
+  },
+] as const;
+
+export type Capitulo = (typeof CAPITULOS)[number];
+export type IdDeCapitulo = Capitulo["id"];
+
+/** Un tipo nuevo no compila hasta que su capítulo esté escrito acá. */
+export const CAPITULO_DE_TIPO = {
+  procer: "proceres",
+} satisfies Record<Entidad["tipo"], IdDeCapitulo>;
