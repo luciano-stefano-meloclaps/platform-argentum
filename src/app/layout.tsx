@@ -1,31 +1,26 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Lora } from "next/font/google";
+import { Cormorant_Garamond, Literata, Lora, Montserrat } from "next/font/google";
 
 import "./globals.css";
 import { Header } from "./header.tsx";
 
 /*
- * Las dos familias de la identidad Argentum, auto-hospedadas con
- * `next/font/google` por la corrección 5 del ADR 0008: sin esto, el
+ * Cormorant Garamond y Lora son las dos familias que usan hoy las pantallas,
+ * auto-hospedadas con `next/font/google` (ADR 0032, antes 0008): sin esto, el
  * `@import` a Google Fonts haría una petición a un tercero desde el
  * navegador del chico y produciría salto de layout.
  *
  * Cada una expone su variable CSS, que el bloque `@theme` de `globals.css`
- * referencia como `--font-titulo` y `--font-cuerpo`. Los pesos pedidos son
- * los que la escala tipográfica realmente usa: 400 y 600 para
- * Cormorant Garamond (400 para logotipo, display/h1/h2 y cifras destacadas
+ * referencia como `--font-titulo` y `--font-cuerpo`. Los pesos que usa la
+ * escala tipográfica son 400 y 600 para Cormorant Garamond (400 para logotipo, display/h1/h2 y cifras destacadas
  * por el ADR 0015 — `.au`, las cifras del hero y su `<h1>` en `font-normal`
  * no llevan ninguna otra clase de peso, así que dependen de que el 400 esté
- * realmente cargado como variante propia; 600 para h3 y kickers; el 700 ya
- * no se carga porque ningún título lo usa), 400/500/600 para Lora (cuerpo,
+ * realmente cargado; 600 para h3 y kickers), 400/500/600 para Lora (cuerpo,
  * label, botón, meta). Cormorant Garamond carga además la itálica: el único peso con
  * el que se usa `italic` en la interfaz es el 400 (epíteto y pie de
  * imagen de la ficha, hint y nota de cierre de `/tarjetas`, pista del quiz,
  * meta de las láminas, resumen del resultado; todos `font-titulo` sin clase
- * de peso). `next/font` no permite pedir un solo peso por estilo: emite las
- * declaraciones 400/600 de la itálica, pero Google sirve la itálica
- * como un único archivo variable, así que los pesos de más no agregan
- * ningún archivo que descargar. Sin la itálica el navegador fabricaba una oblicua sintética, que
+ * de peso). Sin la itálica el navegador fabricaba una oblicua sintética, que
  * deforma el trazo fino/grueso de la fuente. Lora no se usa en itálica en
  * ningún componente, así que no la carga.
  *
@@ -42,7 +37,16 @@ import { Header } from "./header.tsx";
  */
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  /*
+   * Sin `weight`: la fuente variable, con todos sus pesos. El sistema de diseño
+   * nuevo suma el 500 itálica (ADR 0032, estilo `cita`), y es el mismo archivo
+   * que ya se descargaba.
+   *
+   * No conviene volver a una lista de pesos. Para esos pedidos Google responde
+   * a veces con direcciones `/l/font?kit=…&skey=…`, que Turbopack no sabe leer:
+   * `next dev` y `next build` fallan al azar con «Can't resolve
+   * '@vercel/turbopack-next/internal/font/google/font'».
+   */
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-cormorant-garamond",
@@ -50,9 +54,41 @@ const cormorantGaramond = Cormorant_Garamond({
 
 const lora = Lora({
   subsets: ["latin"],
+  /*
+   * Lora sí conserva la lista, con ese riesgo, hasta que se retire (#273): hay
+   * textos que piden 700 y hoy se ven en 600. Con la variable, engrosarían.
+   */
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-lora",
+});
+
+/*
+ * Las dos familias que suma el sistema de diseño Argentum (ADR 0032):
+ * Montserrat para la interfaz (500, 600 y 700) y Literata para la lectura (400
+ * y 600). Conviven con Lora hasta que migren todas las pantallas. Van sin
+ * `weight` por lo mismo que Cormorant Garamond.
+ *
+ * `preload: false` mientras ninguna pantalla las use: precargarlas acá haría
+ * que toda visita baje dos archivos sin un solo texto que los necesite. El
+ * ticket que lleve cada una a su primera pantalla le quita esta línea.
+ *
+ * Literata va sin su eje de tamaño óptico (`opsz`), que el sistema sí pide en
+ * `bundle.css`: con él, el archivo pasa de 53 a 110 KB, y a los 13 y 17px de
+ * sus dos estilos el dibujo es casi igual al que trae por defecto, de 14.
+ */
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-montserrat",
+});
+
+const literata = Literata({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-literata",
 });
 
 export const metadata: Metadata = {
@@ -62,7 +98,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${cormorantGaramond.variable} ${lora.variable}`}>
+    <html
+      lang="es"
+      className={`${cormorantGaramond.variable} ${lora.variable} ${montserrat.variable} ${literata.variable}`}
+    >
       {/*
        * Fondo y tipografía por defecto del documento: `bg-crema` (nunca
        * blanco puro, sistema de diseño §3) y `font-cuerpo` (Lora, ADR 0015).

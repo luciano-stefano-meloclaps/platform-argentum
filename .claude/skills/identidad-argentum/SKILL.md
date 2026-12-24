@@ -77,6 +77,10 @@ Se cargan con `next/font/google`. Nunca con `@import`.
 | `ui` · `ui-s` | 14/20 · 12/16, 500 | Navegación y controles · ayudas |
 | `cuerpo` · `cuerpo-s` | 17/28 · 13/18, 400 | Lecturas · bajadas breves |
 
+- **La clase es `text-` más el nombre:** `text-titulo-xl`, `text-rotulo`,
+  `text-cuerpo`. Ya trae familia, peso, itálica y mayúsculas; no fija el color.
+- En celular, el título de portada baja un escalón:
+  `text-titulo-l md:text-titulo-xl`.
 - Ningún texto baja de **11px**.
 - La medida de lectura es de 60 a 70 caracteres.
 - Las mayúsculas las aplica el estilo. El texto se escribe «Empezar el juego».
@@ -188,6 +192,14 @@ Se borra esta sección cuando se cierre la migración (ADR 0032).
 - El **modo oscuro no se activa** hasta que migren todas las pantallas.
 - Los colores en `globals.css` llevan el prefijo de Tailwind:
   `azul-texto` → `--color-azul-texto` → `text-azul-texto`.
+- La forma, igual: `rounded-radio-suave` y `shadow-sombra-carta`. En la lámina,
+  que tiene el borde dentado, `drop-shadow-sombra-carta`.
+- Montserrat y Literata se cargan sin precarga mientras nadie las usa. El primer
+  ticket que lleve cada una a una pantalla le quita `preload: false` en
+  `layout.tsx`.
+- El modo oscuro está declarado en `[data-theme="dark"]`, y el atributo va en
+  `<html>`. Lo pone solo el ticket de cierre. **No uses `dark:`** en una pantalla:
+  en Tailwind sigue al sistema operativo, no a ese atributo.
 
 | Token viejo | Token nuevo |
 | --- | --- |

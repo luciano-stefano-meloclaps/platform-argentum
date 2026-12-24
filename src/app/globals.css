@@ -8,8 +8,206 @@
 
 /*
  * ============================================================================
+ * Sistema de diseño Argentum: los tokens vigentes (ADR 0032)
+ * ============================================================================
+ * Fuente: docs/marca/argentum/tokens.json, copiado valor por valor. Para qué
+ * sirve cada uno: skill `identidad-argentum`.
+ *
+ * Conviven con los tokens viejos, que empiezan en el bloque siguiente, hasta
+ * el cierre de la migración (#273). Una pantalla usa un juego o el otro, nunca
+ * los dos.
+ */
+@theme {
+  /*
+   * Falta `crema`: ya está en el bloque viejo, con el mismo valor claro. Al
+   * borrar ese bloque hay que traerlo acá.
+   */
+  --color-papel: #fffdf8;
+  --color-crema-honda: #f3eadb;
+  --color-linea: #e3d6bf;
+  --color-linea-fuerte: #8c7b58;
+  --color-tinta: #1b2633;
+  --color-tinta-suave: #5a6270;
+  --color-azul: #0a3d66;
+  --color-on-azul: #fbf7f0;
+  --color-azul-texto: #0a3d66;
+  --color-azul-tenue: #e6edf3;
+  --color-oro: #e3be5c;
+  --color-oro-texto: #86651a;
+  --color-on-oro: #1b2633;
+  --color-laurel: #2f6b45;
+  --color-vino: #a8322d;
+  --color-liga-hierro: #4a4540;
+  --color-liga-cobre: #9a5a2b;
+  --color-liga-plata: #5f6b77;
+  --color-liga-litio: #2a5a9e;
+
+  /* `layout.tsx` carga las tres fuentes y expone estas variables. */
+  --font-display: var(--font-cormorant-garamond), Garamond, "Times New Roman", serif;
+  --font-ui: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-lectura: var(--font-literata), Georgia, serif;
+
+  --radius-radio-suave: 4px;
+
+  /*
+   * La sombra va en dos pasos porque `shadow-*` copia el valor adentro de la
+   * clase: escrita acá, no cambiaría en modo oscuro. Con `var()`, la clase lee
+   * `--sombra-carta`, que sí cambia. `drop-shadow-*` es para la lámina, que
+   * tiene el borde dentado.
+   */
+  --shadow-sombra-carta: var(--sombra-carta);
+  --drop-shadow-sombra-carta: var(--sombra-carta);
+}
+
+:root {
+  --sombra-carta: 0 6px 10px rgba(10, 61, 102, 0.18);
+}
+
+/*
+ * Modo oscuro: declarado y apagado. Nadie pone `data-theme` todavía, porque una
+ * pantalla sin migrar se vería rota; se enciende en el cierre (#273). El
+ * atributo va en `<html>`: más adentro, `drop-shadow-sombra-carta` seguiría con
+ * la sombra clara.
+ */
+[data-theme="dark"] {
+  --color-crema: #08101d;
+  --color-papel: #283d5a;
+  --color-crema-honda: #0f1a2c;
+  --color-linea: #405a7a;
+  --color-linea-fuerte: #8aa3bf;
+  --color-tinta: #f4ecdc;
+  --color-tinta-suave: #b9c3cf;
+  --color-azul: #215a92;
+  --color-on-azul: #fbf7f0;
+  --color-azul-texto: #a3d2f2;
+  --color-azul-tenue: #36587f;
+  --color-oro: #f0d283;
+  --color-oro-texto: #ecca70;
+  --color-on-oro: #1b2633;
+  --color-laurel: #8fd0a8;
+  --color-vino: #f4978c;
+  --color-liga-hierro: #746c63;
+  --color-liga-cobre: #9a5a2b;
+  --color-liga-plata: #5f6b77;
+  --color-liga-litio: #3367ad;
+
+  --sombra-carta: 0 6px 12px rgba(0, 0, 0, 0.55);
+}
+
+/*
+ * Estilos de texto. Son `@utility` y no `--text-*` porque así una sola clase
+ * trae también la familia, la itálica y las mayúsculas. No fijan el color.
+ */
+@utility text-titulo-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility text-titulo-l {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 600;
+}
+
+@utility text-titulo-m {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+}
+
+@utility text-titulo-s {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+@utility text-cita {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+@utility text-cifra {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 600;
+}
+
+@utility text-seccion {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+@utility text-rotulo {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@utility text-boton {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility text-opcion {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+@utility text-ui {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+@utility text-ui-s {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+@utility text-cuerpo {
+  font-family: var(--font-lectura);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+@utility text-cuerpo-s {
+  font-family: var(--font-lectura);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+/*
+ * ============================================================================
  * Tokens de la identidad Argentum — ticket #26 (ADR 0008)
  * ============================================================================
+ * Juego viejo, superado por el ADR 0032: solo para pantallas sin migrar.
+ *
  * Fuente: docs/marca/sistema-de-diseno.md (v1.0), sección 11, con las
  * seis correcciones de contraste, los tres pesos tipográficos y las dos
  * reglas de uso del ADR 0008 ya aplicados. Donde el ADR corrige a la marca,
