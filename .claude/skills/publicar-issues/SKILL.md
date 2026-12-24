@@ -101,6 +101,12 @@ un archivo fuera del repo y pasalo con `--body-file`.
 
 ## Reglas duras
 
+- **Editar un cuerpo lo reemplaza entero.** `--body-file` no suma: pisa. Para
+  agregar una línea, bajá el cuerpo a un archivo, editá ese archivo y publicalo
+  completo. Después comprobá el largo con
+  `rtk proxy gh issue view <n> --json body --jq '.body|length'`: si bajó sin que
+  hayas quitado texto, se perdió algo. Las versiones anteriores están en
+  `userContentEdits`, por `gh api graphql`.
 - No cerrar como descartado un issue ajeno al encargo: se propone en el informe.
 - Cerrar es de `publicar-pr`: solo con el PR mergeado en `development`.
 - Dependencias siempre como texto, nunca con `gh api`.
