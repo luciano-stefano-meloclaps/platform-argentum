@@ -2,11 +2,27 @@
 
 | Ruta | Qué es |
 | ---- | ------ |
-| [`argentum/`](argentum/README.md) | **El sistema vigente** ([ADR 0032](../adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md)). Copia textual del artifact del CTO |
+| [`system-argentum/`](system-argentum/) | **El sistema vigente**, «La Biblia» ([ADR 0033](../adr/0033-la-biblia-es-el-sistema-de-diseno.md)). Copia textual del diseño del CTO |
+| [`argentum/`](argentum/README.md) | El sistema del [ADR 0032](../adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md), superado. Solo historia |
 | [`sistema-de-diseno.md`](sistema-de-diseno.md) | v1.0, superada. Solo historia |
 | [`sistema-de-diseno-v2.md`](sistema-de-diseno-v2.md) | v2, superada. Solo historia |
 
-## La copia de `argentum/`
+## La copia de `system-argentum/`
+
+- **Origen:** el diseño «System Argentum» del CTO, copiado el 2026-12-24. Es
+  privado y no se enlaza: el repositorio es público.
+- **Qué trae:** los valores de los dos modos (`argentum-tema.css`), la guía
+  (`biblia.html`), las piezas armadas (`componentes.html`) y los dos soles
+  (`sol-de-mayo.svg` y `sol-de-mayo-chico.svg`, el de menos de 120px).
+- **Qué no trae:** `support.js`, el programa que arma las dos páginas. Sin él no
+  se ven como en el diseño: se leen como código. Tampoco las pantallas, que se le
+  piden a la sesión principal.
+
+**No se edita a mano.** Si el diseño cambia, se reemplaza la copia entera y se
+actualiza la fecha de acá. Una corrección del proyecto va en un ADR, y una
+extensión, en la skill `identidad-argentum`.
+
+## La copia de `argentum/`, superada
 
 - **Origen:** <https://claude.ai/artifact/H2aQFubZLtNdoagwmL5dmd>
 - **Versión copiada:** `1798074541-b724`, el 2026-12-23.
@@ -17,6 +33,4 @@
   `bundle.js` y `index.d.ts`, porque el bundle no se importa; y las vistas
   previas. La guía nombra algunos de esos archivos: están en el artifact.
 
-**No se edita a mano.** Si el artifact cambia, se reemplaza la copia entera y se
-actualiza la versión de acá. Una corrección del proyecto va en un ADR, y una
-extensión, en la skill `identidad-argentum`.
+Queda como estaba: ya no se actualiza.

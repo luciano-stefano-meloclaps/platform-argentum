@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { listarSlugs, obtenerPorSlug, type Entidad } from "../../../catalogo/catalogo.ts";
+import { Header } from "../../header.tsx";
 import { FichaProcer } from "./ficha-procer.tsx";
 
 /**
@@ -62,9 +63,12 @@ export default async function PaginaFicha({ params }: PageProps<"/catalogo/[slug
   if (entidad === undefined) notFound();
 
   return (
-    <main id="contenido" className="mx-auto max-w-3xl px-lg py-2xl">
-      {renderizarFicha(entidad)}
-    </main>
+    <>
+      <Header seccion="catalogo" interior />
+      <main id="contenido" className="mx-auto max-w-3xl px-lg py-2xl">
+        {renderizarFicha(entidad)}
+      </main>
+    </>
   );
 }
 

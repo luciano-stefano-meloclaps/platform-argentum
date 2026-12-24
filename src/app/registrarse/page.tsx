@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { registrarseConFormulario } from "./acciones.ts";
 import { FormularioDeRegistro } from "./formulario-de-registro.tsx";
 import { BotonContinuarConGoogle } from "../boton-continuar-con-google.tsx";
+import { Header } from "../header.tsx";
 
 /**
  * La pantalla "Registrarse" (ticket #113, ADR 0019): alta de cuenta con
@@ -29,17 +30,20 @@ export const metadata: Metadata = {
 
 export default function PaginaDeRegistro() {
   return (
-    <main id="contenido" className="mx-auto max-w-[480px] px-lg py-2xl">
-      <h1 className="text-balance font-titulo text-h1 text-texto-titulo">Creá tu cuenta</h1>
-      <p className="mt-sm font-cuerpo text-body-lg text-texto-secundario">
-        Con tu cuenta vas a poder guardar tu avance a medida que el catálogo lo permita.
-      </p>
+    <>
+      <Header />
+      <main id="contenido" className="mx-auto max-w-[480px] px-lg py-2xl">
+        <h1 className="text-balance font-titulo text-h1 text-texto-titulo">Creá tu cuenta</h1>
+        <p className="mt-sm font-cuerpo text-body-lg text-texto-secundario">
+          Con tu cuenta vas a poder guardar tu avance a medida que el catálogo lo permita.
+        </p>
 
-      <FormularioDeRegistro accion={registrarseConFormulario} />
+        <FormularioDeRegistro accion={registrarseConFormulario} />
 
-      <p className="mt-lg text-center font-cuerpo text-caption text-texto-terciario">o</p>
+        <p className="mt-lg text-center font-cuerpo text-caption text-texto-terciario">o</p>
 
-      <BotonContinuarConGoogle />
-    </main>
+        <BotonContinuarConGoogle />
+      </main>
+    </>
   );
 }

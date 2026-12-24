@@ -18,9 +18,9 @@
   primera mitad de la Regla 6: la vista-modelo es el `<nombre>.datos.ts`
   hermano del componente, y no existen `vista-modelo.ts` ni `_componentes/`;
   donde este documento dice `vista-modelo.ts`, léase `*.datos.ts`. **Se lee
-  además con el [ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)**:
+  además con el [ADR 0033](0033-la-biblia-es-el-sistema-de-diseno.md)**:
   donde la Regla 7 y la deuda técnica hablan del «marco circular» del retrato,
-  rige la ventana de doble marco del sistema de diseño Argentum.
+  rige el marco recto de la pantalla Ficha del diseño del CTO.
 - **Fecha de la decisión:** 2026-09-09
 - **Fecha de este documento:** 2026-09-16 (recuperado y renumerado; ver nota)
 - **Decide:** el usuario (el patrón); **redacta:** el `super-architect`

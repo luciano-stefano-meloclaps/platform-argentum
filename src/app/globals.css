@@ -8,218 +8,392 @@
 
 /*
  * ============================================================================
- * Sistema de diseño Argentum: los tokens vigentes (ADR 0032)
+ * Sistema de diseño Argentum, «La Biblia»: los tokens vigentes (ADR 0033)
  * ============================================================================
- * Fuente: docs/marca/argentum/tokens.json, copiado valor por valor. Para qué
- * sirve cada uno: skill `identidad-argentum`.
+ * Fuente: docs/marca/system-argentum/argentum-tema.css, copiado valor por valor;
+ * solo cambian las familias, que son las de `next/font`. Para qué sirve cada
+ * uno: skill `identidad-argentum`.
  *
- * Conviven con los tokens viejos, que empiezan en el bloque siguiente, hasta
+ * Van en dos pasos. Acá están los valores, en CSS común, porque algunos cambian
+ * con el modo. El `@theme inline` de más abajo les da su clase de Tailwind. En
+ * CSS escrito a mano se usa `var(--ar-…)`.
+ *
+ * Conviven con los tokens viejos, que empiezan después de `anillo-foco`, hasta
  * el cierre de la migración (#273). Una pantalla usa un juego o el otro, nunca
  * los dos.
  */
-@theme {
-  /*
-   * Falta `crema`: ya está en el bloque viejo, con el mismo valor claro. Al
-   * borrar ese bloque hay que traerlo acá.
-   */
-  --color-papel: #fffdf8;
-  --color-crema-honda: #f3eadb;
-  --color-linea: #e3d6bf;
-  --color-linea-fuerte: #8c7b58;
-  --color-tinta: #1b2633;
-  --color-tinta-suave: #5a6270;
-  --color-azul: #0a3d66;
-  --color-on-azul: #fbf7f0;
-  --color-azul-texto: #0a3d66;
-  --color-azul-tenue: #e6edf3;
-  --color-oro: #e3be5c;
-  --color-oro-texto: #86651a;
-  --color-on-oro: #1b2633;
-  --color-laurel: #2f6b45;
-  --color-vino: #a8322d;
-  --color-liga-hierro: #4a4540;
-  --color-liga-cobre: #9a5a2b;
-  --color-liga-plata: #5f6b77;
-  --color-liga-litio: #2a5a9e;
 
-  /* `layout.tsx` carga las tres fuentes y expone estas variables. */
-  --font-display: var(--font-cormorant-garamond), Garamond, "Times New Roman", serif;
-  --font-ui: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
-  --font-lectura: var(--font-literata), Georgia, serif;
-
-  --radius-radio-suave: 4px;
-
-  /*
-   * La sombra va en dos pasos porque `shadow-*` copia el valor adentro de la
-   * clase: escrita acá, no cambiaría en modo oscuro. Con `var()`, la clase lee
-   * `--sombra-carta`, que sí cambia. `drop-shadow-*` es para la lámina, que
-   * tiene el borde dentado.
-   */
-  --shadow-sombra-carta: var(--sombra-carta);
-  --drop-shadow-sombra-carta: var(--sombra-carta);
-}
-
+/* 1 · Lo que no cambia con el modo. `layout.tsx` carga las tres fuentes. */
 :root {
-  --sombra-carta: 0 6px 10px rgba(10, 61, 102, 0.18);
+  --ar-fuente-titulo: var(--font-cormorant-garamond), Georgia, serif;
+  --ar-fuente-texto: var(--font-lora), Georgia, serif;
+  --ar-fuente-rotulo: var(--font-montserrat), system-ui, sans-serif;
+
+  --ar-fs-s: 12px;
+  --ar-fs-m: 15px;
+  --ar-fs-l: 18px;
+  --ar-fs-xl: 22px;
+  --ar-fs-2xl: 28px;
+  --ar-fs-3xl: 34px;
+  --ar-fs-4xl: 44px;
+  --ar-fs-display: clamp(44px,5.4vw,80px);
+  --ar-fs-capitulo: clamp(56px,7vw,96px);
+  --ar-fs-lamina: 80px;
+
+  --ar-lh-display: 1;
+  --ar-lh-titulo: 1.15;
+  --ar-lh-texto: 1.5;
+  --ar-lh-lectura: 1.7;
+
+  --ar-tracking: 0.16em;
+
+  --ar-esp-1: 4px;
+  --ar-esp-2: 8px;
+  --ar-esp-3: 12px;
+  --ar-esp-4: 16px;
+  --ar-esp-5: 24px;
+  --ar-esp-6: 32px;
+  --ar-esp-7: 48px;
+  --ar-esp-8: 72px;
+
+  --ar-radio-s: 2px;
+  --ar-radio: 4px;
+  --ar-radio-marco: 8px;
+  --ar-radio-pill: 999px;
+
+  --ar-btn-s: 44px;
+  --ar-btn-m: 48px;
+  --ar-btn-l: 56px;
+
+  --ar-filete-sep: -5px;
+  --ar-levante: translateY(-1px);
+  --ar-levante-tarjeta: translateY(-4px);
+  --ar-transicion: background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+
+/* 2 · Modo claro, el que abre el sitio. */
+:root,
+[data-tema] {
+  color-scheme: light;
+
+  --ar-fondo: #f7f6f2;
+  --ar-superficie: #fdfdfb;
+  --ar-tarjeta: #efeee9;
+  --ar-noche: #1a1816;
+
+  --ar-texto: #201f1d;
+  --ar-texto-suave: #5f6266;
+  --ar-crema: #fdfaf3;
+  --ar-sobre-color: var(--ar-crema);
+
+  --ar-linea: #d6d1c6;
+  --ar-velo: rgba(0,0,0,0.6);
+
+  --ar-oro: #b68235;
+  --ar-oro-700: #7d5411;
+  --ar-celeste: #5b93c4;
+  --ar-celeste-700: #2f628f;
+
+  --ar-marino: #0f3a64;
+  --ar-vino: #7a3b3f;
+  --ar-violeta: #6b4f8f;
+  --ar-laurel: #3f6b4b;
+  --ar-punzo: #a8342b;
+  --ar-cobre: #8a4b22;
+
+  --ar-sombra: 0 20px 40px -24px rgba(32,31,29,0.4);
+  --ar-sombra-modal: 0 30px 60px -24px rgba(0,0,0,0.6);
 }
 
 /*
- * Modo oscuro: declarado y apagado. Nadie pone `data-theme` todavía, porque una
- * pantalla sin migrar se vería rota; se enciende en el cierre (#273). El
- * atributo va en `<html>`: más adentro, `drop-shadow-sombra-carta` seguiría con
- * la sombra clara.
+ * 3 · Modo oscuro: declarado y apagado. Nadie pone `data-tema` hasta el cierre
+ * (#273), porque una pantalla sin migrar se vería rota. El atributo va en
+ * `<html>`.
  */
-[data-theme="dark"] {
-  --color-crema: #08101d;
-  --color-papel: #283d5a;
-  --color-crema-honda: #0f1a2c;
-  --color-linea: #405a7a;
-  --color-linea-fuerte: #8aa3bf;
-  --color-tinta: #f4ecdc;
-  --color-tinta-suave: #b9c3cf;
-  --color-azul: #215a92;
-  --color-on-azul: #fbf7f0;
-  --color-azul-texto: #a3d2f2;
-  --color-azul-tenue: #36587f;
-  --color-oro: #f0d283;
-  --color-oro-texto: #ecca70;
-  --color-on-oro: #1b2633;
-  --color-laurel: #8fd0a8;
-  --color-vino: #f4978c;
-  --color-liga-hierro: #746c63;
-  --color-liga-cobre: #9a5a2b;
-  --color-liga-plata: #5f6b77;
-  --color-liga-litio: #3367ad;
+[data-tema="oscuro"] {
+  color-scheme: dark;
 
-  --sombra-carta: 0 6px 12px rgba(0, 0, 0, 0.55);
+  --ar-fondo: #141516;
+  --ar-superficie: #232427;
+  --ar-tarjeta: #232427;
+  --ar-noche: #1b1c1e;
+
+  --ar-texto: #ece4d4;
+  --ar-texto-suave: #a9acb0;
+  --ar-sobre-color: var(--ar-noche);
+
+  --ar-linea: #3f4246;
+
+  --ar-oro-700: #d9ad6a;
+  --ar-celeste: #7fb0dc;
+  --ar-celeste-700: #aacdec;
+
+  --ar-marino: #9fc0de;
+  --ar-vino: #d9969a;
+  --ar-violeta: #b8a1da;
+  --ar-laurel: #86b893;
+  --ar-punzo: #e88c83;
+  --ar-cobre: #dba27c;
+
+  --ar-sombra: 0 20px 40px -20px rgba(0,0,0,0.7);
 }
 
 /*
- * Estilos de texto. Son `@utility` y no `--text-*` porque así una sola clase
- * trae también la familia, la itálica y las mayúsculas. No fijan el color.
+ * 4 · Derivados: los tintes, con el 14% del color sobre `superficie`, y los
+ * filetes. Se repiten en `[data-tema]` para que se recalculen donde cambia el
+ * modo.
  */
-@utility text-titulo-xl {
-  font-family: var(--font-display);
-  font-size: 56px;
-  line-height: 60px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+:root,
+[data-tema] {
+  --ar-oro-100: color-mix(in srgb,var(--ar-oro) 14%,var(--ar-superficie));
+  --ar-celeste-100: color-mix(in srgb,var(--ar-celeste) 14%,var(--ar-superficie));
+  --ar-marino-100: color-mix(in srgb,var(--ar-marino) 14%,var(--ar-superficie));
+  --ar-vino-100: color-mix(in srgb,var(--ar-vino) 14%,var(--ar-superficie));
+  --ar-violeta-100: color-mix(in srgb,var(--ar-violeta) 14%,var(--ar-superficie));
+  --ar-laurel-100: color-mix(in srgb,var(--ar-laurel) 14%,var(--ar-superficie));
+  --ar-punzo-100: color-mix(in srgb,var(--ar-punzo) 14%,var(--ar-superficie));
+  --ar-cobre-100: color-mix(in srgb,var(--ar-cobre) 14%,var(--ar-superficie));
+  --ar-plata-100: color-mix(in srgb,var(--ar-texto-suave) 14%,var(--ar-superficie));
+
+  --ar-filete-oro: color-mix(in srgb,var(--ar-oro) 50%,transparent);
+  --ar-filete-oro-tenue: color-mix(in srgb,var(--ar-oro) 20%,transparent);
+  --ar-filete-celeste: color-mix(in srgb,var(--ar-celeste) 45%,transparent);
+  --ar-filete-propio: color-mix(in srgb,currentColor 35%,transparent);
 }
 
-@utility text-titulo-l {
-  font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 46px;
-  font-weight: 600;
-}
+/*
+ * Las clases de Tailwind. `inline` hace que cada una lea `var(--ar-…)` en el
+ * elemento que la lleva: así también la sombra y los tintes siguen al modo.
+ *
+ * El espacio y el alto de los botones no están acá: usan la escala numérica de
+ * Tailwind (`p-6`, `h-11`).
+ */
+@theme inline {
+  --color-ar-fondo: var(--ar-fondo);
+  --color-ar-superficie: var(--ar-superficie);
+  --color-ar-tarjeta: var(--ar-tarjeta);
+  --color-ar-noche: var(--ar-noche);
+  --color-ar-texto: var(--ar-texto);
+  --color-ar-texto-suave: var(--ar-texto-suave);
+  --color-ar-crema: var(--ar-crema);
+  --color-ar-sobre-color: var(--ar-sobre-color);
+  --color-ar-linea: var(--ar-linea);
+  --color-ar-velo: var(--ar-velo);
 
-@utility text-titulo-m {
-  font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
-}
+  --color-ar-oro: var(--ar-oro);
+  --color-ar-oro-700: var(--ar-oro-700);
+  --color-ar-oro-100: var(--ar-oro-100);
+  --color-ar-celeste: var(--ar-celeste);
+  --color-ar-celeste-700: var(--ar-celeste-700);
+  --color-ar-celeste-100: var(--ar-celeste-100);
+  --color-ar-marino: var(--ar-marino);
+  --color-ar-marino-100: var(--ar-marino-100);
+  --color-ar-vino: var(--ar-vino);
+  --color-ar-vino-100: var(--ar-vino-100);
+  --color-ar-violeta: var(--ar-violeta);
+  --color-ar-violeta-100: var(--ar-violeta-100);
+  --color-ar-laurel: var(--ar-laurel);
+  --color-ar-laurel-100: var(--ar-laurel-100);
+  --color-ar-punzo: var(--ar-punzo);
+  --color-ar-punzo-100: var(--ar-punzo-100);
+  --color-ar-cobre: var(--ar-cobre);
+  --color-ar-cobre-100: var(--ar-cobre-100);
+  --color-ar-plata-100: var(--ar-plata-100);
 
-@utility text-titulo-s {
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 24px;
-  font-weight: 600;
-}
+  --color-ar-filete-oro: var(--ar-filete-oro);
+  --color-ar-filete-oro-tenue: var(--ar-filete-oro-tenue);
+  --color-ar-filete-celeste: var(--ar-filete-celeste);
+  --color-ar-filete-propio: var(--ar-filete-propio);
 
-@utility text-cita {
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 30px;
-  font-weight: 500;
-  font-style: italic;
-}
+  --font-ar-titulo: var(--ar-fuente-titulo);
+  --font-ar-texto: var(--ar-fuente-texto);
+  --font-ar-rotulo: var(--ar-fuente-rotulo);
 
-@utility text-cifra {
-  font-family: var(--font-display);
-  font-size: 44px;
-  line-height: 48px;
-  font-weight: 600;
-}
+  /*
+   * Cada tamaño trae su interlineado más común, y `leading-ar-*` lo pisa: la
+   * prosa de una ficha suma `leading-ar-lectura`, y un título en `xl`,
+   * `leading-ar-titulo`.
+   */
+  --text-ar-s: var(--ar-fs-s);
+  --text-ar-s--line-height: var(--ar-lh-texto);
+  --text-ar-m: var(--ar-fs-m);
+  --text-ar-m--line-height: var(--ar-lh-texto);
+  --text-ar-l: var(--ar-fs-l);
+  --text-ar-l--line-height: var(--ar-lh-texto);
+  --text-ar-xl: var(--ar-fs-xl);
+  --text-ar-xl--line-height: var(--ar-lh-texto);
+  --text-ar-2xl: var(--ar-fs-2xl);
+  --text-ar-2xl--line-height: var(--ar-lh-titulo);
+  --text-ar-3xl: var(--ar-fs-3xl);
+  --text-ar-3xl--line-height: var(--ar-lh-titulo);
+  --text-ar-4xl: var(--ar-fs-4xl);
+  --text-ar-4xl--line-height: var(--ar-lh-titulo);
+  --text-ar-display: var(--ar-fs-display);
+  --text-ar-display--line-height: var(--ar-lh-display);
+  --text-ar-capitulo: var(--ar-fs-capitulo);
+  --text-ar-capitulo--line-height: var(--ar-lh-display);
+  --text-ar-lamina: var(--ar-fs-lamina);
+  --text-ar-lamina--line-height: var(--ar-lh-display);
 
-@utility text-seccion {
-  font-family: var(--font-ui);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
+  --leading-ar-display: var(--ar-lh-display);
+  --leading-ar-titulo: var(--ar-lh-titulo);
+  --leading-ar-texto: var(--ar-lh-texto);
+  --leading-ar-lectura: var(--ar-lh-lectura);
 
-@utility text-rotulo {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
+  --tracking-ar: var(--ar-tracking);
 
-@utility text-boton {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
+  --radius-ar-s: var(--ar-radio-s);
+  --radius-ar: var(--ar-radio);
+  --radius-ar-marco: var(--ar-radio-marco);
+  --radius-ar-pill: var(--ar-radio-pill);
 
-@utility text-opcion {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 600;
-}
-
-@utility text-ui {
-  font-family: var(--font-ui);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-}
-
-@utility text-ui-s {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-}
-
-@utility text-cuerpo {
-  font-family: var(--font-lectura);
-  font-size: 17px;
-  line-height: 28px;
-  font-weight: 400;
-}
-
-@utility text-cuerpo-s {
-  font-family: var(--font-lectura);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 400;
+  --shadow-ar: var(--ar-sombra);
+  --shadow-ar-modal: var(--ar-sombra-modal);
 }
 
 /*
  * El anillo de foco de todo lo que se toca. Ya trae `:focus-visible`: se usa
- * sin variante. Si el anillo cae sobre un fondo `azul` no se ve, y ahí se le
- * cambia el color: `anillo-foco focus-visible:outline-on-azul`. Un botón de
- * relleno `azul` lleva el común, porque el anillo queda afuera del relleno.
+ * sin variante. Con foco reemplaza al segundo filete, que también es `outline`.
+ * Sobre `noche` se le cambia el color: `anillo-foco focus-visible:outline-ar-oro`.
  */
 @utility anillo-foco {
   &:focus-visible {
-    outline: 2px solid var(--color-azul-texto);
+    outline: 2px solid var(--ar-oro-700);
     outline-offset: 3px;
   }
+}
+
+/*
+ * El fondo y la letra de una pantalla migrada, en su contenedor de más afuera.
+ * El `<body>` conserva los de las pantallas sin migrar hasta el cierre (#273).
+ */
+@utility ar-pantalla {
+  flex: 1;
+  background-color: var(--ar-fondo);
+  color: var(--ar-texto);
+  font: 400 var(--ar-fs-m) / var(--ar-lh-texto) var(--ar-fuente-texto);
+  font-variant-numeric: lining-nums;
+
+  & ::selection {
+    background-color: var(--ar-filete-oro);
+  }
+}
+
+/*
+ * ----------------------------------------------------------------------------
+ * Adornos
+ * ----------------------------------------------------------------------------
+ * La geometría es la de `argentum-tema.css`, §6. El color se cambia con
+ * `text-ar-…` y el ancho con `w-…`. Van en un elemento vacío y con
+ * `aria-hidden`. Los que llevan algo en el centro —filete con rombo, filete con
+ * sol y cinta— son componentes: `adornos.tsx`.
+ */
+
+/*
+ * La firma del sistema: un borde y otra línea 5px hacia adentro. Sin más clases
+ * toma el color del texto, como en un botón. En una tarjeta se le suma
+ * `border-ar-oro outline-ar-filete-oro`.
+ */
+@utility ar-doble-filete {
+  border-width: 1px;
+  border-style: solid;
+  outline: 1px solid var(--ar-filete-propio);
+  outline-offset: var(--ar-filete-sep);
+}
+
+/* Corte corto dentro de un texto largo. */
+@utility ar-filete {
+  height: 5px;
+  border: solid var(--ar-filete-oro);
+  border-width: 1px 0;
+}
+
+/* Abre el rótulo de una sección. */
+@utility ar-raya {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 1px 0;
+}
+
+/* Viñeta, en el color del capítulo. */
+@utility ar-rombo {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background-color: currentColor;
+}
+
+/* Marco de portada: oro afuera, celeste adentro. El contenedor va `relative`. */
+@utility ar-marco {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--ar-filete-oro);
+  border-radius: var(--ar-radio);
+  outline: 1px solid var(--ar-filete-celeste);
+  outline-offset: -7px;
+  pointer-events: none;
+}
+
+/* El símbolo de la marca, de 28px. */
+@utility ar-escarapela {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ar-celeste);
+  border-radius: 50%;
+  outline: 1px solid var(--ar-filete-celeste);
+  outline-offset: 2px;
+  background: repeating-conic-gradient(var(--ar-filete-celeste) 0deg 2deg, transparent 2deg 12deg);
+
+  &::after {
+    content: "";
+    width: 36%;
+    height: 36%;
+    border-radius: 50%;
+    background: var(--ar-celeste);
+  }
+}
+
+/*
+ * El Sol de Mayo: pleno en oro o, de fondo en una portada, con
+ * `text-ar-filete-oro-tenue`. Es una máscara y no un SVG en línea para que ese
+ * tono translúcido quede parejo donde los trazos se cruzan. Los dos dibujos son
+ * los del sistema, sin sus metadatos.
+ */
+@utility ar-sol {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 240 / 90;
+  width: 240px;
+  background-color: currentColor;
+  color: var(--ar-oro);
+  mask: url("./sol-de-mayo.svg") center / contain no-repeat;
+}
+
+/* La versión simplificada, para menos de 120px de ancho. */
+@utility ar-sol-chico {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 100 / 40;
+  width: 100px;
+  background-color: currentColor;
+  color: var(--ar-oro);
+  mask: url("./sol-de-mayo-chico.svg") center / contain no-repeat;
 }
 
 /*
  * ============================================================================
  * Tokens de la identidad Argentum — ticket #26 (ADR 0008)
  * ============================================================================
- * Juego viejo, superado por el ADR 0032: solo para pantallas sin migrar.
+ * Juego viejo, superado por el ADR 0033: solo para pantallas sin migrar.
  *
  * Fuente: docs/marca/sistema-de-diseno.md (v1.0), sección 11, con las
  * seis correcciones de contraste, los tres pesos tipográficos y las dos

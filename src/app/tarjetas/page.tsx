@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Header } from "../header.tsx";
 import { FranjaDeDatos } from "./franja-de-datos.tsx";
 import { obtenerMazoDeRepaso } from "./tarjetas-repaso.datos.ts";
 import { TarjetasRepaso } from "./tarjetas-repaso.tsx";
@@ -27,8 +28,11 @@ export default async function PaginaDeTarjetas() {
   const mazo = await obtenerMazoDeRepaso();
 
   return (
-    <TarjetasRepaso mazoNombre={mazo.nombre} tarjetas={mazo.tarjetas}>
-      <FranjaDeDatos stats={mazo.stats} totalDeTarjetas={mazo.tarjetas.length} />
-    </TarjetasRepaso>
+    <>
+      <Header seccion="tarjetas" />
+      <TarjetasRepaso mazoNombre={mazo.nombre} tarjetas={mazo.tarjetas}>
+        <FranjaDeDatos stats={mazo.stats} totalDeTarjetas={mazo.tarjetas.length} />
+      </TarjetasRepaso>
+    </>
   );
 }

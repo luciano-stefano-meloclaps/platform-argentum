@@ -35,7 +35,7 @@ import { EstadisticasCatalogo } from "./estadisticas-catalogo.tsx";
  * un wrapper interno— tiene que llegar exactamente al borde de la
  * pantalla, pegada al fondo, a pedido del usuario. Antes tenía su propio
  * `min-h-dvh`, pero el `<Header />` (ver `header.tsx`) se renderiza
- * *antes* que este componente, en `layout.tsx`: sumar un 100dvh propio acá
+ * *antes* que este componente, en `page.tsx`: sumar un 100dvh propio acá
  * al alto del Header hacía que el conjunto pasara el 100% de la ventana y
  * la caja celeste terminara más abajo del borde, no pegada a él.
  *

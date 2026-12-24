@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Header } from "../../header.tsx";
 import { obtenerResultadoDeQuizMock } from "./resultado-quiz.datos.ts";
 import { ResultadoQuiz } from "./resultado-quiz.tsx";
 
@@ -32,5 +33,10 @@ export const metadata: Metadata = {
 export default async function PaginaDeResultadoDeQuiz() {
   const resultado = await obtenerResultadoDeQuizMock();
 
-  return <ResultadoQuiz resultado={resultado} />;
+  return (
+    <>
+      <Header seccion="quiz" interior />
+      <ResultadoQuiz resultado={resultado} />
+    </>
+  );
 }

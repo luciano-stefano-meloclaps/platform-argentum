@@ -396,18 +396,16 @@ descriptores (`T extends Tipo`), de modo que `listarPorTipo("proser")` no
 compile, o conserva la forma con `tipo: string` que devuelve `[]` sin consultar
 la base?
 
-**Por qué no se decide hoy.** La forma con `string` existe por una razón
-concreta: la portada enumera seis salas (`SALA_TIPOS`) y solo `procer` tiene
-descriptor; la capa web no puede importar el registro para saber cuáles existen
-(ADR 0016). Estrecharlo hoy rompería la portada o forzaría una abstracción
-nueva solo para ella. Lo que sí está decidido es la relación: una sala nombra un
-tipo previsto, y el tipo existe cuando tiene descriptor (`CONTEXT.md`, **Sala**).
-La forma estrecha es el estado final deseado; el costo de la ancha es que un
-error de tipeo en un literal compila y devuelve `[]` en silencio.
+**Por qué no se hace hoy.** La forma con `string` existe porque la portada
+todavía enumera seis tipos (`SALA_TIPOS`) y solo `procer` tiene descriptor.
+Estrecharla ahora rompería la portada. La forma estrecha es el estado final
+deseado; el costo de la ancha es que un error de tipeo en un literal compila y
+devuelve `[]` en silencio.
 
-**Disparador.** Cada una de las seis salas tiene su descriptor, o la portada
-deja de enumerar tipos sin descriptor. Con cualquiera de los dos, el segundo
-overload ya no tiene quién lo use.
+**Disparador.** La portada deja de enumerar tipos sin descriptor. **Ya tiene
+ticket:** los capítulos se derivan de los tipos que existen
+([ADR 0034](adr/0034-los-capitulos-se-derivan-del-tipo.md)), así que se cumple
+cuando la portada migra (#265).
 
 **Regla interina.** Se mantiene el segundo overload, documentado en
 `catalogo.ts`. Ningún código nuevo lo usa fuera de la portada. Al dispararse:
@@ -468,16 +466,27 @@ renumerar.
 
 ---
 
-## 13. «Naturaleza» o «Paisajes» como nombre de la sala
+## 13. «Naturaleza» o «Paisajes» como nombre de la sala — resuelta
 
-**Qué está pendiente.** El sistema de diseño (ADR 0032) llama **Paisajes** a la
-sala que el proyecto llama **Naturaleza** (tipo `naturaleza`).
+**Quedó sin objeto con el
+[ADR 0034](adr/0034-los-capitulos-se-derivan-del-tipo.md).** Las salas ya no
+existen: el capítulo se llama **Geografía**. La entrada queda solo como marcador,
+para no renumerar.
 
-**Por qué no se decide hoy.** Los dos nombres no abarcan lo mismo: un árbol o
-una planta entran en Naturaleza y no en Paisajes. Qué contiene la sala es una
-decisión de producto, y todavía no hay ninguna ficha de ese tipo.
+---
 
-**Disparador.** Se escribe el descriptor o la primera ficha de esa sala.
+## 14. Qué tipos abren los otros cuatro capítulos
 
-**Regla interina.** Rige **Naturaleza** en el código y en la interfaz, con el
-ícono `Mountains` que el sistema asigna a Paisajes.
+**Qué está pendiente.** Historia, Geografía, Arquitectura y Cultura no tienen
+fichas (ADR 0034). ¿Qué **tipos** los van a llenar, y con qué campos? Los cinco
+que enumeraba la portada (monumento, naturaleza, comida, fecha patria y animal)
+eran nombres previstos: ninguno tiene descriptor, y dejan de ser una lista.
+
+**Por qué no se decide hoy.** El MVP tiene un solo tipo, `procer` (ADR 0031). Los
+campos de un tipo salen de escribir su primera ficha, y qué fichas entran lo
+decide el CTO.
+
+**Disparador.** El CTO pide la primera ficha de un capítulo que no es Próceres.
+
+**Regla interina.** No se escribe ningún descriptor por adelantado ni se agrega el
+capítulo a los **datos**. Un capítulo sin fichas se muestra como dice el ADR 0034.
