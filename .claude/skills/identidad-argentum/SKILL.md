@@ -125,6 +125,12 @@ React y Tailwind, no se importan. **Leé la guía antes de construir uno.**
 | `Temporizador`, `EscudoLiga` | Fuera del MVP |
 | `EstadoContenido` | Llega con `moderacion` |
 
+**La barra** no viene en el sistema; su forma quedó definida en #125 y vive en
+`src/app/header.tsx` y `nav-principal.tsx`. Logotipo en `titulo-m` y destinos en
+`ui`, sobre `crema`, con una doble línea `oro` debajo. El destino actual va
+subrayado en `azul-texto`, además del color. En celular son dos renglones, con
+todos los destinos a la vista. Es el modelo para el pie (#276).
+
 - **Botón primario**: relleno `azul`, letra `on-azul`. Uno solo por pantalla.
 - **Borrar o deshacer algo sin vuelta**: relleno `tinta`, letra `crema`.
 - **Error de un campo**: borde de 2px y mensaje en `tinta`; la cruz en `vino`.
@@ -192,11 +198,12 @@ Se borra esta sección cuando se cierre la migración (ADR 0032).
 - El **modo oscuro no se activa** hasta que migren todas las pantallas.
 - Los colores en `globals.css` llevan el prefijo de Tailwind:
   `azul-texto` → `--color-azul-texto` → `text-azul-texto`.
+- El foco es una sola clase, `anillo-foco`, que ya trae `:focus-visible`. Si el
+  anillo cae sobre un fondo `azul`, se suma `focus-visible:outline-on-azul`.
 - La forma, igual: `rounded-radio-suave` y `shadow-sombra-carta`. En la lámina,
   que tiene el borde dentado, `drop-shadow-sombra-carta`.
-- Montserrat y Literata se cargan sin precarga mientras nadie las usa. El primer
-  ticket que lleve cada una a una pantalla le quita `preload: false` en
-  `layout.tsx`.
+- Literata se carga sin precarga mientras nadie la usa. El primer ticket que la
+  lleve a una pantalla le quita `preload: false` en `layout.tsx`.
 - El modo oscuro está declarado en `[data-theme="dark"]`, y el atributo va en
   `<html>`. Lo pone solo el ticket de cierre. **No uses `dark:`** en una pantalla:
   en Tailwind sigue al sistema operativo, no a ese atributo.
@@ -233,6 +240,6 @@ Se borra esta sección cuando se cierre la migración (ADR 0032).
 ## 8. Cuándo convocar al `brand-specialist`
 
 - Un token nuevo, o un par de color que no está medido acá.
-- Un componente que el sistema no trae: navegación, pie, avatar y tablas de
+- Un componente que el sistema no trae: pie, avatar y tablas de
   administración están sin especificar.
 - Una diferencia entre esta skill, la copia y un ADR.

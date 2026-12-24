@@ -64,7 +64,7 @@ const NUMERAL_ROMANO: Record<number, string> = {
  * especificación visual del ticket**, sin equivalente en la progresión
  * `xs…2xl` de `--spacing-*`, así que van como valor arbitrario y no como un
  * token forzado al número más cercano. Mismo criterio y mismo precedente que
- * `estadisticas-catalogo.tsx` y `header.tsx`. El `44px` del panel es una
+ * `estadisticas-catalogo.tsx`. El `44px` del panel es una
  * coincidencia numérica con `--spacing-objetivo-tactil` y **no** tiene nada
  * que ver con un objetivo táctil: es relleno horizontal — por eso va como
  * `px-[44px]` y no como `px-objetivo-tactil`, que sugeriría lo contrario.

@@ -92,8 +92,8 @@ export function Hero() {
            * `text-display` de la escala) — Cormorant Garamond en su peso
            * normal, no el que la marca reserva para H1–H3. Color de texto
            * normal (`--color-texto-titulo`), no el gradiente `.au`: ese
-           * dorado brillante es ornamento (ADR 0028 §1) —el logotipo, los
-           * numerales decorativos y los dos filetes— y no viste ningún
+           * dorado brillante es ornamento (ADR 0028 §1) —los numerales
+           * decorativos y el divisor de abajo— y no viste ningún
            * texto que se lee, como este título.
            */}
           <h1 className="mt-lg text-[34px] leading-[1.08] font-titulo font-normal text-texto-titulo sm:text-[52px]">
@@ -108,9 +108,8 @@ export function Hero() {
            * hairline con el filete dorado (clase `.filete-dorado`,
            * `globals.css`, que arma `--gradiente-filete` más la banda de
            * brillo animada) y, entre ellas, un rombo de 5px rotado 45° con
-           * **fondo** `--color-celeste-400` (no borde). Es el mismo patrón
-           * que ya usa el filete de 3px del header (`header.tsx`), aplicado
-           * acá a una línea de 1px: la clase no fija alto ni ancho, así que
+           * **fondo** `--color-celeste-400` (no borde). La línea
+           * es de 1px: la clase no fija alto ni ancho, así que
            * hereda el tamaño de las utilidades de Tailwind del `<span>`.
            * Antes estas líneas usaban `bg-accent`, un dorado sólido sin el
            * gradiente ni el brillo — ya no aplica ese parche.

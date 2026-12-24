@@ -165,17 +165,18 @@ pasos 1 a 4.
   `SELECT table_name FROM information_schema.tables WHERE table_schema='public';`
   debe listar `account`, `session`, `user`, `verification` y `entidad`. Y
   `SELECT count(*) FROM entidad;` distinto de cero tras #121.
-- Aplicación: `/registrarse` crea un usuario; `/ingresar` lo reconoce; la nav muestra
-  la sesión; `/catalogo` lista fichas. El botón de Google redirige a Google y
+- Aplicación: `/registrarse` crea un usuario; `/ingresar` lo reconoce;
+  `/catalogo` lista fichas. La barra no muestra la sesión desde #125, así que se
+  comprueba en `/api/auth/get-session`. El botón de Google redirige a Google y
   vuelve sin `redirect_uri_mismatch`: **acá se confirma que la ruta real del
   callback es `/api/auth/callback/google`**.
 - Logs de Vercel: sin el error «Falta la variable de entorno …».
 
 ## Reversa
 
-- Variables: se pueden borrar en el panel; el sitio queda sin identidad pero el
-  catálogo sigue funcionando solo si el código no exige auth en esas rutas (hoy
-  la nav con sesión sí llama a Better Auth: sin variables, falla).
+- Variables: se pueden borrar en el panel. El sitio queda sin identidad, y el
+  catálogo, las tarjetas y el quiz siguen funcionando: desde #125 la barra no
+  llama a Better Auth.
 - Despliegue: rollback en Vercel al despliegue anterior (`dpl_AXXUt8Gz…`,
   `main` @ `543d2df`, sigue siendo rollback candidate). El código viejo no usa
   las tablas nuevas, así que el rollback es seguro sin tocar la base.
@@ -188,8 +189,8 @@ pasos 1 a 4.
 
 ## Riesgos
 
-- Mergear a `main` antes de los pasos 6 y 7 rompe las rutas de auth y la nav
-  con sesión en producción.
+- Mergear a `main` antes de los pasos 6 y 7 rompe las rutas de auth en
+  producción. El resto del sitio no las usa (#125).
 - `preview` nunca recibe datos de producción (ADR 0027): sobre ella no se hace
   «Reset from parent» ni restore desde `main` ni desde un snapshot de `main`, y
   se puebla solo desde el repositorio (`db:migrate` y `contenido:importar`). Con

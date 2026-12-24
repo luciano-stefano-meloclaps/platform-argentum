@@ -5,14 +5,14 @@ import "./globals.css";
 import { Header } from "./header.tsx";
 
 /*
- * Cormorant Garamond y Lora son las dos familias que usan hoy las pantallas,
+ * Cormorant Garamond y Lora son las dos familias de las pantallas sin migrar,
  * auto-hospedadas con `next/font/google` (ADR 0032, antes 0008): sin esto, el
  * `@import` a Google Fonts haría una petición a un tercero desde el
  * navegador del chico y produciría salto de layout.
  *
  * Cada una expone su variable CSS, que el bloque `@theme` de `globals.css`
  * referencia como `--font-titulo` y `--font-cuerpo`. Los pesos que usa la
- * escala tipográfica son 400 y 600 para Cormorant Garamond (400 para logotipo, display/h1/h2 y cifras destacadas
+ * escala tipográfica son 400 y 600 para Cormorant Garamond (400 para display/h1/h2 y cifras destacadas
  * por el ADR 0015 — `.au`, las cifras del hero y su `<h1>` en `font-normal`
  * no llevan ninguna otra clase de peso, así que dependen de que el 400 esté
  * realmente cargado; 600 para h3 y kickers), 400/500/600 para Lora (cuerpo,
@@ -24,9 +24,9 @@ import { Header } from "./header.tsx";
  * deforma el trazo fino/grueso de la fuente. Lora no se usa en itálica en
  * ningún componente, así que no la carga.
  *
- * Lora reemplaza a Montserrat en toda la interfaz (ADR 0015, giro
+ * En esas pantallas, Lora viste toda la interfaz (ADR 0015, giro
  * museístico v2 — sistema-de-diseno-v2.md §4): no solo el cuerpo de
- * lectura largo de una ficha, sino también labels, botones, chips, nav,
+ * lectura largo de una ficha, sino también labels, botones, chips,
  * metadatos y cifras de dashboard. Lora trae 400/500/600/700 como pesos
  * estáticos nativos (verificado contra el `font-data.json` que empaqueta
  * `next/font/google`), así que estos tres pesos no producen negrita
@@ -69,9 +69,10 @@ const lora = Lora({
  * y 600). Conviven con Lora hasta que migren todas las pantallas. Van sin
  * `weight` por lo mismo que Cormorant Garamond.
  *
- * `preload: false` mientras ninguna pantalla las use: precargarlas acá haría
- * que toda visita baje dos archivos sin un solo texto que los necesite. El
- * ticket que lleve cada una a su primera pantalla le quita esta línea.
+ * Montserrat se precarga: la usa la barra, que está en todas las pantallas.
+ * Literata va con `preload: false` mientras ninguna pantalla la use: precargarla
+ * haría que toda visita baje un archivo sin un solo texto que lo necesite. El
+ * ticket que la lleve a su primera pantalla le quita esta línea.
  *
  * Literata va sin su eje de tamaño óptico (`opsz`), que el sistema sí pide en
  * `bundle.css`: con él, el archivo pasa de 53 a 110 KB, y a los 13 y 17px de
@@ -80,7 +81,6 @@ const lora = Lora({
 const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
-  preload: false,
   variable: "--font-montserrat",
 });
 

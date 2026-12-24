@@ -203,6 +203,19 @@
 }
 
 /*
+ * El anillo de foco de todo lo que se toca. Ya trae `:focus-visible`: se usa
+ * sin variante. Si el anillo cae sobre un fondo `azul` no se ve, y ahí se le
+ * cambia el color: `anillo-foco focus-visible:outline-on-azul`. Un botón de
+ * relleno `azul` lleva el común, porque el anillo queda afuera del relleno.
+ */
+@utility anillo-foco {
+  &:focus-visible {
+    outline: 2px solid var(--color-azul-texto);
+    outline-offset: 3px;
+  }
+}
+
+/*
  * ============================================================================
  * Tokens de la identidad Argentum — ticket #26 (ADR 0008)
  * ============================================================================
@@ -306,15 +319,7 @@
    */
   --color-celeste-900: #0A3D66;
 
-  /*
-   * --celeste-cinta (v2, sistema-de-diseno-v2.md líneas ~172-330, "Cinta
-   * bandera del header"): token nuevo, EXCLUSIVO de esa cinta tricolor.
-   * No es un peldaño más de la escala --celeste-* de v1 (50/150/400/600/700/
-   * 900): es un color puntual para un componente puntual, así que no se lo
-   * intercala en esa numeración. Decorativo, sin texto encima — el header
-   * lleva el wordmark/nav sobre `--color-crema` o `--color-blanco`, no sobre
-   * la cinta, así que no hace falta medir contraste de texto acá.
-   */
+  /* Sin uso: era de la cinta del header, que se retiró en el #125. */
   --color-celeste-cinta: #4FA8DE;
 
   /* --- Dorado — acento 1: logros y ligas (§3) --- */
@@ -570,8 +575,8 @@
    * una serif, y un fallback sans-serif produciría un salto de forma visible
    * durante la carga (`display: "swap"`), no solo de métrica.
    */
-  --font-titulo: var(--font-cormorant-garamond), Georgia, serif; /* logotipo, H1–H3, números destacados */
-  --font-cuerpo: var(--font-lora), Georgia, serif; /* todo lo demás: párrafos, labels, botones, nav */
+  --font-titulo: var(--font-cormorant-garamond), Georgia, serif; /* H1–H3, números destacados */
+  --font-cuerpo: var(--font-lora), Georgia, serif; /* todo lo demás: párrafos, labels, botones */
 
   /*
    * Escala tipográfica. Namespace --text-* (no --type-*: es el namespace
@@ -842,12 +847,12 @@
  *
  * **Vigente (ADR 0028): esta paleta es solo del ornamento.** El dorado
  * brillante (`--dorado-brillante-stops`) y su banda (`--brillo-banda`) visten
- * únicamente el logotipo y los numerales decorativos (`.au`) y los dos
- * filetes vigentes (`.filete-dorado`). Lo que se lee no la usa: las cifras
+ * únicamente los numerales decorativos (`.au`) y el divisor del hero
+ * (`.filete-dorado`). Lo que se lee no la usa: las cifras
  * del hero van en `--color-accent-700` sólido, sin banda (4.89:1 sobre el
- * `bg-blanco` de su `<dl>`). `.shiny`, la clase que vestía esas cifras, se
- * retiró; donde los pasos de abajo la nombran, cuentan la historia, no la
- * receta vigente.
+ * `bg-blanco` de su `<dl>`). Se retiraron `.shiny`, la clase que vestía esas
+ * cifras, y en el #125 el logotipo dorado y el filete del header: donde los
+ * pasos de abajo los nombran, cuentan la historia, no la receta vigente.
  *
  * `--dorado-brillante-stops` — **unificación completa**, pedido explícito
  * del usuario en esta tarea. Hasta acá, `--gradiente-filete` y
@@ -945,7 +950,7 @@
    * tarjeta de repaso (panel invertido, fondo --color-celeste-900), a pedido
    * del usuario (spec de /tarjetas, ticket #91). ESTÁTICO y SIN banda de
    * brillo: no es `.filete-dorado`, que es el dorado brillante animado del
-   * header y no lo cubre v2 fuera de ahí (regla de uso 8). Degradé claro que
+   * divisor del hero. Degradé claro que
    * se desvanece a transparente en los dos extremos: centro --color-accent-300
    * (#F7DE9B, 8.48:1 sobre #0A3D66), punto más claro #FFF3D0 (el mismo centro
    * de `.au-dark`, 10.14:1 sobre #0A3D66). Los extremos son transparentes,
@@ -967,7 +972,7 @@
 
 /*
  * `.au` — gradiente metálico de texto (dorado institucional). Rol vigente
- * (ADR 0028 §1): ornamento. Viste el logotipo y los numerales que cumplen
+ * (ADR 0028 §1): ornamento. Viste solo los numerales que cumplen
  * las dos condiciones del rol; ninguna cifra ni texto que se lee lo usa.
  *
  * Los stops de color fueron recalculados **seis** veces (pasos 1 a 6) y la
@@ -980,8 +985,8 @@
  *    con 7 paradas simétricas (0/16/34/50/66/84/100).
  * 2. Pedido explícito del usuario, con el antecedente del ADR 0015 ya
  *    conocido y aceptado: reemplazar la base del gradiente por
- *    **exactamente los mismos 5 stops** del filete dorado de 3px que ya
- *    existe bajo la cinta tricolor del header (`--gradiente-filete`,
+ *    **exactamente los mismos 5 stops** del filete dorado de 3px que
+ *    existía bajo la cinta tricolor del header (`--gradiente-filete`,
  *    definido arriba en este mismo archivo), con centro `#FFF3D0` —
  *    1.04:1 sobre `--color-bg`, muy por debajo incluso de AA-large. El
  *    usuario reportó que se veía "plano" (poco contraste contra el fondo,
@@ -1125,9 +1130,8 @@
  * En ese paso `.au` y `.shiny` quedaron idénticas y se agruparon en un
  * único selector compuesto, y `.filete-dorado` (ver más abajo) pasó a ser
  * el tercer consumidor de la misma receta, sobre un fondo (`background`, no
- * `background-clip: text`): el filete de 3px del header es un `<div>`
- * decorativo, no texto (confirmado contra `header.tsx`), así que no lleva
- * el recorte a texto ni el color de fallback, que no tienen sentido ahí.
+ * `background-clip: text`): es un elemento decorativo, no texto, así que no
+ * lleva el recorte a texto ni el color de fallback, que no tienen sentido ahí.
  *
  * **Paso 12 — ADR 0028: ornamento de una sola pasada.** `.shiny` se
  * retiró: su único consumidor, las cifras del hero, es texto que se lee y
@@ -1152,16 +1156,10 @@
 }
 
 /*
- * `.filete-dorado` — el filete de 3px bajo la cinta tricolor del header
- * (`header.tsx`) y el divisor del hero (`hero.tsx`), con la misma receta
- * que `.au`: el gradiente base más la capa de la banda, animada en una sola
- * pasada (ADR 0028 §1, rol 3: son los dos únicos filetes con el dorado
- * brillante; uno nuevo no se justifica con ese ADR). Reemplaza el `style={{
- * background: "var(--gradiente-filete)" }}` que tenía el `<div>` en
- * `header.tsx` por esta clase: la variable `--gradiente-filete` (base
- * estática, `90deg`) se conserva sin cambios para quien la necesite sola,
- * pero el consumo real del header pasa a esta clase, que le suma la banda
- * de brillo y la animación. Es un fondo, no texto: **sin**
+ * `.filete-dorado` — el divisor del hero (`hero.tsx`), su único uso, con la
+ * misma receta que `.au`: el gradiente base más la capa de la banda, animada
+ * en una sola pasada (ADR 0028 §1, rol 3; uno nuevo no se justifica con ese
+ * ADR). Es un fondo, no texto: **sin**
  * `background-clip: text` ni el color de fallback que sí lleva `.au` —
  * esa mecánica es exclusiva de texto recortado.
  */

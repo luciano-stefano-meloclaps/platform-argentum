@@ -4,8 +4,8 @@ import { authClient } from "./auth-cliente.ts";
 
 async function continuarConGoogle() {
   // `callbackURL` no se fija: el valor por omisión de Better Auth ya es "/"
-  // (verificado vía Context7), la misma home a la que ya vuelve el cierre de
-  // sesión (`header.acciones.ts`, ticket #114).
+  // (verificado vía Context7), la misma home a la que llevan el alta y el
+  // inicio de sesión con email.
   await authClient.signIn.social({ provider: "google" });
 }
 
