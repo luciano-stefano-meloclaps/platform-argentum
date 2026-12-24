@@ -122,7 +122,9 @@ y qué hace cada pantalla con un capítulo vacío lo dice el ADR 0034.
   escribe «Ver más».
 - **Itálica** para bajadas, citas y notas; nunca para enfatizar un botón.
 - **Números** alineados arriba (`lining-nums`); miles con punto: 1.280.
-- Las líneas de lectura no pasan los 68 caracteres.
+- La lectura larga va en un contenedor de `max-w-[68ch]`, unos 75 caracteres por
+  renglón. Desde `md` va justificada, con separación silábica; en celular, a la
+  izquierda.
 - Se cargan con `next/font/google`, nunca con el `@import` de
   `argentum-tema.css`.
 
@@ -195,6 +197,9 @@ React y Tailwind, no se importan.
 | Pieza | Dónde | Lo que hay que saber |
 | --- | --- | --- |
 | Lámina | `src/app/catalogo/lamina.tsx` | Triple marco cuadrado en el color del capítulo, con el retrato adentro de la última línea o el ícono a 80px. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
+| Etiqueta de capítulo | `_componentes/etiqueta-de-capitulo.tsx` | El nombre del capítulo en su color y su tinte, con rombo |
+| Botón primario | `_componentes/boton-primario.ts` | Son clases, porque a veces es `<button>` y a veces enlace. Uno por pantalla |
+| Ficha | `catalogo/[slug]/ficha.tsx` | Retrato en marco dorado de 4:5. El que no se puede recortar va entero sobre `ar-crema`. Sin retrato, el ícono del capítulo a 80px, y a 128 desde `lg`; en celular, en marco 3:2. La lectura va centrada mientras no tenga costado (#279) |
 | Encabezado de capítulo | `catalogo/encabezado-de-capitulo.tsx` | Romano y nombre a `capitulo`, y el filete con rombo. En celular, el romano va arriba |
 | Filtro | `catalogo/filtro.tsx` | El elegido cambia el rombo por una tilde, además del color |
 | Buscador | `catalogo/buscador.tsx` | Una línea en `oro-700`. En pantalla táctil escribe a 18px: con menos de 16, iOS agranda la página |

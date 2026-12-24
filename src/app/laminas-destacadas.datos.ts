@@ -10,12 +10,10 @@
  * `narrative-specialist` y sigue la voz de `voz-narrativa`—. `meta` es un
  * dato puntual confirmado por el usuario (fecha, lugar u otro hecho corto),
  * literal; `resumen` lo redacta esta pantalla en el mismo registro alto que
- * ya usan los demás mocks de esta pantalla (el epíteto y los párrafos de
- * `ficha-entidad.datos.ts`, el título del hero) a partir de los hechos
- * puntuales que el usuario confirmó para cada entidad, sin copiarlos
- * palabra por palabra: es la vidriera que enlaza justo a esas fichas, así
- * que un cambio brusco de tono entre la lámina y el destino sería
- * inconsistente.
+ * ya usa el título del hero, a partir de los hechos puntuales que el
+ * usuario confirmó para cada entidad, sin copiarlos palabra por palabra: es
+ * la vidriera que enlaza justo a esas fichas, así que un cambio brusco de
+ * tono entre la lámina y el destino sería inconsistente.
  */
 
 export type LaminaDestacada = {
@@ -32,9 +30,9 @@ export type LaminaDestacada = {
   /**
    * El identificador con el que `GrillaLaminas` (`grilla-laminas.tsx`)
    * decide si la lámina es un enlace y adónde va — ver `RUTA_POR_ENTIDAD` ahí. No
-   * es un slug de `entidad` (ADR 0013): solo dos de las seis entidades
-   * tienen ficha real u hoy mockeada, así que este campo es un
-   * identificador de esta vidriera, no del catálogo.
+   * es un slug de `entidad` (ADR 0013): solo una de las seis entidades
+   * tiene ficha, así que este campo es un identificador de esta vidriera, no
+   * del catálogo.
    */
   entidadId: string;
 };

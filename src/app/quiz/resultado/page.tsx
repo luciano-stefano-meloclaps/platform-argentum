@@ -21,8 +21,8 @@ import { ResultadoQuiz } from "./resultado-quiz.tsx";
  *
  * Server Component, y toda la pantalla también: el resultado es estático —
  * no hay inputs, no hay estado que cambie acá—, así que no hay ninguna isla
- * que justifique `'use client'`. Las tres piezas interactivas (el acceso a
- * la ficha de cada pregunta fallada y las dos salidas de abajo) son
+ * que justifique `'use client'`. Lo interactivo (las dos salidas de abajo y,
+ * si la entidad tiene ficha, el acceso desde cada pregunta fallada) es
  * navegación real con `<Link>`, no acciones de cliente.
  */
 

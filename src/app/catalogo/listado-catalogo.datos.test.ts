@@ -39,12 +39,12 @@ describe("aCapitulos", () => {
     expect(capitulos[0]).toMatchObject({ id: "proceres", numero: "V", nombre: "Próceres" });
   });
 
-  it("numera las entidades desde 1, en el orden en que llegan", () => {
+  it("numera las entidades desde 001, en el orden en que llegan", () => {
     const capitulos = aCapitulos([procer(), { ...procer(), slug: "otra", nombre: "Otra Prueba" }]);
 
     expect(capitulos[0]?.entidades.map(({ slug, numero }) => [slug, numero])).toEqual([
-      ["ada-prueba", 1],
-      ["otra", 2],
+      ["ada-prueba", "001"],
+      ["otra", "002"],
     ]);
   });
 
@@ -52,14 +52,14 @@ describe("aCapitulos", () => {
     const capitulos = aCapitulos([procer(), { ...procer(), slug: "otra", nombre: "Otra Prueba" }]);
 
     expect(filtrarCapitulos(capitulos, { id: undefined, busqueda: "otra" })[0]?.entidades).toMatchObject([
-      { slug: "otra", numero: 2 },
+      { slug: "otra", numero: "002" },
     ]);
   });
 
   it("deja en cada entidad solo lo que el listado muestra", () => {
     expect(aCapitulos([procer()])[0]?.entidades[0]).toEqual({
       slug: "ada-prueba",
-      numero: 1,
+      numero: "001",
       nombre: "Ada Prueba",
       resumen: "Un resumen.",
       dato: { etiqueta: "Nacimiento y muerte", valor: "1800 – 1870" },

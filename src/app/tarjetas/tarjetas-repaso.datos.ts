@@ -1,7 +1,7 @@
 /**
  * DATOS SIMULADOS (ticket #91, forma ajustada en #132): el mazo que muestra la
  * pantalla "Tarjetas". No hay conexión a ningún módulo ni a la base — mismo
- * criterio que `ficha-entidad.datos.ts` y `quiz-pregunta.datos.ts`.
+ * criterio que `quiz-pregunta.datos.ts`.
  *
  * SU FORMA NO ES UN CONTRATO. El módulo `aprendizaje` no existe y nadie
  * aprobó su interfaz (`docs/decisiones-pendientes.md` §4): cuando llegue se
@@ -29,7 +29,7 @@ export type TarjetaDeRepaso = {
   esVerdadero: boolean;
   /** La explicación de la respuesta. Hoy la vista no la muestra (ver el encabezado). */
   respuesta: string;
-  /** La entidad del catálogo que sustenta esta tarjeta. */
+  /** El slug de la entidad que sustenta esta tarjeta: arma el enlace a su ficha. */
   entidadId: string;
   /** El nombre legible de esa entidad, para el link "Abrir la ficha de …". */
   entidadNombre: string;
@@ -43,7 +43,7 @@ export type EstadisticasDeMazo = {
   aciertos: number;
   racha: number;
   dominio: NivelDeDominio;
-  /** Ya formateado como texto de presentación, mismo criterio que `ficha-entidad.datos.ts`. */
+  /** Ya formateado como texto de presentación. */
   ultimoRepaso: string;
 };
 

@@ -1,10 +1,10 @@
 /**
  * Mock de la pregunta que muestra la pantalla "Quiz" (ticket #94):
  * presentación pura, sin conexión a ningún módulo ni a la base — mismo
- * criterio que `salas-del-catalogo.datos.ts`, `ficha-entidad.datos.ts` y
- * `tarjetas-repaso.datos.ts`. `obtenerQuizMock` anticipa la firma de la
- * consulta real que algún día va a vivir en el módulo `aprendizaje` (ADR
- * 0002: la capa web no consulta la base de datos, le pide al módulo) —
+ * criterio que `tarjetas-repaso.datos.ts`. `obtenerQuizMock` anticipa la
+ * firma de la consulta real que algún día va a vivir en el módulo
+ * `aprendizaje` (ADR 0002: la capa web no consulta la base de datos, le pide
+ * al módulo) —
  * async, sin argumentos todavía porque hoy no hay selección de quiz, devuelve
  * el estado completo de la pregunta actual más el resumen de las 10.
  *
@@ -78,7 +78,7 @@ const PREGUNTA_ACTUAL: PreguntaDeQuiz = {
   explicacion:
     "Manuel Belgrano izó la bandera por primera vez el 27 de febrero de 1812, en Rosario, a orillas del Paraná — un año antes de que el Congreso la adoptara como enseña nacional.",
   entidadNombre: "Manuel Belgrano",
-  entidadHref: "/ficha",
+  entidadHref: "/catalogo/manuel-belgrano",
 };
 
 const PROGRESO_MOCK: ProgresoDePregunta[] = [
@@ -102,9 +102,9 @@ const QUIZ_MOCK: QuizMock = {
 };
 
 /**
- * Anticipa la firma de la consulta real, igual que `obtenerEntidadDeFicha` y
- * `obtenerMazoDeRepaso`: async, sin argumentos porque hoy no hay selección de
- * quiz (no hay módulo `aprendizaje` todavía). Cuando esa función exista, el
+ * Anticipa la firma de la consulta real, igual que `obtenerMazoDeRepaso`:
+ * async, sin argumentos porque hoy no hay selección de quiz (no hay módulo
+ * `aprendizaje` todavía). Cuando esa función exista, el
  * cambio en `quiz-pregunta.tsx`/`page.tsx` es de import, no de componentes.
  */
 export async function obtenerQuizMock(): Promise<QuizMock> {

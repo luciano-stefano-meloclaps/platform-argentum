@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 
+import { BOTON_PRIMARIO } from "../_componentes/boton-primario.ts";
 import type { IdDeCapitulo } from "../capitulos";
 import { Buscador } from "./buscador.tsx";
 import { EncabezadoDeCapitulo } from "./encabezado-de-capitulo.tsx";
@@ -75,7 +76,7 @@ export function ListadoCatalogo({ capitulos }: Readonly<{ capitulos: CapituloDel
             <button
               type="button"
               onClick={verTodas}
-              className="mt-3 inline-flex min-h-12 cursor-pointer touch-manipulation items-center justify-center rounded-ar border-ar-marino bg-ar-marino px-6 py-2 font-ar-rotulo text-ar-m font-semibold tracking-ar text-ar-sobre-color uppercase ar-doble-filete outline-ar-sobre-color anillo-foco hover:border-ar-oro-700 hover:bg-ar-oro-700 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-px"
+              className={`mt-3 ${BOTON_PRIMARIO}`}
             >
               Ver todas las fichas
             </button>

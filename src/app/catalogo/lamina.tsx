@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { EtiquetaDeCapitulo } from "../_componentes/etiqueta-de-capitulo.tsx";
 import type { Capitulo } from "../capitulos";
 import { Icono } from "../iconos.tsx";
 import type { EntidadDelListado } from "./listado-catalogo.datos";
@@ -44,13 +45,8 @@ export function Lamina({ capitulo, entidad, cargaInmediata = false }: Props) {
       </h3>
 
       <div className="order-1 flex w-full items-center justify-between gap-3 font-ar-rotulo text-ar-s font-semibold tracking-ar whitespace-nowrap uppercase">
-        <p>N.º {String(numero).padStart(3, "0")}</p>
-        <p
-          className={`flex items-center gap-2 rounded-ar-s border border-current px-2 py-1 ${color.texto} ${color.tinte}`}
-        >
-          <span aria-hidden="true" className={`ar-rombo ${color.rombo}`} />
-          {capitulo.nombre}
-        </p>
+        <p>N.º {numero}</p>
+        <EtiquetaDeCapitulo capitulo={capitulo} />
       </div>
 
       {/* El triple marco. El retrato va adentro de la última línea, para que se vean las tres. */}

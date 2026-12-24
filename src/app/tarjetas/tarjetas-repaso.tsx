@@ -13,11 +13,9 @@ type Props = {
   /**
    * Sin efecto real todavía: el enchufe a datos reales es de la nota de
    * revisión #92, fuera de alcance de esta rebanada. Si no se provee, cae a
-   * un registro en consola — mismo criterio que `onRepasar` en
-   * `ficha-entidad.tsx` y `onAbrirFicha` en `grilla-laminas.tsx`. El registro
-   * ocurre siempre ANTES de registrar el resultado en el estado del mazo: es
-   * un requisito de orden del ticket, pensado para cuando esto tenga un
-   * backend real detrás.
+   * un registro en consola. El registro ocurre siempre ANTES de registrar el
+   * resultado en el estado del mazo: es un requisito de orden del ticket,
+   * pensado para cuando esto tenga un backend real detrás.
    */
   onResponder?: (esVerdadero: boolean) => void;
   onAbrirFicha?: (entidadId: string) => void;
@@ -434,7 +432,7 @@ function Dorso({
        * el filete y el enlace conserven la separación de la spec.
        */}
       <Link
-        href="/ficha"
+        href={`/catalogo/${tarjeta.entidadId}`}
         onClick={() => {
           onAbrirFicha?.(tarjeta.entidadId);
         }}

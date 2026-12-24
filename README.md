@@ -10,7 +10,7 @@ Catálogo web sobre Argentina, con prosa épica de registro alto.
 > y `/ingresar` y `/registrarse` contra `identidad`; el inicio de sesión en
 > producción espera la configuración de sus variables (#123). **Todavía no
 > existen** `moderacion`, `aprendizaje` ni `progreso`: las pantallas de
-> `/ficha`, `/tarjetas`, `/quiz` y `/quiz/resultado` son presentación con datos
+> `/tarjetas`, `/quiz` y `/quiz/resultado` son presentación con datos
 > simulados. La arquitectura y el stack están decididos en
 > [`docs/adr/`](docs/adr/).
 

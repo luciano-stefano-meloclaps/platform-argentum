@@ -8,17 +8,13 @@ type Props = {
 
 /**
  * Las rutas reales de hoy, por `entidadId` — mismo patrón que
- * `RUTA_POR_TIPO` en `grilla-salas.tsx`, pero por entidad y no por tipo: del
- * catálogo real, hoy solo Manuel Belgrano tiene ficha conectada
- * (`/catalogo/manuel-belgrano`, fuera de esta vidriera) y José de San Martín
- * tiene una ficha mockeada en `/ficha`. Las otras cuatro entidades de esta
- * vidriera no tienen ruta: sin entrada acá, la lámina se muestra como texto
- * (no como control), igual que «Véase también» en la ficha (ticket #224).
- * Crear contenido o rutas nuevas para esas cuatro es fuera de alcance de
- * este ticket (#89).
+ * `RUTA_POR_TIPO` en `grilla-salas.tsx`, pero por entidad y no por tipo: de
+ * esta vidriera, solo José de San Martín tiene ficha. Las otras cinco
+ * entidades no tienen ruta: sin entrada acá, la lámina se muestra como texto
+ * (no como control, ticket #224).
  */
 const RUTA_POR_ENTIDAD: Partial<Record<string, string>> = {
-  "jose-de-san-martin": "/ficha",
+  "jose-de-san-martin": "/catalogo/jose-de-san-martin",
 };
 
 /**
@@ -33,8 +29,8 @@ const RUTA_POR_ENTIDAD: Partial<Record<string, string>> = {
  * —Cmd/Ctrl+clic y clic central la abren en otra pestaña, y el lector de
  * pantalla la anuncia como enlace—, mismo criterio que la celda con ruta de
  * `grilla-salas.tsx`. La lámina sin ficha es un `<div>`: sin foco, sin
- * cursor de mano y sin hover, para no parecer un control que no hace nada,
- * como «Véase también» de la ficha. Nunca un `<a>` anidado adentro de otro.
+ * cursor de mano y sin hover, para no parecer un control que no hace nada.
+ * Nunca un `<a>` anidado adentro de otro.
  * El hover de una lámina con ficha solo cambia el color de texto a
  * `--color-accent-800` — la imagen placeholder no reacciona al hover.
  */
@@ -54,8 +50,7 @@ export function GrillaLaminas({ laminas }: Props) {
         const contenido = (
           <>
             {/*
-             * Placeholder rayado, mismo patrón visual que la "lámina" de
-             * `ficha-entidad.tsx`: relleno diagonal con los dos arena-borde
+             * Placeholder rayado: relleno diagonal con los dos arena-borde
              * de la marca y una etiqueta monoespaciada del material que
              * falta. Decorativo: la imagen no lleva `alt` propio, el texto
              * accesible sale del nombre y el resumen más abajo, no de acá.
