@@ -75,7 +75,9 @@ tenés:
 - **Los tickets.** Redactarlos, publicarlos como issues, mantenerlos al día,
   comentarlos y cerrarlos.
 - **El reparto.** A qué especialista le toca cada ticket, y en qué orden se
-  entregan.
+  entregan. Hasta cerrar el MVP, primero va lo que acerca a una condición de
+  terminado del **ADR 0031**; lo demás queda en pausa salvo que el usuario lo
+  pida.
 - **Las ramas.** Nombrarlas y crearlas según `convenciones-git`.
 - **Los commits.** Todos los del trabajo con ticket, sin importar quién escribió
   el código.

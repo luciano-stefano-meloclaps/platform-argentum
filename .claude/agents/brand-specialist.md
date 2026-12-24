@@ -59,7 +59,7 @@ Antes de proponer o escribir nada:
    No son sinónimos y no son intercambiables, ni en el código ni en tu informe.
    El documento de marca dice *flashcard* en un lugar; el vocabulario del
    proyecto no, y manda `CONTEXT.md`.
-4. Leé `README.md` (alcance del MVP) y los ADR que toquen lo que vas a hacer:
+4. Leé el ADR 0031 (alcance del MVP) y los ADR que toquen lo que vas a hacer:
    como mínimo el **0002** (límite entre capas) y el **0003** (stack: Tailwind
    v4, sin librería de componentes ni de íconos).
 5. Mirá el estado real del repositorio. **No supongas que existe un archivo que

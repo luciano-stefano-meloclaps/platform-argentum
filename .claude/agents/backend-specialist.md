@@ -68,7 +68,7 @@ Sos dueño de los cinco módulos:
 | `catalogo` | Entidades, tipos, descriptores, lectura del catálogo |
 | `moderacion` | Propuestas de la comunidad y su aprobación |
 | `aprendizaje` | Tarjetas de repaso y generación del quiz |
-| `progreso` | Eventos, puntos, ligas, áreas flojas |
+| `progreso` | Eventos, puntos, ligas, áreas flojas. Fuera del MVP (ADR 0031) |
 | `identidad` | Cuentas, sesiones y roles, sobre Better Auth (ADR 0019) |
 
 También es tuyo el **contenido curado**: los archivos de `contenido/<tipo>/<slug>.ts`
