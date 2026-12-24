@@ -11,10 +11,13 @@ import { imagenDe, type Imagen } from "../imagenes-pendientes.datos.ts";
 export type EntidadDelListado = {
   slug: string;
   /**
-   * Su posición dentro del capítulo, desde 1 (ADR 0034). No identifica a la
+   * Su posición dentro del capítulo, desde «001» (ADR 0034). No identifica a la
    * entidad, que para eso tiene su slug, y puede cambiar cuando entra otra.
+   *
+   * Se calcula solo acá: la ficha lo toma de este listado, y por eso las dos
+   * pantallas dicen siempre el mismo.
    */
-  numero: number;
+  numero: string;
   nombre: string;
   resumen: string;
   /** Los años. `etiqueta` dice qué son a quien no los ve, si el valor no lo dice. */
@@ -60,7 +63,7 @@ export function aCapitulos(entidades: Entidad[]): CapituloDelListado[] {
       .filter((entidad) => CAPITULO_DE_TIPO[entidad.tipo] === capitulo.id)
       .map((entidad, indice) => ({
         slug: entidad.slug,
-        numero: indice + 1,
+        numero: String(indice + 1).padStart(3, "0"),
         nombre: entidad.nombre,
         resumen: entidad.datos.resumen,
         dato: datoDe(entidad),

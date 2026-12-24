@@ -13,8 +13,8 @@ import { QuizPregunta } from "./quiz-pregunta.tsx";
  *
  * Server Component: solo lee el mock y se lo pasa al Client Component.
  * Ningún callback se pasa a propósito — no hay pantalla de destino más allá
- * del link a `/ficha`, que `QuizPregunta` arma como navegación real
- * (`<Link>`), no como acción de cliente.
+ * del link a la ficha de la entidad, que `QuizPregunta` arma como navegación
+ * real (`<Link>`), no como acción de cliente.
  */
 
 export const metadata: Metadata = {

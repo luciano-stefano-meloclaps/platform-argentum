@@ -104,8 +104,7 @@ export function QuizPregunta({ pregunta, progreso, aciertos, errores }: Props) {
         </p>
 
         {/*
-         * Tag del tipo de la entidad: mismos tokens que ya usan
-         * `catalogo/page.tsx` y `ficha-procer.tsx` para "Próceres" — no se
+         * Tag del tipo de la entidad, con los tokens `cat-proceres`: no se
          * inventa un color nuevo para esta pantalla. `tipo`, no
          * `categoria`: CONTEXT.md fija "tipo" como el término del glosario y
          * marca "categoría" explícitamente a evitar.

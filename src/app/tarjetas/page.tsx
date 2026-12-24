@@ -15,8 +15,7 @@ import { TarjetasRepaso } from "./tarjetas-repaso.tsx";
  * estado) lo que necesita y renderiza acá lo estático —la franja de datos—
  * como `children`. Los
  * callbacks (`onResponder`, `onAbrirFicha`) no se pasan a propósito —un
- * Server Component no puede pasarle una función de cliente a un hijo, mismo
- * motivo por el que `ficha/page.tsx` tampoco pasa sus tres acciones—;
+ * Server Component no puede pasarle una función de cliente a un hijo—;
  * `TarjetasRepaso` cae a su registro en consola cuando faltan.
  */
 

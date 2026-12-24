@@ -43,16 +43,16 @@ const NUMERAL_ROMANO: Record<number, string> = {
  * nada se persiste.
  *
  * **Server Component, sin isla de cliente.** El resultado es estático: no
- * hay inputs ni estado que cambie en esta pantalla, y los tres elementos
- * interactivos —el acceso a la ficha de cada pregunta fallada y las dos
- * salidas— son navegación real con `<Link>`. A propósito no se marca
+ * hay inputs ni estado que cambie en esta pantalla, y lo interactivo —las dos
+ * salidas y, si la entidad tiene ficha, el acceso desde cada pregunta
+ * fallada— es navegación real con `<Link>`. A propósito no se marca
  * `'use client'` en ningún nivel: sería pagar JavaScript por una pantalla
  * que no lo usa.
  *
- * Nada castiga. Los dos aciertos que faltan no se muestran como una falta
- * sino como un camino: la revisión de las falladas ofrece la ficha de la
- * entidad, y la salida de abajo ofrece repasarlas con tarjetas. Ninguna
- * frase de la pantalla reprocha.
+ * Nada castiga. Las preguntas falladas no se muestran como una falta sino
+ * como un camino: la salida de abajo ofrece repasarlas con tarjetas, y la
+ * revisión lleva a la ficha de la entidad cuando existe. Ninguna frase de la
+ * pantalla reprocha.
  *
  * Vocabulario de `CONTEXT.md` en todo el texto visible y en los nombres de
  * campos: **puntos** (nunca "puntaje", explícitamente marcado a evitar),
@@ -80,6 +80,7 @@ export function ResultadoQuiz({ resultado }: Props) {
    * `ui-reviewer`.
    */
   const falladas = resultado.totalPreguntas - resultado.aciertos;
+  const hayFichas = resultado.revision.some((linea) => linea.entidad !== undefined);
 
   return (
     <main id="contenido" className="mx-auto max-w-[820px] px-lg py-2xl">
@@ -257,8 +258,8 @@ export function ResultadoQuiz({ resultado }: Props) {
           </div>
 
           {/*
-           * Tabla real, no una grilla de `<div>`: cada fila son cinco datos de
-           * la misma pregunta y la relación entre columnas es tabular.
+           * Tabla real, no una grilla de `<div>`: cada fila son los datos de
+           * una misma pregunta y la relación entre columnas es tabular.
            *
            * `<thead>` **real, con `<th scope="col">`, escondido en `sr-only`**.
            * La especificación pide que la cabecera no se vea, y eso se resuelve
@@ -269,32 +270,32 @@ export function ResultadoQuiz({ resultado }: Props) {
            * resultado se pierde. Hallazgo de `ui-reviewer`, que corrige la
            * suposición equivocada que tenía antes este comentario.
            *
-           * Los anchos van en las `<th>`, no en las celdas de la primera fila:
-           * es el lugar natural para declararlos una sola vez. `table-fixed`
-           * los hace efectivos — sin eso el enunciado largo empuja las columnas
-           * de ancho fijo y la marca de resultado se parte en dos líneas.
+           * Los anchos van en `<colgroup>` y no en las `<th>`: `sr-only` saca al
+           * `<thead>` de la tabla, y ahí no cuentan. `table-fixed` los hace
+           * respetar aunque el enunciado sea largo. En pantalla chica la
+           * respuesta no tiene ancho fijo y se reparte el lugar con la pregunta.
            */}
           <table className="mt-md w-full table-fixed border-collapse">
             <caption className="sr-only">
-              Las cinco preguntas de la partida, con la respuesta que diste y si acertaste. Las incorrectas ofrecen el
-              acceso a la ficha de la entidad.
+              Las cinco preguntas de la partida, con la respuesta que diste y si acertaste.
+              {hayFichas && " Las incorrectas ofrecen el acceso a la ficha de la entidad, si la tiene."}
             </caption>
+
+            <colgroup>
+              <col className="w-[26px]" />
+              <col />
+              <col className="md:w-[150px]" />
+              <col className="w-[110px]" />
+              {hayFichas && <col className="w-objetivo-tactil" />}
+            </colgroup>
 
             <thead className="sr-only">
               <tr>
-                <th scope="col" className="w-[26px]">
-                  Número de la pregunta
-                </th>
+                <th scope="col">Número de la pregunta</th>
                 <th scope="col">Pregunta</th>
-                <th scope="col" className="w-[150px]">
-                  Tu respuesta
-                </th>
-                <th scope="col" className="w-[110px]">
-                  Resultado
-                </th>
-                <th scope="col" className="w-objetivo-tactil">
-                  Ficha de la entidad
-                </th>
+                <th scope="col">Tu respuesta</th>
+                <th scope="col">Resultado</th>
+                {hayFichas && <th scope="col">Ficha de la entidad</th>}
               </tr>
             </thead>
 
@@ -335,30 +336,32 @@ export function ResultadoQuiz({ resultado }: Props) {
                   </td>
 
                   {/*
-                   * El acceso a la ficha, solo en las falladas: el error abre
-                   * una puerta, no cierra una. La columna mide
-                   * `--spacing-objetivo-tactil` (44px, declarado en su `<th>`)
-                   * y no los 26px de la especificación visual, porque el
-                   * enlace es un objetivo táctil y la regla de uso 18 de
-                   * `identidad-argentum` fija ese mínimo; el ícono sigue
-                   * ocupando 11px, es el área tocable la que crece.
+                   * El acceso a la ficha, solo en las falladas cuya entidad la
+                   * tiene. Si no la tiene ninguna, la columna no existe: hoy es
+                   * el caso.
                    *
-                   * El nombre accesible nombra la entidad ("Ver la ficha de
-                   * Teatro Colón"): un `aria-label` de "Ver la ficha" a secas
-                   * daría cuatro enlaces indistinguibles en una lista de
-                   * enlaces.
+                   * La columna mide `--spacing-objetivo-tactil` (44px) y no los
+                   * 26px de la especificación visual, porque el enlace es un
+                   * objetivo táctil; el ícono sigue ocupando 11px, es el área
+                   * tocable la que crece.
+                   *
+                   * El nombre accesible nombra la entidad: un `aria-label` de
+                   * "Ver la ficha" a secas daría enlaces indistinguibles en una
+                   * lista de enlaces.
                    */}
-                  <td className="py-md text-right align-top">
-                    {linea.entidad !== undefined && (
-                      <Link
-                        href={linea.entidad.href}
-                        aria-label={`Ver la ficha de ${linea.entidad.nombre}`}
-                        className="inline-flex size-objetivo-tactil items-center justify-center rounded-sm font-cuerpo text-[11px] text-celeste-text motion-safe:transition-colors motion-safe:duration-150 hover:bg-celeste-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
-                      >
-                        <span aria-hidden="true">↗</span>
-                      </Link>
-                    )}
-                  </td>
+                  {hayFichas && (
+                    <td className="py-md text-right align-top">
+                      {linea.entidad !== undefined && (
+                        <Link
+                          href={linea.entidad.href}
+                          aria-label={`Ver la ficha de ${linea.entidad.nombre}`}
+                          className="inline-flex size-objetivo-tactil items-center justify-center rounded-sm font-cuerpo text-[11px] text-celeste-text motion-safe:transition-colors motion-safe:duration-150 hover:bg-celeste-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                        >
+                          <span aria-hidden="true">↗</span>
+                        </Link>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

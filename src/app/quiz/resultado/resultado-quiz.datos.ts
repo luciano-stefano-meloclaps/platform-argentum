@@ -2,8 +2,7 @@
  * Mock del resultado que muestra la pantalla "Resultado del quiz"
  * (ticket #106): presentación pura, **datos simulados**, sin conexión a
  * ningún módulo ni a la base — mismo criterio que
- * `quiz-pregunta.datos.ts`, `tarjetas-repaso.datos.ts` y
- * `ficha-entidad.datos.ts`.
+ * `quiz-pregunta.datos.ts` y `tarjetas-repaso.datos.ts`.
  *
  * `obtenerResultadoDeQuizMock` anticipa la firma de la consulta real que
  * algún día va a vivir repartida entre **dos** módulos futuros (ADR 0002:
@@ -36,8 +35,8 @@ export type NombreDeLiga = "Cobre" | "Plata" | "Oro" | "Litio";
 /**
  * Una línea de la revisión de la partida: qué se preguntó, qué respondió el
  * visitante, y si acertó. Cuando falló, la línea ofrece el acceso a la
- * ficha de la entidad detrás de la pregunta — para que el error enseñe en
- * vez de castigar.
+ * ficha de la entidad detrás de la pregunta, si la tiene — para que el error
+ * enseñe en vez de castigar.
  */
 export type RevisionDePregunta = {
   /** Posición dentro de la partida, 1-indexado. La pantalla lo muestra en numeral romano. */
@@ -47,8 +46,10 @@ export type RevisionDePregunta = {
   respuestaDada: string;
   acerto: boolean;
   /**
-   * La entidad detrás de la pregunta. Presente solo cuando el visitante
-   * falló: es el único caso en que la pantalla ofrece el acceso a su ficha.
+   * La entidad detrás de la pregunta. Presente solo cuando el visitante falló
+   * y esa entidad tiene ficha: es el único caso en que la pantalla ofrece el
+   * acceso. En este mock no pasa: ni el Teatro Colón ni el Monumento a la
+   * Bandera la tienen.
    */
   entidad?: {
     nombre: string;
@@ -90,7 +91,6 @@ const REVISION_MOCK: RevisionDePregunta[] = [
     enunciado: "Año de inauguración del Teatro Colón",
     respuestaDada: "1898",
     acerto: false,
-    entidad: { nombre: "Teatro Colón", href: "/ficha" },
   },
   {
     numero: 3,
@@ -103,7 +103,6 @@ const REVISION_MOCK: RevisionDePregunta[] = [
     enunciado: "Autor del Monumento a la Bandera",
     respuestaDada: "Buschiazzo",
     acerto: false,
-    entidad: { nombre: "Monumento a la Bandera", href: "/ficha" },
   },
   {
     numero: 5,

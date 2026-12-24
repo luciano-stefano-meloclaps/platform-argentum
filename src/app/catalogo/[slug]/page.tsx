@@ -1,38 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { listarSlugs, obtenerPorSlug, type Entidad } from "../../../catalogo/catalogo.ts";
-import { Header } from "../../header.tsx";
-import { FichaProcer } from "./ficha-procer.tsx";
+import { listarSlugs } from "../../../catalogo/catalogo.ts";
+import { Barra } from "../../barra.tsx";
+import type { Capitulo } from "../../capitulos";
+import { obtenerFicha } from "./ficha.datos.ts";
+import { Ficha } from "./ficha.tsx";
 
 /**
- * La ficha de una entidad del catálogo (ticket #32).
+ * La ficha de una entidad (ticket #102), en `/catalogo/<slug>`. La dirección no
+ * lleva el tipo, porque el slug es único en todo el catálogo (ADR 0013).
  *
- * La dirección **no lleva el tipo**: el slug es único en toda la tabla
- * (ADR 0013), así que esta ruta vive en `/catalogo/<slug>` y recién adentro
- * se sabe de qué tipo es, con `obtenerPorSlug`.
- *
- * Server Component prerenderizado, sin ninguna API dinámica: `generateStaticParams`
- * recorre `listarSlugs()` —la única función del módulo `catalogo` (ADR 0002)
- * pensada exactamente para esto, ver su doc en `catalogo.ts`— así que el build
- * conoce de antemano el universo completo de fichas. Un slug fuera de ese
- * universo es 404 sin ejecutar esta página, y lo muestra el `not-found` global
- * (`src/app/not-found.tsx`, ADR 0016 Regla 8). `notFound()` se sigue llamando
- * abajo porque es lo que estrecha `Entidad | undefined` a `Entidad`.
- *
- * El `switch` sobre `tipo` es a propósito y no un `if`: hoy el registro de
- * descriptores tiene un solo tipo y el `switch` es exhaustivo por eso, pero
- * cuando aparezca un segundo tipo, el compilador va a señalar la rama que
- * falta. La regla de ESLint que hace este chequeo mecánico para cualquier
- * `switch` sobre `tipo` (no solo este) todavía no existe —ticket #57—; hasta
- * que exista, la exhaustividad la sostiene el compilador de TypeScript solo,
- * vía `noImplicitReturns` (ADR 0007): sin un caso para cada tipo, esta
- * función deja una rama sin `return` y `pnpm typecheck` falla igual.
- */
-
-/**
- * ADR 0016, Regla 5: un slug fuera de `generateStaticParams` es 404 en el
- * acto, sin renderizar por pedido ni consultar la base en runtime.
+ * Next prerenderiza todas en el build. Un slug que no existe es 404 sin ejecutar
+ * esta página, y lo muestra `src/app/not-found.tsx` (ADR 0016, Reglas 5 y 8). El
+ * `notFound()` de abajo queda para `next dev` y para estrechar el tipo.
  */
 export const dynamicParams = false;
 
@@ -44,42 +26,60 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/catalogo/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const entidad = await obtenerPorSlug(slug);
+  const ficha = await obtenerFicha(slug);
 
-  if (entidad === undefined) {
-    return { title: "Página no encontrada | Argentum" };
-  }
+  if (ficha === undefined) return { title: "Página no encontrada | Argentum" };
 
-  return {
-    title: `${entidad.nombre} | Argentum`,
-    description: entidad.datos.resumen,
-  };
+  return { title: `${ficha.nombre} | Argentum`, description: ficha.resumen };
 }
 
 export default async function PaginaFicha({ params }: PageProps<"/catalogo/[slug]">) {
   const { slug } = await params;
-  const entidad = await obtenerPorSlug(slug);
+  const ficha = await obtenerFicha(slug);
 
-  if (entidad === undefined) notFound();
+  if (ficha === undefined) notFound();
 
   return (
-    <>
-      <Header seccion="catalogo" interior />
-      <main id="contenido" className="mx-auto max-w-3xl px-lg py-2xl">
-        {renderizarFicha(entidad)}
-      </main>
-    </>
+    <div className="ar-pantalla">
+      <div className="mx-auto flex max-w-295 flex-col gap-4 p-6 lg:gap-12">
+        {/*
+         * Desde `lg`, las migas comparten la celda de la barra: van en su misma
+         * línea, a la derecha. Su `relative` las pone por encima de ella, que si no
+         * se queda con los clics.
+         */}
+        <header className="grid gap-2 lg:*:[grid-area:1/1]">
+          <Barra seccion="catalogo" interior />
+          <Migas capitulo={ficha.capitulo} />
+        </header>
+        <main id="contenido" className="flex flex-col gap-12 pb-12">
+          <Ficha ficha={ficha} />
+        </main>
+      </div>
+    </div>
   );
 }
 
-/**
- * Elige el componente de ficha según el `tipo` de la entidad. Es el único
- * lugar de esta pantalla con un `switch` sobre `tipo`, y crece con un `case`
- * por cada tipo nuevo del registro de descriptores.
- */
-function renderizarFicha(entidad: Entidad) {
-  switch (entidad.tipo) {
-    case "procer":
-      return <FichaProcer procer={entidad} />;
-  }
+const enlaceDeMigas =
+  "flex min-h-11 touch-manipulation items-center rounded-ar underline-offset-4 anillo-foco hover:text-ar-oro-700 hover:underline motion-safe:transition-colors motion-safe:duration-200";
+
+function Migas({ capitulo }: Readonly<{ capitulo: Capitulo }>) {
+  return (
+    <nav aria-label="Migas de pan" className="lg:relative lg:self-start lg:justify-self-end lg:pt-2">
+      <ol className="flex items-center gap-3 font-ar-rotulo text-ar-s font-semibold tracking-ar uppercase">
+        <li>
+          <Link href="/catalogo" className={`${enlaceDeMigas} text-ar-texto-suave`}>
+            Catálogo
+          </Link>
+        </li>
+        <li className="flex items-center gap-3">
+          <span aria-hidden="true" className="text-ar-oro">
+            /
+          </span>
+          <Link href={`/catalogo#${capitulo.id}`} className={`${enlaceDeMigas} text-ar-oro-700`}>
+            {capitulo.nombre}
+          </Link>
+        </li>
+      </ol>
+    </nav>
+  );
 }
