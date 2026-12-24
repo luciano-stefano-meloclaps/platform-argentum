@@ -13,8 +13,8 @@ Lo impone el hook `.claude/hooks/limitar-gh.sh`, no la buena voluntad:
 
 | Quién | Puede |
 | ----- | ----- |
-| Sesión principal | Todo, sin restricción: es donde está el usuario |
-| `delivery-specialist` | Leer, `issue create/edit/comment/close/reopen`, `pr create`/`pr merge` contra `development` y `pr create --base main --head development` (con verificación del usuario en cada paso, ver `.claude/agents/delivery-specialist.md`). `pr merge` de un PR contra `main`, nunca |
+| Sesión principal | Todo, sin restricción: es donde está el CTO. Por regla, igual le deja la escritura al `delivery-specialist` |
+| `delivery-specialist` | Leer, `issue create/edit/comment/close/reopen`, `pr create`/`pr merge` contra `development` y `pr create --base main --head development` (contra `development`, con permiso permanente del CTO: `ciclo-de-trabajo.md`). `pr merge` de un PR contra `main`, nunca |
 | `delivery-specialist`, sobre el tablero | `project item-add` e `item-edit`: cargar y mover tarjetas entre columnas. Nada de crear, editar, ligar ni borrar el proyecto o sus campos |
 | Cualquier otro subagente, **el arquitecto incluido** | Solo lectura (`issue view`, `issue list`, `pr view`…) |
 

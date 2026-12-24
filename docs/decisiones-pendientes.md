@@ -84,6 +84,10 @@ persiste nada de progreso.** Las **tarjetas** de la rebanada 3 se diseñan sin
 guardar resultados. Si aparece la tentación de guardar "algo mínimo" antes de
 tiempo, es señal de que el disparador ya se cumplió y toca escribir el ADR.
 
+**Nota del ADR 0031.** El progreso quedó fuera del MVP, así que el disparador no
+se cumple antes de cerrarlo. La regla interina pasa a ser también alcance: el
+MVP no persiste nada, ni de las tarjetas ni del quiz.
+
 **Nota del ADR 0019.** La forma de la cuenta quedó fijada: un usuario de
 Better Auth, con email y contraseña o Google, y su sesión. Eso resuelve una de
 las dos incógnitas; la otra —qué pasa con el progreso del visitante, y si se
@@ -163,9 +167,10 @@ prosa:
 para una **tarjeta** de repaso y para una pregunta de **quiz**?
 
 **Por qué no se decide hoy.** Porque el módulo no existe, y la información que
-haría falta para diseñarlo tampoco: no está decidido cómo se arma un mazo, si el
-quiz se genera desde las entidades o se cura a mano, ni qué se guarda de una
-respuesta —esto último bloqueado por la entrada §2 de este mismo archivo—.
+haría falta para diseñarlo aparece recién al arrancar la rebanada. Lo que es de
+producto ya lo cerró el [ADR 0031](adr/0031-alcance-del-mvp.md): las tarjetas y
+el quiz **se generan** desde el catálogo, no se curan a mano; hay **un solo
+mazo**, y en el MVP **no se guarda nada** de una respuesta. Falta la interfaz.
 
 Esta entrada es también el destino de las preguntas de la nota #92 (cómo se arma
 el mazo de repaso, dónde se registra la respuesta, qué contrato cruza la
@@ -193,6 +198,25 @@ la firma que sale es distinta, la que se cambia es la de las pantallas. Mientras
 tanto, ningún archivo nuevo puede citar a `obtenerMazoDeRepaso` ni a
 `obtenerQuizMock` como si fueran la interfaz del módulo, y un `*.datos.ts` nuevo
 que anticipe una firma tiene que decir en su encabezado que es simulada.
+
+**Encuadre para el arranque.** Las preguntas que hay que cerrar antes de escribir
+código. Las marcadas «producto» **ya las decidió el CTO** (ADR 0031). El resto de
+la columna derecha es **recomendación del `super-architect`, no decisión**: el
+contrato lo diseña el `backend-specialist` al arrancar.
+
+| Pregunta | Recomendación |
+| -------- | ------------- |
+| ¿De qué campos sale una pregunta? | De `anioDeNacimiento`, `anioDeMuerte` y `resumen` (de quién habla). `nombreCompleto` contiene la respuesta. `contexto` y `semblanza` son prosa libre: sacarles una pregunta es redactarla. La imagen, no por ahora: la de Belgrano es provisoria |
+| ¿Qué pasa si falta un dato? | No se genera esa pregunta. `anioDeMuerte` es opcional |
+| ¿El `resumen` puede delatar la respuesta? | Hoy ninguno de los cuatro nombra a su prócer, pero nada lo garantiza. El módulo descarta el que contenga el `nombre` de su entidad. Ojo: el de San Martín y el de Güemes dicen el año de su muerte, así que no sirven de pista para esa pregunta |
+| ¿De dónde salen los distractores? | De otras entidades del mismo tipo (`CONTEXT.md`), sin valores repetidos ni iguales al correcto. Con cuatro opciones hacen falta cuatro entidades con el dato; si no alcanzan, la pregunta no se genera |
+| ¿Cuántas preguntas tiene una partida? (producto) | Hasta diez, y menos si no alcanzan. Cinco próceres dan quince como máximo: tres por ficha |
+| ¿Cómo se arma un mazo? (producto) | Uno solo, con todas las fichas publicadas. Mazos por tipo, cuando haya un segundo tipo |
+| ¿La tarjeta sigue siendo de verdadero o falso, como la pantalla actual? (producto) | Sí: la afirmación falsa se arma con el dato de otro prócer. El dorso tiene que mostrar el dato correcto, que hoy no muestra |
+| ¿Y la pista y la explicación del mock del quiz? | Salen: ningún campo las sostiene. Tras responder, el dato correcto y el enlace a la ficha |
+| ¿De dónde lee el módulo? | De la interfaz de `catalogo` (`listarPorTipo`), nunca de la tabla `entidad` ni de `contenido/` |
+| ¿Dónde está el azar? | Fuera de la generación, que es determinista y se prueba sin sorteos. Si se sorteara al prerenderizar, el orden quedaría congelado en el build (ADR 0016, Regla 5) |
+| ¿Quién corrige y dónde vive la partida? | La respuesta correcta viaja con la pregunta y la partida vive en la memoria de la pestaña. No hay competencia ni nada guardado que proteger, y evita una Server Action |
 
 ---
 
@@ -348,7 +372,7 @@ límites. Si pretende cambiar alguno, lo tiene que justificar ahí mismo.
 **Regla interina.** Cada especialista escribe las pruebas de su área, y el
 `delivery-specialist` lista en su informe de cierre cada criterio de aceptación
 del ticket: los verificados, con el comando o la prueba que los cubre, y los
-que quedan «a verificar por el usuario». A esto se suman tres límites que
+que quedan «a ver por el CTO». A esto se suman tres límites que
 también van a regir para el agente cuando llegue:
 
 1. **Sin dobles de la base.** Las pruebas de los módulos corren contra
@@ -441,3 +465,19 @@ segundos, con todos sus consumidores arrancando a la vez, sin reinicio
 automático y con `prefers-reduced-motion` intacto. Las condiciones completas
 están en el §4 de ese ADR. La entrada queda solo como marcador, para no
 renumerar.
+
+---
+
+## 13. «Naturaleza» o «Paisajes» como nombre de la sala
+
+**Qué está pendiente.** El sistema de diseño (ADR 0032) llama **Paisajes** a la
+sala que el proyecto llama **Naturaleza** (tipo `naturaleza`).
+
+**Por qué no se decide hoy.** Los dos nombres no abarcan lo mismo: un árbol o
+una planta entran en Naturaleza y no en Paisajes. Qué contiene la sala es una
+decisión de producto, y todavía no hay ninguna ficha de ese tipo.
+
+**Disparador.** Se escribe el descriptor o la primera ficha de esa sala.
+
+**Regla interina.** Rige **Naturaleza** en el código y en la interfaz, con el
+ícono `Mountains` que el sistema asigna a Paisajes.

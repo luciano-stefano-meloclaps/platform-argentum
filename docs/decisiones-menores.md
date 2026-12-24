@@ -101,11 +101,15 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
   9-bis de ese archivo son procedimiento. En una skill se carga solo cuando se
   usa, y no se precarga en el frontmatter del agente.
 - **Costo de revertir:** borrar cuatro carpetas.
-- **Pendiente:** recortar esas secciones del agente y dejar un puntero a la
-  skill. Es un cambio aparte, porque toca el archivo de un agente.
+- **Hecho (2026-12-23):** esas secciones se recortaron del agente, que ahora
+  apunta a las skills (§11).
 - **Ejecuta:** sesión principal.
 
 ## 5. Qué entra en `docs/marca/`
+
+> **Actualizada por el ADR 0032 (2026-12-23).** El sistema vigente es la copia de
+> `docs/marca/argentum/`, que se reemplaza entera y no se edita a mano. Lo demás
+> sigue igual: las extensiones nuevas van en la skill `identidad-argentum`.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):** los documentos de
   `docs/marca/` (sistema de diseño v1 y v2) son el insumo histórico que
@@ -127,6 +131,9 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 - **Ejecuta:** el `brand-specialist`, al registrar cualquier extensión.
 
 ## 6. El prefijo `cat` de los tokens significa *tipo*, y el `provisorio` se va con su condición
+
+> **Vence con la migración del ADR 0032 (2026-12-23).** Las salas dejan de tener
+> color propio, así que los tokens `cat-*` y `*-provisorio` se borran.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):**
   - Los tokens `--color-cat-*` conservan el nombre. `cat` es un nombre heredado
@@ -155,8 +162,9 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
   - Cuando `development` → `main` tiene conflictos, el `delivery-specialist`
     abre `chore/<n>-reconcile-main` desde `development`, mergea `origin/main`
     en ella y convoca al dueño de cada archivo en conflicto para resolverlo.
-    Árbol verde, commit con ticket y PR **contra `development`**, con los dos
-    portones de siempre. Se mergea con merge commit, no con squash.
+    Árbol verde, commit con ticket y PR **contra `development`**. Se mergea con
+    merge commit, no con squash. (Los dos portones que pedía este paso los
+    reemplazó §11.)
   - Con `development` limpio respecto de `main`, el `delivery-specialist` abre
     el PR `development` → `main` (`gh pr create --base main --head development`,
     con confirmación del usuario). Es lo único nuevo que puede hacer contra
@@ -262,3 +270,23 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 - **Costo de revertir:** bajo; un ítem de la nav y esta entrada.
 - **Ejecuta:** el `frontend-specialist`, con la forma del rótulo según la skill
   `identidad-argentum` (sin color como único portador de significado).
+
+## 11. El equipo trabaja sin portones del CTO hasta `development`
+
+- **Decisión (2026-12-23, CTO):** el `delivery-specialist` crea tareas, hace push
+  y mergea a `development` sin preguntar. La sesión principal es el orquestador;
+  no se crea un agente aparte. El CTO recibe un informe por tanda y solo las dudas
+  que el `super-architect` no puede resolver. El detalle está en
+  `docs/agents/ciclo-de-trabajo.md`.
+- **Contexto.** Había tres aprobaciones por trabajo: el corte, el push y el merge.
+  El PR #260, de una línea, llevaba casi dos meses esperando. El CTO aclaró que no
+  revisa el código en detalle, así que esa espera no agregaba control.
+- **Qué reemplaza su revisión.** Las pruebas en verde, un revisor que no escribió
+  el cambio y la verificación contra el ticket. `main` y producción no cambian:
+  siguen siendo suyos (§7, ADR 0024 y 0025).
+- **Riesgo aceptado.** Van a llegar a `development` errores que nadie vio. No
+  llegan al público hasta el merge a `main`, y se revierten.
+- **Excepción a la regla de proceso vigente** (#30), pedida por él.
+- **Costo de revertir:** bajo; devolver los portones a `publicar-pr` y a
+  `ciclo-de-trabajo.md`.
+- **Ejecuta:** la sesión principal.
