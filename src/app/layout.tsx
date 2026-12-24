@@ -27,13 +27,12 @@ import { Header } from "./header.tsx";
  * En esas pantallas, Lora viste toda la interfaz (ADR 0015, giro
  * museístico v2 — sistema-de-diseno-v2.md §4): no solo el cuerpo de
  * lectura largo de una ficha, sino también labels, botones, chips,
- * metadatos y cifras de dashboard. Lora trae 400/500/600/700 como pesos
- * estáticos nativos (verificado contra el `font-data.json` que empaqueta
- * `next/font/google`), así que estos tres pesos no producen negrita
- * sintética — mismo criterio que ya se aplicó a Cormorant Garamond en el
- * ADR 0008. El riesgo que el ADR 0015 deja documentado y sin resolver por
- * adelantado es de legibilidad a tamaño chico y de `tabular-nums`, no de
- * disponibilidad de peso.
+ * metadatos y cifras de dashboard. Lora se carga variable, de 400 a 700
+ * (verificado contra el `font-data.json` que empaqueta `next/font/google`),
+ * así que estos tres pesos no producen negrita sintética — mismo criterio
+ * que ya se aplicó a Cormorant Garamond en el ADR 0008. El riesgo que el
+ * ADR 0015 deja documentado y sin resolver por adelantado es de legibilidad a
+ * tamaño chico y de `tabular-nums`, no de disponibilidad de peso.
  */
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -55,10 +54,10 @@ const cormorantGaramond = Cormorant_Garamond({
 const lora = Lora({
   subsets: ["latin"],
   /*
-   * Lora sí conserva la lista, con ese riesgo, hasta que se retire (#273): hay
-   * textos que piden 700 y hoy se ven en 600. Con la variable, engrosarían.
+   * Sin `weight`, por lo mismo que Cormorant Garamond. El archivo llega hasta
+   * 700, pero la escala de Lora termina en 600: un `font-bold` se vería más
+   * grueso que el resto de la interfaz.
    */
-  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-lora",
 });
