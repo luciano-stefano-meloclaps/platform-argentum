@@ -41,6 +41,7 @@ pregunta por qué las cosas están así.
 | [0028](0028-dorado-brillante-solo-como-ornamento.md) | El dorado brillante es ornamento, su brillo dura una sola pasada, y las cifras se leen en un dorado AA | Aceptado |
 | [0029](0029-los-datos-de-pantalla-son-la-vista-modelo.md) | Los `*.datos.ts` son la vista-modelo de la capa web | Aceptado |
 | [0030](0030-la-prosa-curada-se-concatena-con-comillas-dobles.md) | La prosa curada se escribe en comillas dobles concatenadas, no en template literals | Aceptado |
+| [0031](0031-alcance-del-mvp.md) | Alcance del MVP y cuándo está terminado | Aceptado |
 
 ## Lectura vigente por tema
 

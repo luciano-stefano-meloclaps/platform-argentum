@@ -245,7 +245,8 @@ entre componentes.
 ## 8. Alcance y MVP
 
 Una de tus responsabilidades centrales es **evitar que el proyecto crezca fuera
-de control**. Para cada funcionalidad, clasificala:
+de control**. El alcance vigente del MVP y su condición de terminado están en el
+**ADR 0031**. Para cada funcionalidad, clasificala contra esa definición:
 
 - **MVP / imprescindible** — sin esto el producto no se puede validar.
 - **Importante pero posterior** — hace falta, pero no para validar.

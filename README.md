@@ -38,27 +38,36 @@ alrededor de ese hecho: agregar un tipo nuevo tiene que ser barato (ver
 
 ### MVP
 
-- **Catálogo de lectura.** Listado y ficha por entidad, para todos los tipos.
+La definición completa, con la condición que dice cuándo está **terminado**, está
+en el [ADR 0031](docs/adr/0031-alcance-del-mvp.md). En resumen:
+
+- **Catálogo de lectura.** Listado y ficha, con cinco próceres publicados.
 - **Tarjetas de repaso.** Con la respuesta del lado de atrás.
-- **Quiz de preguntas.** Individual, con puntaje. Las preguntas y sus opciones
-  se generan a partir del propio catálogo, no se redactan a mano.
+- **Quiz de preguntas.** Individual, con los aciertos de la partida al final.
+
+Las tarjetas, las preguntas y sus opciones se generan a partir del propio
+catálogo, no se redactan a mano. No hace falta cuenta y no se guarda progreso.
+
+### Después del MVP
+
+La etapa siguiente:
+
+- **Cuentas.** El módulo ya existe (ADR 0019), pero ninguna pantalla exige
+  sesión y el MVP no depende de él.
 - **Progreso y panel de resultados.** Qué respondiste bien, qué mal, en qué
   temas fallás más.
-- **Puntos y ligas.** El puntaje cae en una liga fija: Cobre, Plata, Oro o
+- **Puntos y ligas.** Los puntos caen en una liga fija: Cobre, Plata, Oro o
   Litio, los metales del suelo argentino. **No se sube ni se baja de liga, y no
   se compite con nadie.** Es un incentivo, no un ranking.
 
-Las cuentas existen (ADR 0019), pero ninguna pantalla exige sesión y el
-progreso todavía no se guarda. **A quién se le atribuye el progreso de un
-visitante, y si se reconcilia con su cuenta cuando se registra, es una decisión
-abierta a propósito**: la audiencia arranca a los doce años
-(ADR 0012) y a esa edad se sigue siendo menor, así que persistir un
-identificador por navegador sigue siendo una decisión sobre datos de menores,
-no un detalle de implementación —la dimensión se aflojó con la nueva audiencia,
-pero no desapareció—. Está registrada, con su disparador y su regla interina,
-en [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md).
+**A quién se le atribuye el progreso de un visitante, y si se reconcilia con su
+cuenta cuando se registra, es una decisión abierta a propósito**: la audiencia
+arranca a los doce años (ADR 0012) y a esa edad se sigue siendo menor, así que
+persistir un identificador por navegador es una decisión sobre datos de menores,
+no un detalle de implementación. Está registrada, con su disparador y su regla
+interina, en [`docs/decisiones-pendientes.md`](docs/decisiones-pendientes.md).
 
-### Después del MVP
+Más adelante:
 
 - **Propuestas de la comunidad.** Los usuarios proponen altas, modificaciones y
   bajas de contenido; **nada se publica sin que un administrador lo apruebe.**
