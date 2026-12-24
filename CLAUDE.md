@@ -35,6 +35,8 @@ Catálogo sobre Argentina para aprender: fichas, tarjetas de repaso, quiz
 individual y panel de progreso. Más adelante, propuestas de usuarios con
 moderación.
 
+- **MVP:** alcance y condición de terminado en el ADR 0031. Progreso, ligas,
+  panel y cuentas son de la etapa siguiente.
 - **Lector:** de doce años en adelante.
 - **Prosa:** épica, de registro alto, sin simplificar (ADR 0012). La regla
   verificable está en la skill `voz-narrativa`.

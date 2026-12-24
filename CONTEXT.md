@@ -133,8 +133,8 @@ Unidad de repaso con una pregunta de un lado y la respuesta del otro.
 _Evitar_: flashcard, card, carta, ficha y lámina (que son otra cosa)
 
 **Mazo**:
-El conjunto de tarjetas que se repasan de una vez. Cómo se arma un mazo todavía
-no está decidido (`docs/decisiones-pendientes.md` §4).
+El conjunto de tarjetas que se repasan de una vez. En el MVP hay uno solo, con
+todas las fichas publicadas (ADR 0031).
 _Evitar_: baraja, set, lista de tarjetas
 
 **Quiz**:
