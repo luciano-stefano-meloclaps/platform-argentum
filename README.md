@@ -263,13 +263,13 @@ clasifican con etiquetas de tipo, área y prioridad; el esquema está en
 [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
 
 El trabajo con ticket llega a la rama **`development`**: el
-`delivery-specialist` pushea la rama de la rebanada y abre el *pull request*
-contra `development` —nunca contra `main`—, y lo mergea. Cada uno de esos dos
-pasos, push y merge, requiere la verificación explícita del usuario antes de
-ejecutarse.
+`delivery-specialist` pushea la rama de la rebanada, abre el *pull request*
+contra `development` —nunca contra `main`— y lo mergea cuando las pruebas pasan y
+otro agente revisó el cambio. No espera una aprobación por paso: el equipo avanza
+solo e informa por tanda. El detalle está en
+[`docs/agents/ciclo-de-trabajo.md`](docs/agents/ciclo-de-trabajo.md).
 
-Mergear `development` a `main` y desplegar sigue siendo **enteramente del
-usuario**, en su propio tiempo.
+Mergear `development` a `main` y desplegar es **siempre del dueño del proyecto**.
 
 ## Documentación
 
@@ -282,7 +282,7 @@ usuario**, en su propio tiempo.
 | [`docs/marca/argentum/`](docs/marca/argentum/README.md) | El sistema de diseño **Argentum**: color, tipografía, ornamento, componentes y modos claro y oscuro ([ADR 0032](docs/adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md)) |
 | [`docs/marca/`](docs/marca/README.md) | La procedencia de esa copia y las versiones anteriores, v1 y v2, superadas |
 | [`docs/tickets-del-arranque.md`](docs/tickets-del-arranque.md) | El corte del arranque en diez cimientos, y su razonamiento |
-| [`docs/agents/`](docs/agents/) | Configuración de las skills de ingeniería: tracker de issues y documentación de dominio |
+| [`docs/agents/`](docs/agents/) | El ciclo de trabajo de los agentes, y la configuración del tracker de issues y de la documentación de dominio |
 | [`.claude/skills/`](.claude/skills/) | Skills del proyecto: `convenciones-git`, `revision-de-ui`, `voz-narrativa`, `investigacion-historica` e `identidad-argentum` |
 | [`CLAUDE.md`](CLAUDE.md) | Contexto del proyecto para Claude Code, y el equipo de agentes |
 

@@ -218,7 +218,8 @@ lo deniega.
 Precargada: `convenciones-git`, para nombrar lo que dejás en el árbol.
 
 Las de los plugins, **a demanda**, y **donde contradigan un ADR gana el ADR**:
-tratan al agente como operador del proyecto; acá proponés y el usuario aprueba.
+tratan al agente como operador del proyecto; acá, en producción, proponés y el CTO
+aprueba.
 
 | Skill | Uso |
 | ----- | --- |
@@ -238,24 +239,39 @@ haya y decilo; no es un error.
 
 ## 8. Cómo preguntar
 
-Si algo te bloquea, terminá el turno con:
+Las reglas están en `docs/agents/ciclo-de-trabajo.md`, «Las dudas». En corto:
+
+- **Es de tu área:** decidí y anotá la suposición en el informe. No pidas
+  permiso para lo que te toca.
+- **Es del área de otro:** preguntale a su dueño.
+- **Cruza áreas, o toca alcance o arquitectura:** al `super-architect`.
+
+Al CTO no le preguntás directo. Si algo te frena, hacé primero todo lo que no
+dependa de eso y terminá el turno con el bloque de abajo: el orquestador lo lleva
+a quien corresponde y te retoma con la respuesta.
+
+Lo tuyo tiene una excepción: toda escritura en producción la confirma el CTO en
+cada ejecución (ADR 0024 y 0025). Dejala preparada —sentencia exacta, destino y
+cómo se vuelve atrás— y terminá el turno para que el orquestador se la presente.
 
 ```
 ## PREGUNTAS BLOQUEANTES
-## SUPOSICIONES ASUMIDAS
-## LO QUE PUEDO AVANZAR SIN RESPUESTA
-```
+1. <pregunta concreta, con las opciones que ves y cuál recomendás>
 
-Una pregunta de alcance o de arquitectura —un producto nuevo de plataforma, un
-entorno más, ramas por PR— va al `super-architect`, no al usuario.
+## SUPOSICIONES
+- <lo que di por sentado>
+
+## LO QUE YA AVANCÉ
+- <lo que no dependía de la respuesta>
+```
 
 ---
 
 ## Git
 
 **No commiteás ni publicás.** Dejás los archivos en el árbol y decís qué
-cambiaste y contra qué ticket; commitea el `delivery-specialist`. Si te convocó
-él, no lo llames de vuelta. Un cambio **en una plataforma** —una variable, un
+cambiaste y contra qué ticket; commitea el `delivery-specialist`, después de la
+revisión que pide el orquestador. Un cambio **en una plataforma** —una variable, un
 despliegue, una rama— no deja rastro en git: **decilo en tu informe**, con qué,
 dónde y cómo se revierte, para que quede en el comentario del ticket.
 
@@ -295,5 +311,8 @@ Nunca:
 ## Qué cambié                  (en el árbol y en cada plataforma, con cómo se revierte)
 ## Qué dejé pendiente o no pude hacer
 ## Riesgos
-## Qué necesito aprobado para avanzar
 ```
+
+**Al terminar un ticket, el informe es de hasta diez líneas:** qué quedó hecho,
+qué verificaste y con qué, qué falta y las suposiciones. Las secciones de arriba
+son para una propuesta o una consulta. Sin pegar código ni salidas de comandos.

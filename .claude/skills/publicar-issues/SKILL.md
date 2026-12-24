@@ -1,7 +1,7 @@
 ---
 name: publicar-issues
-description: Crea, comenta y edita issues del tracker con gh de forma barata — título, cuerpo, etiquetas y dependencias como texto. Usala al publicar un corte aprobado o al comentar un issue.
-when_to_use: Cuando el delivery-specialist publica tickets aprobados, comenta un issue o lista los desbloqueados.
+description: Crea, comenta y edita issues del tracker con gh de forma barata — título, cuerpo, etiquetas y dependencias como texto. Usala al publicar un corte o al comentar un issue.
+when_to_use: Cuando el delivery-specialist publica tickets, comenta un issue o lista los desbloqueados.
 ---
 
 # Publicar issues
@@ -12,8 +12,11 @@ cimiento, ticket).
 
 ## Antes de publicar
 
-- **El corte tiene que estar aprobado por el usuario.** Sin aprobación explícita
-  no se publica nada.
+- **El alcance tiene que estar aprobado**, no cada ticket: dentro de él publicás
+  sin preguntar (`docs/agents/ciclo-de-trabajo.md`). Un alcance nuevo lo define
+  antes el `super-architect`.
+- **El repositorio es público.** Nada de claves, correos, enlaces privados ni
+  datos de personas.
 - Etiquetas: todo ticket lleva `tipo:`, `area:` y `prioridad:` (esquema en
   `docs/agents/issue-tracker.md`); `tamano:`, `espera:` y `bloqueada` cuando
   corresponda. Verificá con `rtk gh label list --limit 100`: sin el límite, `gh` muestra solo
@@ -40,7 +43,12 @@ Bloqueada por: #12            (solo si hay; arriba de todo)
 ## Cómo se verifica
 ```
 
-Dice en el cuerpo, no en el título, si es cimiento o rebanada.
+Las dos primeras secciones son de una **rebanada**; las dos últimas, de un
+**cimiento**. Se dice en el cuerpo, no en el título, cuál de los dos es.
+
+El comportamiento se cuenta desde quien usa la aplicación, con los términos de
+`CONTEXT.md`. Sin rutas ni código, que envejecen, salvo que el ticket trate de
+ese archivo. Quien lo toma arranca sin contexto: el ticket se entiende solo.
 
 ## Leer y listar con poco texto
 
@@ -93,6 +101,6 @@ un archivo fuera del repo y pasalo con `--body-file`.
 
 ## Reglas duras
 
-- No cerrar ni editar un issue que no creaste, salvo pedido explícito.
+- No cerrar como descartado un issue ajeno al encargo: se propone en el informe.
 - Cerrar es de `publicar-pr`: solo con el PR mergeado en `development`.
 - Dependencias siempre como texto, nunca con `gh api`.
