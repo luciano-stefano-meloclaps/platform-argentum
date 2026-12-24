@@ -173,7 +173,9 @@ componentes, en `src/app/adornos.tsx`: `FileteConRombo`, `FileteConSol` y `Cinta
 - **Sin portada** (Ficha, juegos y acceso): `<header><Barra … /></header>` y
   `<main id="contenido">`.
 - **En celular**, extensión nuestra: la barra va en dos renglones, con «vista
-  previa» debajo de la palabra; la portada, a 12px del borde, y su marco, a 8px.
+  previa» debajo de la palabra; la portada y el contenido, a 12px del borde, y el
+  marco, a 8px. El sol de fondo mide 240px, contra 380 en escritorio, y el texto
+  termina antes para no taparlo.
 - `Header` es la barra de las pantallas sin migrar. No la uses en una nueva.
 
 ## 6. Componentes
@@ -188,6 +190,22 @@ React y Tailwind, no se importan.
 | Opciones del quiz | Parejas entre sí; el color aparece recién al responder |
 | Ligas, racha, puntos, contrarreloj | Fuera del MVP (ADR 0031) |
 
+**Los que ya existen**, para reusar y no volver a dibujar:
+
+| Pieza | Dónde | Lo que hay que saber |
+| --- | --- | --- |
+| Lámina | `src/app/catalogo/lamina.tsx` | Triple marco cuadrado en el color del capítulo, con el retrato adentro de la última línea o el ícono a 80px. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
+| Encabezado de capítulo | `catalogo/encabezado-de-capitulo.tsx` | Romano y nombre a `capitulo`, y el filete con rombo. En celular, el romano va arriba |
+| Filtro | `catalogo/filtro.tsx` | El elegido cambia el rombo por una tilde, además del color |
+| Buscador | `catalogo/buscador.tsx` | Una línea en `oro-700`. En pantalla táctil escribe a 18px: con menos de 16, iOS agranda la página |
+| Íconos | `src/app/iconos.tsx` | Phosphor Light, por nombre. Uno nuevo se suma ahí |
+| Capítulos | `src/app/capitulos.ts` | Número, nombre, ícono y clases de color |
+
+Lo que use una segunda pantalla sube de `catalogo/` a `src/app/_componentes/`
+(ADR 0016).
+
+- **Láminas en grilla:** una columna en celular, dos desde 640px y tres desde
+  1024px, con 48px entre columnas y 72px entre filas.
 - **Una acción por pantalla:** un solo botón primario. El resto, secundarios,
   neutros, tonales o de texto.
 - **Estados:** acierto `laurel`, error `punzo`, aviso `oro-700`, dato

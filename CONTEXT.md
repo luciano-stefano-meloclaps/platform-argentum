@@ -81,11 +81,12 @@ varios tipos, o ninguno todavía: entonces está vacío y lo dice (ADR 0034).
 _Evitar_: sala, categoría, sección, colección, lección
 
 **Lámina**:
-La presentación destacada de una entidad en la vidriera de la portada: una pieza
-visual grande, elegida, que invita a entrar y lleva a la ficha. No es una ficha
-(la página completa) ni una tarjeta (la unidad de repaso). Una entidad puede
+La presentación de una entidad como pieza de colección: su imagen o el ícono de su
+capítulo, su nombre y su resumen, y lleva a la ficha. Es el ítem del listado del
+catálogo y, en la vidriera de la portada, la destacada. No es una ficha (la página
+completa) ni una tarjeta (la unidad de repaso). Una entidad puede
 tener las tres presentaciones y sigue siendo una sola entidad.
-_Evitar_: destacado, card, banner, portada
+_Evitar_: card, banner, portada
 
 **Registro de lectura**:
 La voz en que se lee la prosa de una entidad: épica, la vigente (ADR 0012), o
