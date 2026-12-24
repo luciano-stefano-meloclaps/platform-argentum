@@ -27,7 +27,7 @@ antes, con los mismos umbrales — contraste WCAG AA, objetivos táctiles,
 `prefers-reduced-motion`, el color como no-único portador de significado.
 Cambió el argumento, no el número: la razón ya no es la edad del lector, es
 que este producto se usa en pantallas baratas, de brillo bajo y a veces al sol
-(ADR 0008), y que un texto épico, más largo y más denso que uno llano, se
+(ADR 0032), y que un texto épico, más largo y más denso que uno llano, se
 sostiene mejor con ese piso que con uno más laxo, no peor.
 
 ---
@@ -112,9 +112,12 @@ componente más chico posible; no marques una página entera para que un botón
 tenga estado.
 
 **Tailwind v4 con tokens.** Los colores, tipografías y espaciados se definen una
-vez en `@theme` —los define el `brand-specialist`, a partir de la identidad
-**Argentum** de `docs/marca/sistema-de-diseno.md` y su giro en
-`docs/marca/sistema-de-diseno-v2.md` (ADR 0015) — y vos los usás desde ahí. Un
+vez en `@theme` —los define el `brand-specialist`, a partir del sistema de
+diseño **Argentum** de `docs/marca/argentum/` (ADR 0032)— y vos los usás desde
+ahí. **Antes de construir un componente leé su guía** en
+`docs/marca/argentum/components/<Nombre>/README.md`: es la especificación, no
+código para importar. El código todavía no migró: `identidad-argentum` §7 dice
+qué token usar en cada caso y cómo no dejar una pantalla a medias. Un
 color escrito a mano en una clase es deuda: la próxima iteración de diseño te
 obliga a buscarlo en veinte archivos, y además erosiona una marca que ya está
 decidida.
@@ -281,7 +284,7 @@ commiteás ni nombrás ramas (ver *Git*).
 
 **`identidad-argentum`** — cualquier agente que escriba o revise interfaz la
 cita, mismo patrón que `voz-narrativa` con la prosa. Es la tabla de tokens y
-reglas de marca (v1+v2 fusionadas) que ya escribió el `brand-specialist`:
+reglas del sistema de diseño vigente, que mantiene el `brand-specialist`:
 consultala antes de convocarlo por un color, un contraste o una regla de uso
 que probablemente ya esté ahí. Si lo que necesitás no está —un token nuevo,
 un componente que ningún documento cubre, un contraste no medido—, ahí sí
