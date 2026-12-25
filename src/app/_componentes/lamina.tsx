@@ -1,21 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { EtiquetaDeCapitulo } from "../_componentes/etiqueta-de-capitulo.tsx";
 import type { Capitulo } from "../capitulos";
 import { Icono } from "../iconos.tsx";
-import type { EntidadDelListado } from "./listado-catalogo.datos";
+import { EtiquetaDeCapitulo } from "./etiqueta-de-capitulo.tsx";
+import type { EntidadEnLamina } from "./lamina.datos";
 
 type Props = Readonly<{
   capitulo: Capitulo;
-  entidad: EntidadDelListado;
+  entidad: EntidadEnLamina;
+  /** El ancho del retrato en cada pantalla, para que el navegador elija el archivo. Lo sabe la grilla. */
+  sizes: string;
   /** Las que se ven al abrir la pantalla no esperan a que el lector baje. */
   cargaInmediata?: boolean;
 }>;
 
 /**
- * La lámina: una entidad en el listado de su capítulo. No es la ficha, que es la
- * página a la que lleva.
+ * La lámina: una entidad como pieza de colección, en el listado del Catálogo y en
+ * el inicio. No es la ficha, que es la página a la que lleva.
  *
  * - **El ancho lo pone la grilla** y el alto, el contenido: ni el nombre ni el
  *   resumen se cortan (ADR 0033).
@@ -29,7 +31,7 @@ type Props = Readonly<{
  * - **El anillo de foco va en la lámina**, y no con `anillo-foco`, porque quien
  *   recibe el foco es el enlace de adentro. Los valores son los mismos.
  */
-export function Lamina({ capitulo, entidad, cargaInmediata = false }: Props) {
+export function Lamina({ capitulo, entidad, sizes, cargaInmediata = false }: Props) {
   const { slug, numero, nombre, resumen, dato, imagen } = entidad;
   const { color } = capitulo;
 
@@ -61,7 +63,7 @@ export function Lamina({ capitulo, entidad, cargaInmediata = false }: Props) {
                 alt={imagen.textoAlternativo}
                 fill
                 loading={cargaInmediata ? "eager" : "lazy"}
-                sizes="(min-width: 1280px) 288px, (min-width: 1024px) 23vw, (min-width: 640px) 40vw, 88vw"
+                sizes={sizes}
                 className="object-cover object-top"
               />
             )}

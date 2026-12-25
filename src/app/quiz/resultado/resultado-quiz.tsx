@@ -63,8 +63,7 @@ const NUMERAL_ROMANO: Record<number, string> = {
  * franja, `py-[15px]` de las salidas— son **cifras exactas de la
  * especificación visual del ticket**, sin equivalente en la progresión
  * `xs…2xl` de `--spacing-*`, así que van como valor arbitrario y no como un
- * token forzado al número más cercano. Mismo criterio y mismo precedente que
- * `estadisticas-catalogo.tsx`. El `44px` del panel es una
+ * token forzado al número más cercano. El `44px` del panel es una
  * coincidencia numérica con `--spacing-objetivo-tactil` y **no** tiene nada
  * que ver con un objetivo táctil: es relleno horizontal — por eso va como
  * `px-[44px]` y no como `px-objetivo-tactil`, que sugeriría lo contrario.
@@ -197,11 +196,6 @@ export function ResultadoQuiz({ resultado }: Props) {
        * antes este comentario: el orden **sí** está fijado, y con `dd`
        * primero algunos lectores de pantalla pierden el emparejamiento
        * término/valor.
-       *
-       * `estadisticas-catalogo.tsx` tiene el mismo defecto, con el mismo
-       * comentario equivocado. **No se arregla acá**: está fuera del ticket
-       * #106 y meterlo en este diff le daría dos intenciones — va como
-       * hallazgo al reporte del ticket.
        *
        * Pegada al panel de arriba y sin borde superior, para que las dos
        * superficies se lean como un bloque continuo. Las tres cifras van con

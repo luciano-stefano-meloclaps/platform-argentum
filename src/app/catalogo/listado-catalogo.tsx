@@ -2,13 +2,13 @@
 
 import { useRef, useState, type ReactNode } from "react";
 
-import { BOTON_PRIMARIO } from "../_componentes/boton-primario.ts";
+import { BOTON_PRIMARIO } from "../_componentes/botones.ts";
+import { Lamina } from "../_componentes/lamina.tsx";
 import type { IdDeCapitulo } from "../capitulos";
 import { Buscador } from "./buscador.tsx";
 import { EncabezadoDeCapitulo } from "./encabezado-de-capitulo.tsx";
 import { contarEntidades, filtrarCapitulos } from "./filtrar-capitulos.ts";
 import { Filtro } from "./filtro.tsx";
-import { Lamina } from "./lamina.tsx";
 import type { CapituloDelListado } from "./listado-catalogo.datos";
 
 /**
@@ -106,6 +106,7 @@ export function ListadoCatalogo({ capitulos }: Readonly<{ capitulos: CapituloDel
                       <Lamina
                         capitulo={capitulo}
                         entidad={entidad}
+                        sizes="(min-width: 1280px) 288px, (min-width: 1024px) 23vw, (min-width: 640px) 40vw, 88vw"
                         cargaInmediata={indiceDeCapitulo === 0 && indice < 3}
                       />
                     </li>

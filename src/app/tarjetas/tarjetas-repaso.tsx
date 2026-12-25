@@ -155,9 +155,8 @@ export function TarjetasRepaso({ mazoNombre, tarjetas, onResponder, onAbrirFicha
          * Único `<h1>` de la pantalla (recibe el foco al pasar de tarjeta).
          * Con el mazo terminado dice «Fin del mazo». La cifra en dorado oscuro PLANO, a
          * propósito sin `.au`: es texto que se lee, y lo que se lee va en
-         * un dorado AA sólido, sin gradiente ni animación (ADR 0028 §2),
-         * igual que las cifras del hero. El total va en un `<span>` gris,
-         * mismo tamaño y sin negrita.
+         * un dorado AA sólido, sin gradiente ni animación (ADR 0028 §2).
+         * El total va en un `<span>` gris, mismo tamaño y sin negrita.
          */}
         <h1
           ref={tituloRef}

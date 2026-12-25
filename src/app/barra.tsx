@@ -12,7 +12,7 @@ const DESTINOS = [
 ] as const;
 
 export type UbicacionEnLaBarra = Readonly<{
-  /** El destino que queda marcado. Sin él no se marca ninguno, como en la portada o el 404. */
+  /** El destino que queda marcado. Sin él no se marca ninguno, como en el inicio o el 404. */
   seccion?: (typeof DESTINOS)[number]["seccion"];
   /** La pantalla cuelga de esa sección pero no es ella: la ficha, el resultado del quiz. */
   interior?: boolean;
@@ -71,7 +71,7 @@ export function Barra({ seccion, interior = false }: UbicacionEnLaBarra) {
       >
         <span aria-hidden="true" className="ar-escarapela" />
         <span translate="no">Argentum</span>
-        <span className="sr-only">, portada</span>
+        <span className="sr-only">, inicio</span>
       </Link>
 
       <nav aria-label="Principal" className="w-full md:w-auto">
@@ -79,7 +79,7 @@ export function Barra({ seccion, interior = false }: UbicacionEnLaBarra) {
          * 290px es lo que ocupan los tres con 32 entre sí. Con menos lugar se
          * acercan parejo, hasta 11px a 320px de pantalla adentro de una portada.
          */}
-        <ul className="flex max-w-[290px] flex-wrap justify-between gap-x-2 md:max-w-none md:justify-start md:gap-x-8">
+        <ul className="flex max-w-72.5 flex-wrap justify-between gap-x-2 md:max-w-none md:justify-start md:gap-x-8">
           {DESTINOS.map((destino) => {
             const activo = destino.seccion === seccion;
 

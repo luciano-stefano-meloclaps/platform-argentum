@@ -196,10 +196,11 @@ React y Tailwind, no se importan.
 
 | Pieza | Dónde | Lo que hay que saber |
 | --- | --- | --- |
-| Lámina | `src/app/catalogo/lamina.tsx` | Triple marco cuadrado en el color del capítulo, con el retrato adentro de la última línea o el ícono a 80px. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
+| Lámina | `_componentes/lamina.tsx`, con sus datos en `lamina.datos.ts` | Triple marco cuadrado en el color del capítulo, con el retrato adentro de la última línea o el ícono a 80px. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
 | Etiqueta de capítulo | `_componentes/etiqueta-de-capitulo.tsx` | El nombre del capítulo en su color y su tinte, con rombo |
-| Botón primario | `_componentes/boton-primario.ts` | Son clases, porque a veces es `<button>` y a veces enlace. Uno por pantalla |
+| Botones | `_componentes/botones.ts` | Son clases, porque a veces es `<button>` y a veces enlace. El primario, mediano de 48px o grande de 56, uno por pantalla; el neutro grande lo acompaña, y delante del sol lleva fondo `bg-ar-tarjeta` |
 | Ficha | `catalogo/[slug]/ficha.tsx` | Retrato en marco dorado de 4:5. El que no se puede recortar va entero sobre `ar-crema`. Sin retrato, el ícono del capítulo a 80px, y a 128 desde `lg`; en celular, en marco 3:2. La lectura va centrada mientras no tenga costado (#279) |
+| Capítulo del inicio | `src/app/inicio.tsx` | Ícono en doble círculo de su color. Con fichas, el nombre es un enlace que cubre toda la columna; sin fichas es solo texto y dice «Todavía sin fichas» |
 | Encabezado de capítulo | `catalogo/encabezado-de-capitulo.tsx` | Romano y nombre a `capitulo`, y el filete con rombo. En celular, el romano va arriba |
 | Filtro | `catalogo/filtro.tsx` | El elegido cambia el rombo por una tilde, además del color |
 | Buscador | `catalogo/buscador.tsx` | Una línea en `oro-700`. En pantalla táctil escribe a 18px: con menos de 16, iOS agranda la página |
@@ -210,7 +211,8 @@ Lo que use una segunda pantalla sube de `catalogo/` a `src/app/_componentes/`
 (ADR 0016).
 
 - **Láminas en grilla:** una columna en celular, dos desde 640px y tres desde
-  1024px, con 48px entre columnas y 72px entre filas.
+  1024px, con 48px entre columnas y 72px entre filas. En el inicio son cuatro
+  desde 1280px, a 32px.
 - **Una acción por pantalla:** un solo botón primario. El resto, secundarios,
   neutros, tonales o de texto.
 - **Estados:** acierto `laurel`, error `punzo`, aviso `oro-700`, dato

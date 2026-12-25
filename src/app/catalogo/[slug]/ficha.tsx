@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { BOTON_PRIMARIO } from "../../_componentes/boton-primario.ts";
+import { BOTON_PRIMARIO } from "../../_componentes/botones.ts";
 import { EtiquetaDeCapitulo } from "../../_componentes/etiqueta-de-capitulo.tsx";
 import { FileteConRombo } from "../../adornos.tsx";
 import type { Capitulo } from "../../capitulos";
