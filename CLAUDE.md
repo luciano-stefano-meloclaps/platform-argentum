@@ -94,21 +94,21 @@ El proyecto avanza por **rebanadas con ticket** (issues de GitHub en
 `luciano-stefano-meloclaps/platform-argentum`). **Nada entra al historial sin
 un ticket que lo explique.**
 
-**El CTO no revisa cada cambio: el equipo trabaja solo y le informa por tanda.**
+**El CTO no revisa cada cambio: el equipo trabaja solo y le informa por ticket.**
 El ciclo completo, las condiciones para mergear, quién resuelve cada duda y qué
 es siempre del CTO están en **`docs/agents/ciclo-de-trabajo.md`**.
 
 **Si sos la sesión principal, sos el orquestador.** Leé ese archivo al empezar a
 trabajar tickets, y no lo delegues en otro agente. Si el CTO dice «seguí», tomás
-el próximo ticket del «Orden de trabajo» (hoy, en #269) y no parás a preguntar
-entre uno y otro.
+el próximo ticket del «Orden de trabajo» (hoy, en #269) y lo llevás hasta
+cerrarlo. **Una sesión por ticket:** el siguiente arranca en una sesión nueva.
 
 ```
 orquestador    elige el próximo ticket libre, abre la rama y lo reparte
 especialista   construye y deja el árbol verde
 otro agente    revisa; lo que bloquea vuelve al especialista
 entrega        verifica contra el ticket → commit → PR → merge a development → cierra
-orquestador    sigue con el próximo; por tanda, le informa al CTO
+orquestador    comprueba el cierre, le informa al CTO y termina la sesión
 CTO            mergea development → main (merge commit, no squash) y despliega
 ```
 
