@@ -34,7 +34,13 @@ y recibe el informe de todos. Otro agente en el medio duplicaría cada mensaje.
 5. **Cerrar.** Un `delivery-specialist` nuevo verifica el cambio contra el
    ticket, commitea, abre el PR, espera las verificaciones y mergea a
    `development`. Después cierra el ticket y desbloquea los que dependían de él.
-6. **Seguir** con el próximo, sin preguntar.
+6. **Terminar la sesión.** El orquestador comprueba el cierre, deja en el próximo
+   ticket lo que haya que saber para empezarlo y le informa al CTO. No toma otro.
+
+**Una sesión por ticket** (decisión del CTO, 2026-12-26). Encadenar varios en la
+misma conversación pierde el contexto y la trazabilidad. La sesión sigue hasta
+que su ticket se pueda cerrar, y el próximo arranca en una nueva. Si un ticket no
+entra en una sesión, se divide antes de empezarlo.
 
 **De a un ticket por vez.** Todos comparten el árbol de trabajo, y las pruebas
 del catálogo borran y restauran datos en la base local: dos a la vez se pisan.
@@ -67,7 +73,7 @@ Las cumple todas, o no se mergea:
   la del PR.
 - La revisión que corresponde, sin hallazgos que bloqueen.
 - Cada criterio del ticket, verificado, o marcado «a ver por el CTO» si depende
-  de su ojo. Esa marca no frena el merge: va al informe de la tanda.
+  de su ojo. Esa marca no frena el merge: va al informe del ticket.
 - Ninguna prueba, regla de lint ni bandera del compilador aflojada para pasar.
 
 Si `development` queda roto, arreglarlo o revertirlo va antes que cualquier otro
@@ -109,9 +115,8 @@ de la puerta, cómo se divide un ticket, el orden de trabajo y las entradas de
 
 ## Qué le llega al CTO
 
-Un informe **por tanda**: al terminar un tramo del «Orden de trabajo», o cada
-cinco tickets, o cuando no queda nada para avanzar sin él. En lenguaje de
-producto, sin detalle de código:
+Un informe **por ticket**, al terminar la sesión. En lenguaje de producto, sin
+detalle de código:
 
 1. Qué puede hacer ahora un visitante que antes no podía, y dónde verlo.
 2. Qué salió mal o quedó a medias.
