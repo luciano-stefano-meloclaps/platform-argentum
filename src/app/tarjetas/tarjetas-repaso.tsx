@@ -165,7 +165,7 @@ function Avance({ respondidas, total }: Readonly<{ respondidas: number; total: n
   return (
     <div aria-hidden="true" className="flex gap-1">
       {Array.from({ length: total }, (_, indice) => (
-        <span key={indice} className={`h-1 min-w-0 flex-1 ${indice < respondidas ? "bg-ar-oro" : "bg-ar-linea"}`} />
+        <span key={indice} className={`h-1 min-w-0 flex-1 ${indice < respondidas ? "bg-ar-celeste" : "bg-ar-linea"}`} />
       ))}
     </div>
   );
@@ -190,7 +190,7 @@ function MazoTerminado({
     <>
       <section
         aria-labelledby="titulo-cierre"
-        className="flex min-h-75 flex-col items-center justify-center gap-6 rounded-ar-marco border-ar-oro bg-ar-tarjeta p-6 text-center ar-doble-filete outline-ar-filete-oro md:p-12"
+        className="flex min-h-75 flex-col items-center justify-center gap-6 ar-chaflan p-6 text-center md:p-12"
       >
         <div className="w-full max-w-75">
           <FileteConSol />

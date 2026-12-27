@@ -27,7 +27,7 @@ export function Filtro({ ref, rombo, cantidad, elegido, alElegir, children }: Pr
       type="button"
       aria-pressed={elegido}
       onClick={alElegir}
-      className="inline-flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-ar border border-ar-texto-suave px-4 py-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-texto uppercase anillo-foco hover:border-ar-oro-700 hover:text-ar-oro-700 aria-pressed:border-ar-oro-700 aria-pressed:bg-ar-oro-100 aria-pressed:text-ar-oro-700 motion-safe:transition-colors motion-safe:duration-200"
+      className="inline-flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-ar border border-ar-texto-suave px-4 py-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-texto uppercase anillo-foco hover:border-ar-celeste-700 hover:text-ar-celeste-700 aria-pressed:border-ar-marino aria-pressed:bg-ar-marino-100 aria-pressed:text-ar-marino motion-safe:transition-colors motion-safe:duration-200"
     >
       {elegido ? (
         <Icono nombre="check" className="-mx-1 size-3.75" />

@@ -80,31 +80,29 @@ export function Quiz({ quiz }: Readonly<{ quiz: DatosDelQuiz }>) {
         </p>
       </div>
 
-      {/* El color del panel es el del capítulo de la pregunta; sin pregunta, el celeste de los rótulos. */}
+      {/* La línea del panel lleva el color del capítulo de la pregunta; sin pregunta, el marino del chaflán. */}
       <div
-        className={`rounded-ar bg-ar-tarjeta p-4 shadow-ar ar-doble-filete sm:p-8 ${pregunta?.capitulo.color.texto ?? "text-ar-celeste-700"}`}
+        className={`ar-chaflan flex flex-col gap-6 p-4 sm:p-8 ${pregunta?.capitulo.color.marco ?? ""}`}
       >
-        <div className="flex flex-col gap-6 text-ar-texto">
-          {pregunta !== undefined ? (
-            <Pregunta
-              ref={titulo}
-              pregunta={pregunta}
-              numero={indice + 1}
-              total={preguntas.length}
-              elegida={elegida}
-              alResponder={(evento, opcion) => {
-                avanzar(evento, { tipo: "responder", opcion });
-              }}
-              alSeguir={(evento) => {
-                avanzar(evento, { tipo: "siguiente" });
-              }}
-            />
-          ) : empezo ? (
-            <Resultado ref={titulo} aciertos={aciertos} total={preguntas.length} alVolverAJugar={empezar} />
-          ) : (
-            <Entrada total={largoDeLaPartida(quiz)} alEmpezar={empezar} />
-          )}
-        </div>
+        {pregunta !== undefined ? (
+          <Pregunta
+            ref={titulo}
+            pregunta={pregunta}
+            numero={indice + 1}
+            total={preguntas.length}
+            elegida={elegida}
+            alResponder={(evento, opcion) => {
+              avanzar(evento, { tipo: "responder", opcion });
+            }}
+            alSeguir={(evento) => {
+              avanzar(evento, { tipo: "siguiente" });
+            }}
+          />
+        ) : empezo ? (
+          <Resultado ref={titulo} aciertos={aciertos} total={preguntas.length} alVolverAJugar={empezar} />
+        ) : (
+          <Entrada total={largoDeLaPartida(quiz)} alEmpezar={empezar} />
+        )}
       </div>
     </div>
   );

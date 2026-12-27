@@ -39,11 +39,11 @@ export function ListadoCatalogo({ capitulos }: Readonly<{ capitulos: CapituloDel
 
   return (
     <>
-      <search className="flex flex-wrap items-center justify-between gap-6 border-b border-ar-filete-oro pb-6">
+      <search className="flex flex-wrap items-center justify-between gap-6 border-b border-ar-linea pb-6">
         <div role="group" aria-label="Capítulos" className="flex flex-wrap gap-3">
           <Filtro
             ref={filtroTodas}
-            rombo="text-ar-oro"
+            rombo="text-ar-marino"
             cantidad={contarEntidades(capitulos)}
             elegido={elegido === undefined}
             alElegir={() => {
@@ -107,7 +107,7 @@ export function ListadoCatalogo({ capitulos }: Readonly<{ capitulos: CapituloDel
                       <Lamina
                         capitulo={capitulo}
                         entidad={entidad}
-                        sizes="(min-width: 1280px) 288px, (min-width: 1024px) 23vw, (min-width: 640px) 40vw, 88vw"
+                        sizes="(min-width: 1280px) 314px, (min-width: 1024px) 25vw, (min-width: 640px) 43vw, 92vw"
                         cargaInmediata={indiceDeCapitulo === 0 && indice < 3}
                       />
                     </li>

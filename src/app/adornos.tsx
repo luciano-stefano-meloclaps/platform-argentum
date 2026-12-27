@@ -17,7 +17,7 @@ export function FileteConRombo() {
       <span className="relative mx-7.5 flex size-3.25 shrink-0 rotate-45 items-center justify-center border border-current">
         <span className="absolute top-4 -left-2.5 size-1.25 bg-current" />
         <span className="absolute -top-2.5 left-4 size-1.25 bg-current" />
-        <span className="size-0.75 bg-ar-oro" />
+        <span className="size-0.75 bg-current" />
       </span>
       <span className={linea} />
     </div>

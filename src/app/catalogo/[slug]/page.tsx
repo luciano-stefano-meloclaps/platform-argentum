@@ -60,7 +60,7 @@ export default async function PaginaFicha({ params }: PageProps<"/catalogo/[slug
 }
 
 const enlaceDeMigas =
-  "flex min-h-11 touch-manipulation items-center rounded-ar underline-offset-4 anillo-foco hover:text-ar-oro-700 hover:underline motion-safe:transition-colors motion-safe:duration-200";
+  "flex min-h-11 touch-manipulation items-center rounded-ar underline-offset-4 anillo-foco hover:text-ar-celeste-700 hover:underline motion-safe:transition-colors motion-safe:duration-200";
 
 function Migas({ capitulo }: Readonly<{ capitulo: Capitulo }>) {
   return (
@@ -72,10 +72,10 @@ function Migas({ capitulo }: Readonly<{ capitulo: Capitulo }>) {
           </Link>
         </li>
         <li className="flex items-center gap-3">
-          <span aria-hidden="true" className="text-ar-oro">
+          <span aria-hidden="true" className="text-ar-texto-suave">
             /
           </span>
-          <Link href={`/catalogo#${capitulo.id}`} className={`${enlaceDeMigas} text-ar-oro-700`}>
+          <Link href={`/catalogo#${capitulo.id}`} className={`${enlaceDeMigas} text-ar-celeste-700`}>
             {capitulo.nombre}
           </Link>
         </li>
