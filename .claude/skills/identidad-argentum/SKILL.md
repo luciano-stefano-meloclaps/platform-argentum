@@ -1,327 +1,349 @@
 ---
 name: identidad-argentum
-description: Los tokens y reglas vigentes de la identidad visual Argentum — paleta (v1 + v2 fusionadas), tipografía, contraste verificado y reglas de uso. Usala al escribir o revisar código de interfaz, para no tener que convocar al brand-specialist por un lookup. Es la fuente citable de la marca; el que decide es el brand-specialist.
+description: Los tokens y las reglas vigentes de la identidad visual Argentum (ADR 0033 y 0035, «La Biblia») — color en modo claro y oscuro, tipografía, chaflán y adornos, capítulos, componentes, íconos, contraste medido y la equivalencia con los tokens viejos que todavía hay en el código. Usala al escribir o revisar código de interfaz, para no tener que convocar al brand-specialist por un dato.
 argument-hint: <archivo-o-token>
 allowed-tools: Read Glob Grep
 ---
 
 # Identidad Argentum — tokens y reglas vigentes
 
-Esto es un **lookup**, no un criterio: cada valor ya está derivado y medido, se
-cita y no se reinterpreta. Describe el **estado vigente**; el porqué de cada
-valor está en los documentos de marca, en los ADR y en el historial de git.
-
-**Fuentes y precedencia.** El valor de cada token vive en
-[`src/app/globals.css`](../../../src/app/globals.css). Las reglas viven en
-[`sistema-de-diseno.md`](../../../docs/marca/sistema-de-diseno.md) (v1.0),
-[`sistema-de-diseno-v2.md`](../../../docs/marca/sistema-de-diseno-v2.md) (v2) y
-los ADR [0008](../../../docs/adr/0008-identidad-visual-argentum.md),
-[0015](../../../docs/adr/0015-identidad-visual-argentum-v2.md) y
-[0028](../../../docs/adr/0028-dorado-brillante-solo-como-ornamento.md) (que
-supersede parcialmente al 0015: dorado brillante, `.shiny` y duración del
-brillo; donde `docs/marca/` dice otra cosa, gana el 0028). Si esta skill
-no coincide con alguno de ellos, **ganan ellos** y se corrige la skill. Dueño:
+Esto es para consultar: los valores ya están decididos y medidos. Dueño:
 `brand-specialist`.
 
-Nombres: en `globals.css` los colores llevan el prefijo `--color-*` de
-Tailwind v4 (`--celeste-400` → `--color-celeste-400` → `bg-celeste-400`).
-Las tablas usan el nombre de marca.
+**Precedencia.** ADR
+[0035](../../../docs/adr/0035-el-dorado-se-gana-y-la-firma-es-el-chaflan.md) → ADR
+[0033](../../../docs/adr/0033-la-biblia-es-el-sistema-de-diseno.md) → copia del
+sistema en
+[`docs/marca/system-argentum/`](../../../docs/marca/system-argentum/) → esta
+skill. Dentro de la copia, los valores son los de `argentum-tema.css`, la guía es
+`biblia.html` y las piezas armadas, `componentes.html`.
 
-**Alias del fondo de página.** `--crema`, `--color-crema` y `--color-bg` son el
-mismo valor (`#FBF7F0`) con tres nombres. Solo `--color-crema` está declarado
-en `globals.css` (clase `bg-crema`): `--crema` es el nombre de marca de las
-tablas y `--color-bg` es el nombre de los documentos de v2, sin declarar. En
-código se escribe `bg-crema`; los comentarios que dicen `--color-bg` hablan de
-este mismo fondo.
+**Las pantallas del CTO se copian**, aspecto y composición. Son privadas: quien
+toma un ticket de pantalla se las pide a la sesión principal.
 
-**Prefijo `cat`.** En `--color-cat-*` (`bg-cat-<c>-bg`, `text-cat-<c>-text`),
-`cat` significa **tipo** de entidad, el término de `CONTEXT.md`. Es un nombre
-heredado de v1, que decía «categorías»; no se renombra (`decisiones-menores.md`
-§6) y un prefijo de token no es vocabulario del dominio. Lo mismo vale para el
-sufijo `*-provisorio`: se cae cuando cada token deje de serlo, no antes.
+**`docs/marca/argentum/` y los documentos v1 y v2 están superados.** Todas las
+pantallas ya migraron; lo que falta del cierre está en la §8.
 
 ---
 
-## 1. Tokens
+## 1. Los nombres
 
-### Color
+Cada variable del sistema conserva su nombre en Tailwind, **con el prefijo
+`ar-`**: `--ar-oro-700` es `text-ar-oro-700`. El prefijo no es decorativo: los
+tokens viejos usan `crema`, `celeste-700` y `laurel` con otros valores.
 
-| Token | Valor | Rol / restricción |
-| --- | --- | --- |
-| `--celeste-50` | `#EAF4FE` | Fondo de bandas y notas; hover de celda tabular |
-| `--celeste-150` | `#BFE0FC` | Borde sobre fondo celeste; filetes decorativos |
-| `--celeste-400` | `#5DADE2` | Color de marca. **Superficie, nunca fondo de texto** |
-| `--celeste-600` | `#1E96F5` | Superficie/borde **sin texto** |
-| `--celeste-700` | `#0978D0` | Único fondo relleno con texto blanco (ADR 0008) |
-| `--celeste-text` | `#0A5FA8` | Kicker, etiquetas, links |
-| `--celeste-900` | `#0A3D66` | Fondo de panel invertido y del dorso de la tarjeta de repaso |
-| `--celeste-cinta` | `#4FA8DE` | Exclusivo de la cinta bandera del header, decorativo |
-| `--dorado-bg` | `#FFF8E8` | Fondo de tarjeta de liga (v1). Nunca sobre celeste |
-| `--dorado-borde` | `#F0DFB8` | Borde de liga (v1) |
-| `--dorado-filete` | `#F2D488` | Filete plano v1; respuesta del dorso de la tarjeta |
-| `--dorado-text` | `#9A6900` | Texto dorado v1 (ADR 0008). Solo sobre `--dorado-bg` o `--blanco` |
-| `--color-accent` | `#E0AC4C` | Dorado institucional v2. Decorativo, **nunca texto** |
-| `--color-accent-300` | `#F7DE9B` | Hover del botón primario; texto dorado en panel invertido |
-| `--color-accent-400` | `#EDC873` | Decorativo |
-| `--color-accent-600` | `#D99A26` | Decorativo/borde, **nunca texto** |
-| `--color-accent-700` | `#94691A` | Tope de texto dorado; texto/borde de `.btn-primary`. **Dorado de las cifras del hero** (sólido, sin brillo): 4.89:1 sobre `--blanco`, su fondo real (§3) |
-| `--color-accent-800` | `#604411` | Texto chico; hover/activo del botón primario |
-| `--laurel-bg` · `-borde` · `-text` · `-dark` | `#EAF0DF` · `#D6E2C2` · `#4B6A2C` · `#33471F` | Verde laurel (v1) |
-| `--crema` (= `--color-crema` = `--color-bg`, ver arriba) | `#FBF7F0` | Fondo de página. Nunca blanco puro de página |
-| `--blanco` | `#FFFFFF` | Tarjetas y superficies elevadas |
-| `--arena-borde` · `--arena-borde-suave` | `#EDE4D6` · `#F5EFE4` | Bordes y divisores |
-| `--borde-default` · `--borde-strong` | `#EDE4D6` · `#D6CAB8` | `border border-borde-default` |
-| `--texto-titulo` | `#1F3B4D` | Títulos, valores destacados |
-| `--texto-cuerpo` | `#4A4235` | Párrafos |
-| `--texto-secundario` | `#6B5D4A` | Subtítulos, descripciones |
-| `--texto-terciario` | `#7E705D` | Meta (ADR 0008). No sobre `--celeste-50` |
-| `--texto-sobre-celeste` | `#FFFFFF` | Solo sobre `--celeste-700` o `--celeste-900` |
-| `--ok` · `--ok-bg` | `#2E7C5A` · `#E9F5EF` | Acierto. Nunca en panel invertido |
-| `--error` · `--error-bg` | `#C23A3A` · `#FBE9E9` | Error, fondos claros |
-| `--alerta` · `--alerta-bg` | `#9F5F00` · `#FBF0DA` | Alerta |
-| `--error-invertido` | `#DE9191` | Error dentro de panel invertido (ADR 0015). *Sin declarar todavía en `globals.css`*: baja cuando una pantalla lo use |
-| `--color-foco` | = `--color-accent-700` | Anillo de foco por defecto |
-| `--color-foco-invertido` | = `--blanco` | Anillo de foco en panel invertido |
-| `--color-acento-repaso-100` · `-700` | `#EDE4F5` · `#6B3FA0` | Acento de "dominio": stat "Dominio de esta ficha" y resultado del quiz. No es un tipo |
-| `--color-tarjetas-dorado-provisorio` | `#8A5E12` | **Solo `/tarjetas`**: `<h1>` "Tarjeta N" y "Racha actual" |
-| `--color-tarjetas-carta-provisorio` | `#F5FAFF` | **Solo `/tarjetas`**: fondo del frente de la tarjeta |
+| En el sistema | Clase |
+| --- | --- |
+| `--ar-<color>` | `bg-ar-…`, `text-ar-…`, `border-ar-…` |
+| `--ar-fuente-titulo/texto/rotulo` | `font-ar-titulo`, `font-ar-texto`, `font-ar-rotulo` |
+| `--ar-fs-*` | `text-ar-s`, `text-ar-m` … `text-ar-display`, `text-ar-capitulo`, `text-ar-lamina` |
+| `--ar-radio-s/·/marco/pill` | `rounded-ar-s`, `rounded-ar`, `rounded-ar-marco`, `rounded-ar-pill` |
+| `--ar-sombra` | `shadow-ar` |
+| `--ar-marco`, el color del chaflán | No existe acá: se cambia con `after:bg-ar-…` (§5) |
+| `--ar-esp-1` a `-8` | La escala numérica: `1 2 3 4 6 8 12 18` (4 a 72px) |
+| `--ar-btn-s/m/l` | `h-11`, `h-12`, `h-14` (44, 48 y 56px) |
+| `--ar-tracking`, `--ar-lh-*` | `tracking-ar`, `leading-ar-display`, `-titulo`, `-texto`, `-lectura` |
 
-**Tipos de entidad** (prefijo `cat`, ver arriba; v1, sin cambios). Fondo · borde · texto:
+Cada `text-ar-*` ya trae su interlineado: 1 en `lamina`, `display` y `capitulo`,
+1.15 de `2xl` a `4xl` y 1.5 de `s` a `xl`. La lectura larga suma
+`leading-ar-lectura`.
 
-| Tipo | `cat-*-bg` | `cat-*-borde` | `cat-*-text` |
+## 2. Color
+
+| Token | Claro | Oscuro | Para qué |
 | --- | --- | --- | --- |
-| Próceres (`proceres`) | `#EAF0DF` | `#D6E2C2` | `#4B6A2C` |
-| Monumentos (`monumentos`) | `#EAF4FE` | `#CFE4F8` | `#0A5FA8` |
-| Comidas (`comidas`) | `#FBECE4` | `#F2D6C7` | `#A8492A` |
-| Fechas patrias (`fechas`) | `#FBE9EF` | `#F2CFDC` | `#96324F` |
-| Animales (`animales`) | `#EFEAFB` | `#DDD2F4` | `#5A45A0` |
-| Naturaleza (`naturaleza`) | `#E4F4EF` | `#C2E2D6` | `#1F7A5C` |
+| `fondo` | `#F7F6F2` | `#141516` | Página y opciones de respuesta |
+| `superficie` | `#FDFDFB` | `#232427` | Modales, formularios y marcos |
+| `tarjeta` | `#EFEEE9` | `#232427` | Fichas del listado, tarjetas, portadas y pie |
+| `noche` | `#1A1816` | `#1B1C1E` | Siempre oscura: dorso de la tarjeta, avisos, retratos |
+| `texto` | `#201F1D` | `#ECE4D4` | Texto principal |
+| `texto-suave` | `#5F6266` | `#A9ACB0` | Bajadas, ayudas y botón neutro |
+| `crema` | `#FDFAF3` | igual | Texto sobre `noche` |
+| `sobre-color` | `#FDFAF3` | `#1B1C1E` | Texto y filete sobre un relleno pleno |
+| `linea` | `#D6D1C6` | `#3F4246` | Divisores, incluida la línea de abajo de la barra |
+| `velo` | `rgba(0,0,0,.6)` | igual | Detrás de los modales |
+| `oro` | `#B68235` | igual | El sol y lo que se gana |
+| `oro-700` | `#7D5411` | `#D9AD6A` | **Texto** de lo que se gana |
+| `celeste` | `#5B93C4` | `#7FB0DC` | **Trazos**: filetes, cinta, escarapela, barra de avance |
+| `celeste-700` | `#2F628F` | `#AACDEC` | **Texto**: rótulos de sección, enlaces, foco y todo hover |
+| `marino` | `#0F3A64` | `#9FC0DE` | Botones, sección actual, lo elegido y el chaflán sin capítulo. Capítulo Próceres |
+| `vino` | `#7A3B3F` | `#D9969A` | Capítulo Historia |
+| `violeta` | `#6B4F8F` | `#B8A1DA` | Capítulo Arquitectura |
+| `laurel` | `#3F6B4B` | `#86B893` | Capítulo Cultura, y aciertos |
+| `punzo` | `#A8342B` | `#E88C83` | Errores y lo que queda para repasar |
+| `cobre` | `#8A4B22` | `#DBA27C` | Avisos |
 
-"Eventos históricos" (un tipo) tiene ícono pero no paleta: se deriva cuando una pantalla
-la pida (brand-specialist).
+- **Tintes.** Cada color tiene el suyo, terminado en `-100`: el 14% del color
+  sobre `superficie`. Se calcula solo. Va con borde y texto de su misma familia.
+  `plata-100` sale de `texto-suave`.
+- **Filetes.** `filete-marino` (45%): marco de portada, aros y filete corto.
+  `filete-celeste` (45%): escarapela y selección de texto.
+- **El dorado se gana.** Hoy el único del sitio es el sol: avanzar y acertar no
+  cuentan. Qué cuenta, y qué color va en lugar de cada dorado, lo dice el ADR 0035.
+- **Oro y azul no se pisan.** El oro no va como texto ni relleno sobre celeste o
+  azul.
+- **Sin degradados.** La profundidad la dan los filetes y las tres superficies.
 
-**Ligas** (v1, nombres del ADR 0008 §6 y `CONTEXT.md`). Fondo · texto:
-Cobre 0–500 `#FBEDE4`·`#8A4E1F` — Plata 501–1500 `#F1F3F5`·`#5B666F` — Oro
-1501–3000 `#F0E2C4`·`#83590A` — Litio 3001+ `#EAF0DF`·`#4B6A2C`.
+### Capítulos
 
-### Gradientes y efectos (`:root` y clases de `globals.css`)
+| Capítulo | Trazo e ícono | Texto | Ícono de Phosphor |
+| --- | --- | --- | --- |
+| I · Historia | `vino` | `vino` | `scroll` |
+| II · Geografía | `celeste-700`; el rombo, `celeste` | `celeste-700` | `mountains` |
+| III · Arquitectura | `violeta` | `violeta` | `buildings` |
+| IV · Cultura | `laurel` | `laurel` | `music-notes` |
+| V · Próceres | `marino` | `marino` | `feather` |
 
-**Roles del dorado.** Hay dos dorados y se elige por una pregunta: ¿el texto se
-lee? (ADR 0028).
+Color e ícono son fijos en todas las pantallas, y el nombre va siempre escrito:
+el color nunca es lo único que distingue. El dato vive en `src/app/capitulos.ts`,
+y qué hace cada pantalla con un capítulo vacío lo dice el ADR 0034.
 
-| Rol | Qué usa | Contraste |
+## 3. Tipografía
+
+| Familia | Clase | Pesos | Oficio |
+| --- | --- | --- | --- |
+| Cormorant Garamond | `font-ar-titulo` | 400 y 600, itálica 400 | Títulos, preguntas, cifras y citas. Desde 22px |
+| Lora | `font-ar-texto` | 400 y 600, itálica 400 | Lectura, bajadas y formularios. De 12 a 22px |
+| Montserrat | `font-ar-rotulo` | 600 | Botones, rótulos, etiquetas y navegación. Siempre en mayúsculas espaciadas, nunca en párrafos |
+
+| Tamaño | Medida | Dónde |
 | --- | --- | --- |
-| **Ornamento**: logotipo (`.au`, exento por WCAG 1.4.3); numerales que cumplen **las dos** condiciones (su información ya está en texto visible AA, y llevan `aria-hidden`); los dos filetes vigentes (header y divisor del hero, `.filete-dorado`) | `--dorado-brillante-stops` y `--brillo-banda` | Sin requisito |
-| **Lo que se lee**: toda cifra o texto que informa | Dorado AA sólido, **sin banda de brillo**. Cifras del hero: `--color-accent-700` sobre `--blanco` | **≥ 4.5:1 contra el fondo real**; si es gradiente, en el peor punto |
+| `capitulo` | 56 a 96px | Portada, romano y nombre de capítulo |
+| `display` | 44 a 80px | Título de pantalla |
+| `4xl` · `3xl` | 44 · 34px | Título de sección y cifras · subsección y pregunta del quiz |
+| `2xl` | 28px | Nombre en la ficha del listado, logotipo |
+| `xl` | 22px | Bajada, en itálica |
+| `l` | 18px | Lectura larga |
+| `m` | 15px | Interfaz, botones medianos y grandes |
+| `s` | 12px | Rótulos, etiquetas y notas |
 
-Los tres roles del ornamento son un **techo, no una autorización**: un uso
-nuevo además tiene que estar cubierto por v2 y por la regla 8. El umbral de
-4.5:1 vale aunque el texto sea grande (las cifras del hero miden 38px, peso 400,
-Cormorant de trazo fino; ADR 0008, pantallas de bajo brillo). Nadie lo baja a
-3:1. `.shiny` desaparece del sistema: las cifras ya no brillan.
+- **No hay tamaños intermedios**, y ningún texto baja de 12px.
+- **Peso.** Cuanto más grande el título, más liviano: 400 en títulos.
+- **Interlineado.** 1 en portadas, 1.15 en títulos, 1.5 en interfaz y 1.7 en
+  lectura larga.
+- **Mayúsculas** con 0.16em de espaciado. Las aplica el estilo: el texto se
+  escribe «Ver más».
+- **Itálica** para bajadas, citas y notas; nunca para enfatizar un botón.
+- **Números** alineados arriba (`lining-nums`); miles con punto: 1.280.
+- La lectura larga va en un contenedor de `max-w-[68ch]`, unos 75 caracteres por
+  renglón. Desde `md` va justificada, con separación silábica; en celular, a la
+  izquierda.
+- Se cargan con `next/font/google`, nunca con el `@import` de
+  `argentum-tema.css`.
 
-**Pasada única del brillo.** El brillo animado dura **una sola pasada**
-(`animation-iteration-count: 1`), con retardo más duración **menores a 5 s**
-(hoy 3.4 s, sin retardo; WCAG 2.2.2). Todos los consumidores arrancan a la vez,
-sin secuencias ni escalonados; nada lo reinicia por script o temporizador; la
-banda termina fuera de cuadro a la derecha (`100%` de `shinySweep`) y el
-elemento queda en su gradiente estático, sin salto. Que se repita (cursor,
-temporizador) exige un ADR nuevo.
+## 4. Espacio, forma y movimiento
 
-| Nombre | Valor | Uso |
+- **Ancho máximo.** 1280px en catálogo e inicio; 1180px en ficha y acceso.
+- **Aire.** 24px de borde de página, 32px entre tarjetas, 48px entre bloques y
+  72px entre secciones.
+- **Esquinas.** Las tarjetas y los modales llevan chaflán (§5). El resto, radio: 2px
+  en etiquetas y barras, 4px en botones, opciones y avisos, 8px en portadas, paneles
+  y pie. La cápsula, solo en estados.
+- **Hover.** Siempre en `celeste-700`, según la pieza:
+  - Botón primario: el relleno y el borde.
+  - Los demás botones: texto y borde, con fondo `celeste-100`.
+  - Opción del quiz: borde y texto, con fondo `celeste-100`.
+  - Filtro: texto y borde, sin fondo.
+  - Pestaña del acceso, barra, migas y botón de solo ícono: el texto.
+  - Enlace de texto, que ya está en `celeste-700`: pasa a `texto`.
+
+  Los botones suben 1px y las tarjetas, 4px.
+- **Lo elegido.** Texto y borde `marino` sobre `marino-100`, más una tilde o un
+  subrayado.
+- **Sombra.** Solo en un aviso flotante. Nada con chaflán la lleva.
+- **Movimiento.** 0,2s en todo, siempre con `motion-safe`.
+- **Deshabilitado.** 45% de opacidad y sin hover.
+
+## 5. Chaflán y adornos
+
+**El chaflán es la firma**: una línea de 1px con las esquinas cortadas a 16px. Uno
+por tarjeta, y ningún marco adentro. Es la clase `ar-chaflan`:
+
+- **La línea** es `marino`. El color del capítulo se pone con `after:bg-ar-…`.
+- **El fondo** es `tarjeta`, y otro se pone con `before:bg-ar-…`. Nunca con
+  `bg-ar-…` en el contenedor, que asomaría por las esquinas.
+- El contenedor va sin borde, radio, sombra ni `overflow-hidden`, y con 12px de aire
+  interior o más. No se recorta, así que el anillo de foco se ve entero.
+- **En alto contraste** (`forced-colors`), el navegador borra los fondos y con ellos
+  la línea: ahí el chaflán y el marco de portada llevan un borde, que ya traen
+  `ar-chaflan` y `ar-marco`.
+
+**Un botón no lleva chaflán**, sino una sola línea con radio de 4px.
+
+**Una pieza sobre `noche` con texto o controles** lleva también
+`data-tema="oscuro"`, en el mismo elemento que las clases de color, y su texto en
+`crema`.
+
+| Adorno | Dónde |
+| --- | --- |
+| **Marco de portada**: el mismo chaflán, en `filete-marino` | Cabecera, acceso y pie |
+| **Sol de Mayo** | Portadas. Uno grande por pantalla, siempre en oro |
+| **Escarapela** | Símbolo de la marca, a la izquierda del nombre. 28px en la barra, con el fondo blanco en los dos modos |
+| **Filete con rombo** | Separa secciones. Uno por corte, nunca dos seguidos |
+| **Filete con sol** | Abre un bloque importante. Uno por pantalla |
+| **Cinta** celeste y blanca | Solo en el pie |
+| **Raya de rótulo** | Abre el rótulo de cada sección, en su color |
+| **Rombo** | Viñeta, en el color del capítulo |
+
+Son ornamento: `aria-hidden`.
+
+**Ya están hechos.** Como clases, en `src/app/globals.css`: `ar-filete`, `ar-raya`,
+`ar-rombo`, `ar-marco`, `ar-escarapela`, `ar-sol`, `ar-sol-fondo` y `ar-sol-chico`
+(para menos de 120px). El color de la raya y del rombo se cambia con `text-ar-…`.
+Como componentes, en `src/app/adornos.tsx`: `FileteConRombo`, `FileteConSol` y
+`Cinta`.
+
+**El sol de una portada** va con `ar-sol ar-sol-fondo` si desde 1200px tiene lugar
+propio: queda pleno, y al 20% por debajo de esa medida. Si algún texto, botón o
+enlace lo toca, va con `ar-sol opacity-20` en todos los anchos.
+
+### La barra y la portada
+
+- La pantalla migrada va en un contenedor `ar-pantalla`, con su ancho máximo y
+  `p-6`. La barra la pone cada pantalla, no el `layout`.
+- **Con portada** (Inicio y Catálogo): `<Portada seccion="…" fondo={sol}>` con el
+  título adentro, y después `<main>` sin `id`.
+- **Sin portada** (Ficha, juegos y acceso): `<header><Barra … /></header>` y
+  `<main id="contenido">`.
+- **En la barra**, la sección actual va en `marino` con subrayado `celeste-700`: el
+  color solo no alcanza para distinguirla.
+- **En celular**, extensión nuestra: la barra va en dos renglones; la portada y el
+  contenido, a 12px del borde, y el marco, a 8px. El sol del Catálogo mide 240px,
+  contra 380 en escritorio, y el texto termina antes para no taparlo.
+
+## 6. Componentes
+
+Su aspecto está en `componentes.html`. Son **especificación**: se escriben en
+React y Tailwind, no se importan.
+
+| En el sistema | En este proyecto (`CONTEXT.md`) |
+| --- | --- |
+| Ficha o tarjeta de colección | La **lámina** y el ítem del listado. No es la ficha, que es la página de una entidad. Su resumen va entero, sin cortar |
+| Flashcard | La **tarjeta**: frente en `tarjeta`, dorso en `noche` con rótulo en `celeste` |
+| Opciones del quiz | Parejas entre sí; el color aparece recién al responder |
+| Ligas, racha, puntos, contrarreloj | Fuera del MVP (ADR 0031) |
+
+**Los que ya existen**, para reusar y no volver a dibujar:
+
+| Pieza | Dónde | Lo que hay que saber |
 | --- | --- | --- |
-| `--dorado-brillante-stops` | `#623F04 0%, #C98810 20%, #FFD250 50%, #C98810 80%, #623F04 100%` | **Única fuente** del dorado brillante. Solo la lista de stops, sin `linear-gradient()` ni ángulo |
-| `--gradiente-filete` | `linear-gradient(90deg, var(--dorado-brillante-stops))` | Base estática del filete del header |
-| `--gradiente-au` | `linear-gradient(100deg, var(--dorado-brillante-stops))` | Base de `.au` |
-| `--brillo-banda` | `linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.75) 50%, transparent 80%)` | Banda de brillo animada, compartida |
-| `.au` | `--gradiente-au` + `--brillo-banda`, `blend-mode: normal, overlay`, `background-clip: text`, fallback `color: --color-accent-700`, `shinySweep` 3.4s, **una pasada** | Logotipo del header y numerales de rol 2. **No** cifras que se leen. `.shiny` (su gemela) se retira por el ADR 0028 |
-| `.filete-dorado` | `--gradiente-filete` + `--brillo-banda`, misma animación, sin recorte a texto | Filete de 3px bajo la cinta del header y divisor del hero, `aria-hidden`; una pasada |
-| `.au-dark` | 7 stops de v2: `#E8BE63 0% · #F2D488 18% · #F7DE9B 36% · #FFF3D0 50% · #F7DE9B 64% · #F2D488 82% · #E8BE63 100%`, `100deg`, fallback `--color-accent-300`. Estático | Texto dorado sobre panel invertido |
-| `--gradiente-filete-invertido` | `linear-gradient(90deg, transparent, var(--color-accent-300), #fff3d0, var(--color-accent-300), transparent)`. Estático | Filete del dorso de la tarjeta, `h-[2px] w-[70px]`, `aria-hidden` |
-| `@keyframes shinySweep` | Un solo keyframe y un solo bloque `prefers-reduced-motion: reduce` (`animation: none`, banda inmovilizada fuera de cuadro) para `.au` y `.filete-dorado`. Iteración: 1 | — |
+| Lámina | `_componentes/lamina.tsx`, con sus datos en `lamina.datos.ts` | Chaflán en el color del capítulo. Adentro, un cuadrado sin borde: el retrato, o el tinte con el ícono a 80px. El año va sin recuadro y, sobre un retrato, con fondo `tarjeta`. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
+| Etiqueta de capítulo | `_componentes/etiqueta-de-capitulo.tsx` | El nombre del capítulo en su color y su tinte, con rombo. Sobre `noche` va en `crema`, con `sobreNoche` |
+| Tarjeta | `tarjetas/tarjeta.tsx` | Chaflán del capítulo en las dos caras, con giro. El dorso es una pieza sobre `noche` (§5); ahí el acierto va en `laurel` y lo que queda para repasar, en `punzo`. La cara oculta lleva `inert`. Sin giro con `prefers-reduced-motion` |
+| Estado vacío | `_componentes/estado-vacio.tsx` | Título, una línea en itálica y, si hay, una acción |
+| Botones | `_componentes/botones.ts` | Son clases, porque a veces es `<button>` y a veces enlace. El primario, mediano de 48px o grande de 56, uno por pantalla; el secundario, para opciones parejas o junto a un primario mediano; el neutro grande lo acompaña, y delante del sol lleva fondo `bg-ar-tarjeta` |
+| Ficha | `catalogo/[slug]/ficha.tsx` | Retrato de 4:5 en un chaflán del color del capítulo, con 12px de aire. El que no se puede recortar va entero sobre `ar-crema`. Sin retrato, el ícono del capítulo a 80px, y a 128 desde `lg`; en celular, en marco 3:2. La lectura va centrada mientras no tenga costado (#279) |
+| Capítulo del inicio | `src/app/inicio.tsx` | Ícono en doble círculo de su color. Con fichas, el nombre es un enlace que cubre toda la columna; sin fichas es solo texto y dice «Todavía sin fichas» |
+| Encabezado de capítulo | `catalogo/encabezado-de-capitulo.tsx` | Romano y nombre a `capitulo`, el romano en el color del capítulo, y el filete con rombo. En celular, el romano va arriba |
+| Filtro | `catalogo/filtro.tsx` | El elegido cambia el rombo por una tilde, además del color. El rombo de «Todas» va en `marino` |
+| Buscador | `catalogo/buscador.tsx` | Una línea en `texto-suave`, como en todo campo. En pantalla táctil escribe a 18px: con menos de 16, iOS agranda la página |
+| Íconos | `src/app/iconos.tsx` | Phosphor Light, por nombre. Uno nuevo se suma ahí |
+| Capítulos | `src/app/capitulos.ts` | Número, nombre, ícono y clases de color |
 
-### Tipografía
+Lo que use una segunda pantalla sube de `catalogo/` a `src/app/_componentes/`
+(ADR 0016).
 
-| Rol | Familia y peso |
+- **Láminas en grilla:** una columna en celular, dos desde 640px y tres desde
+  1024px, con 48px entre columnas y 72px entre filas. En el inicio son cuatro
+  desde 1280px, a 32px.
+- **Una acción por pantalla:** un solo botón primario. El resto, secundarios,
+  neutros, tonales o de texto.
+- **Estados:** acierto `laurel`, error `punzo`, aviso `cobre`, dato
+  `celeste-700`. Siempre con ícono y palabra.
+- **Modales:** chaflán del color de lo que pasa, con fondo `superficie`.
+
+## 7. Reglas de uso
+
+1. **El color nunca va solo:** lo acompañan un ícono o un texto.
+2. **Oro y celeste base son para trazos.** Para leer, sus versiones `-700`.
+3. **Foco:** la clase `anillo-foco`: 2px en `celeste-700`, separado 3px. Sobre
+   `noche` no se le cambia nada: lo resuelve `data-tema="oscuro"`. La única excepción
+   es una pieza que su enlace cubre entera, como en `lamina.tsx` e `inicio.tsx`: el
+   anillo va en la pieza, con `has-[a:focus-visible]:outline-*` y los mismos valores.
+4. **Objetivo táctil** de 44×44px como mínimo.
+5. **Íconos:** Phosphor en peso **Light**, copiados como SVG inline con su
+   atribución (MIT) y `currentColor`. No se instala el paquete. 18px en botones y
+   listas, 22 en avisos, 28 en capítulos y 80 en la lámina. La versión rellena,
+   solo para lo ya activado. Un botón con solo ícono lleva `aria-label`. Nunca
+   emojis.
+6. **Texto de interfaz:** voseo rioplatense, frases cortas, sin retos: «Casi: fue
+   Julio A. Roca». La prosa de las fichas la rige `voz-narrativa`.
+7. **Nunca un hex suelto en una pantalla.** Si falta un valor, se le pregunta al
+   `brand-specialist`.
+
+### Contraste medido (claro / oscuro)
+
+Piso: 4.5:1 en texto, 3:1 en bordes de controles, íconos y foco.
+
+| Primer plano | sobre `fondo` | sobre `superficie` | sobre `tarjeta` | sobre su tinte |
+| --- | --- | --- | --- | --- |
+| `texto` | 15.23 / 14.47 | 16.17 / 12.28 | 14.18 / 12.28 | — |
+| `texto-suave` | 5.67 / 8.02 | 6.02 / 6.81 | 5.28 / 6.81 | 4.95 / 5.22 |
+| `oro` | 3.12 / 5.43 | 3.31 / 4.61 | **2.90** / 4.61 | **2.87** / 3.80 |
+| `oro-700` | 6.17 / 8.82 | 6.55 / 7.49 | 5.74 / 7.49 | 5.68 / 6.18 (`oro-100`) |
+| `celeste` | 3.03 / 7.96 | 3.21 / 6.76 | **2.82** / 6.76 | **2.79** / 5.18 |
+| `celeste-700` | 5.95 / 11.02 | 6.32 / 9.35 | 5.54 / 9.35 | 5.49 / 7.20 (`celeste-100`) |
+| `marino` | 10.73 / 9.64 | 11.39 / 8.18 | 9.99 / 8.18 | 8.85 / 6.06 |
+| `vino` | 7.69 / 7.64 | 8.17 / 6.49 | 7.16 / 6.49 | 6.53 / 5.05 |
+| `violeta` | 6.18 / 7.96 | 6.57 / 6.76 | 5.76 / 6.76 | 5.38 / 5.17 |
+| `laurel` | 5.68 / 8.09 | 6.04 / 6.87 | 5.29 / 6.87 | 4.97 / 5.25 |
+| `punzo` | 6.09 / 7.41 | 6.46 / 6.29 | 5.66 / 6.29 | 5.19 / 4.91 |
+| `cobre` | 6.24 / 8.25 | 6.63 / 7.00 | 5.81 / 7.00 | 5.38 / 5.34 |
+| `linea` | 1.41 / 1.81 | 1.49 / 1.54 | 1.31 / 1.54 | — |
+
+`sobre-color` sobre `marino`: 11.13 / 8.99. Sobre `celeste-700`: 6.17 / 10.27.
+
+**Lo que está en negrita no sirve para nada que informe.** `oro` y `celeste` base
+sobre `tarjeta` son solo ornamento; si el trazo o el ícono dice algo, va en su
+`-700`.
+
+**Donde la pantalla del CTO no llega al piso, gana el ADR 0035**, que trae las medidas
+en «Correcciones de accesibilidad». Las que más se usan:
+
+- El borde de un control —filtro, campo, opción del quiz— y el texto de ejemplo van
+  en `texto-suave`. `linea` es solo divisor.
+- La barra de avance lleva su cifra escrita al lado.
+- Delante del sol al 20% no va `texto-suave`. Sobre el sol pleno no va nada que se
+  lea o se toque.
+- El borde de un botón sobre `noche`, en `crema`.
+
+## 8. Migración
+
+Se borra esta sección cuando se cierre la migración (#273).
+
+- **Todas las pantallas ya migraron:** se usan solo los tokens `ar-`. De los viejos
+  quedan el `<body>`, en `layout.tsx`, y su definición, en `globals.css`. Los retira
+  el ticket de cierre (#273).
+- **El modo oscuro no se activa** hasta ese ticket. Está declarado en
+  `[data-tema="oscuro"]`, y en `<html>` lo pone solo el cierre. Una pieza
+  sobre `noche` ya lo lleva (§5). **No uses `dark:`**: en Tailwind sigue al sistema
+  operativo.
+- `text-titulo-*`, `text-rotulo`, `font-ui`, `font-lectura`, `azul`, `tinta`,
+  `papel` y los demás tokens del ADR 0032 se retiran con la base nueva. Si
+  encontrás uno, está viejo.
+
+| Token viejo | Token nuevo |
 | --- | --- |
-| Logotipo, `display`/`h1`/`h2`, cifras destacadas | Cormorant Garamond (`font-titulo`), **400** (ADR 0015) |
-| `h3`, kickers | Cormorant Garamond, 600 (h3: interpretación, v2 §8). Única excepción: el kicker del hero de home (`hero.tsx`) va en Lora 500, por decisión del usuario; no se replica |
-| Todo lo demás: cuerpo, labels, botones, chips, nav, meta, cifras de dashboard | Lora (`font-cuerpo`), 400/500/600 — reemplaza a Montserrat (ADR 0015) |
-| Carga | `next/font/google` en `layout.tsx` (`--font-cormorant-garamond` 400/600 + itálica, `--font-lora` 400/500/600). Nunca `@import`. Itálica de Cormorant: en uso real solo 400 (epíteto, pie de foto, pista, resumen del quiz); el 600 se emite porque `next/font` no elige peso por estilo, sin sumar descargas. Lora no se carga en itálica |
+| `crema`, `celeste-50` | `ar-fondo` |
+| `blanco` | `ar-superficie`, o `ar-tarjeta` en una tarjeta |
+| `celeste-700`, `celeste-900` como fondo | `ar-marino` |
+| `celeste-text` | `ar-celeste-700` |
+| `celeste-150/400/600`, `celeste-cinta` | `ar-celeste` |
+| `accent*`, `dorado-filete`, `dorado-borde` | `ar-filete-marino`, o `ar-linea` si separa |
+| `accent-700/800`, `dorado-text`, `*-dorado-provisorio` | `ar-celeste-700` |
+| `dorado-bg` | `ar-celeste-100` |
+| `arena-borde*`, `borde-default`, `borde-strong` | `ar-linea` |
+| `texto-titulo`, `texto-cuerpo` | `ar-texto` |
+| `texto-secundario`, `texto-terciario` | `ar-texto-suave` |
+| `texto-sobre-celeste` | `ar-sobre-color` |
+| `cat-*` | El color del capítulo y su tinte |
+| `ok*` · `error*` · `alerta*` | `ar-laurel` · `ar-punzo` · `ar-cobre`, y sus tintes |
+| `.au`, `.au-dark`, `.shiny`, `.filete-dorado` | Se retiran, sin reemplazo |
+| `font-titulo` | `font-ar-titulo` |
+| `font-cuerpo` | `font-ar-texto`, o `font-ar-rotulo` en botones y rótulos |
 
-| Token | Tamaño / interlineado / peso |
-| --- | --- |
-| `text-display` · `text-h1` · `text-h2` · `text-h3` | 36/1.1 · 30/1.15 · 24/1.2 · 18/1.3 |
-| `text-body-lg` | 16px / 1.75 / 400 — cuerpo de lectura (ficha, tarjeta, enunciado) |
-| `text-body` · `text-caption` | 14/1.7/400 · 13/1.6/400 — interfaz |
-| `text-label` · `text-button` | 13/1.4/600 · 13/1/600 |
-| `text-chip` | 11/1/600, tracking 0.06em, + `uppercase` en el componente |
-| `text-meta` | 12/1.5/500 |
-| `text-kicker` | 15/1/600, tracking 0.2em, + `uppercase`. Es el kicker de sección (`salas-del-catalogo.tsx`); el de 11px de v2 §6 no existe como token |
-| `text-tile-title` | 26/1.15/400 |
+## 9. Cuándo convocar al `brand-specialist`
 
-`text-*` no incluye familia: un título necesita además `font-titulo`.
-
-**Piso de tamaño: 11px.** Ninguna fila de esta skill baja de 11px (`text-chip`;
-v1 y ADR 0015 §6, que subió el nav de 10 a 11). Texto más chico que un chip va
-en `text-chip` o más. El código tiene valores arbitrarios de 9–10px que
-**violan** este piso (§4); no son precedente.
-
-### Espaciado, radios, sombras
-
-| Grupo | Tokens |
-| --- | --- |
-| Espaciado | `xs` 4 · `sm` 8 · `md` 12 · `lg` 16 · `xl` 22 · `2xl` 32 (px) |
-| Objetivo táctil | `--spacing-objetivo-tactil` 44px → `min-w-objetivo-tactil min-h-objetivo-tactil` |
-| `max-w-xs…2xl` | Redirigidos a `--container-*` vía `--max-width-*` (colisión con el espaciado, ticket #73) |
-| Radios | `sm` 8 · `md` 12 · `lg` 14 · `xl` 16 · `full` 9999 (px). Pisan los de Tailwind |
-| Sombras | `shadow-sombra-sm`, `shadow-sombra-md`, `shadow-sombra-lg` (teñida de celeste) |
-
-### Componentes con valor fijado
-
-| Componente | Especificación |
-| --- | --- |
-| Botón primario | Outline: texto y borde `--color-accent-700`; hover/activo relleno `--color-accent-300` + texto `--color-accent-800`; foco `outline-2 outline-offset-2 outline-foco` (v2 §6, ADR 0015) |
-| Panel invertido | Fondo `--celeste-900`; texto blanco, `.au-dark` o `--color-accent-300` |
-| Cinta bandera | `linear-gradient(180deg, #4FA8DE 0 33.3%, #FFF 33.3% 66.6%, #4FA8DE 66.6% 100%)`, 40px, borde inferior `--color-accent`, seguida de `.filete-dorado` |
-| Rombo separador | 5–6px, `rotate(45deg)`, `aria-hidden` |
-| Plate / medallón | `border-radius: 150px 150px 2px 2px`; reemplaza al marco circular de v1 |
-| Números romanos | Índice y salas: decorativos, `aria-hidden`; el nombre en texto es el identificador |
-| Etiqueta de tipo (`/tarjetas`, frente y dorso) | `inline-block border px-[10px] py-xs font-cuerpo text-chip tracking-[0.14em] uppercase border-cat-<c>-text bg-cat-<c>-bg text-cat-<c>-text`; tipo desconocido: `border-texto-titulo bg-blanco text-texto-titulo`. **11px** (`text-chip`): el 9px de `tarjetas-repaso.tsx` y `franja-de-datos.tsx` está bajo el piso y se corrige en código |
-| Marco de la tarjeta (`/tarjetas`) | Filete exterior 1px, filete interior 1px a 6px, cuatro rombos de 6px en las esquinas. Frente: `accent-700` / `accent-600` / `accent-700`. Dorso: `accent-600` / `accent-400` / `accent-300` |
-| Numerales de esquina (`/tarjetas`) | `.au`, 17px, `aria-hidden`, esquina sup. izq. y (girado 180°) inf. der. del frente; rol 2 del dorado brillante (la información ya está en «Tarjeta N de M»). Aceptado por el usuario como "detalle de naipe"; no es precedente |
-
----
-
-## 2. Reglas de uso
-
-1. `--celeste-400` nunca lleva texto blanco. Con texto: `--texto-titulo` o `--celeste-900`.
-2. `--celeste-600` no lleva texto. El único fondo relleno con texto blanco es `--celeste-700`.
-3. Dorado y celeste no conviven en una superficie, salvo en el dorso de la tarjeta de repaso y en paneles invertidos (v1 §7, ADR 0015).
-4. `--color-accent` y `--color-accent-600` son decorativos. Texto dorado: `--color-accent-700` o `--color-accent-800` sobre fondo claro; `--color-accent-300` o `.au-dark` sobre panel invertido.
-5. El dorado brillante se cambia solo en `--dorado-brillante-stops`. No se bifurca: el filete y `.au` heredan juntos.
-6. En panel invertido: `--error-invertido` en vez de `--error`, `--color-foco-invertido` en vez de `--color-foco`. `--ok`, `--error` y `--color-foco` no se usan ahí. `--error-invertido` es para errores de sistema, no para respuestas equivocadas (nada castiga).
-7. Un panel invertido no muestra acierto con `--ok`. Si una pantalla lo necesita, se deriva `--ok-invertido` (brand-specialist, método del ADR 0015).
-8. **Filetes.** El ornamento de v2 (cinta, `.au` animado, medallón, rombo, romanos, gradientes metálicos) va **solo** donde v2 lo cubre, y el dorado brillante solo en los tres roles de §1. Hay dos filetes brillantes, ambos `.filete-dorado`: el de 3px bajo la cinta del header y el divisor del hero. Un filete nuevo no se justifica con el ADR 0028. El del dorso de la tarjeta es `--gradiente-filete-invertido`, estático. Ligas, tipos y el resto de v1 siguen editoriales, sin degradé ni animación.
-9. **Animación.** Todo brillo animado es de una sola pasada, de menos de 5 s en total, y arranca a la vez que los demás (§1). Cada animación respeta `prefers-reduced-motion` (`animation: none`, banda fuera de cuadro). Una repetición se decide con un ADR.
-10. Texto justificado (`hyphens: auto`) solo en el cuerpo de ficha.
-11. Íconos: Tabler outline copiado como SVG inline, con atribución; ninguna dependencia. Más de veinte es la señal para reconsiderar (ADR 0003, 0008).
-12. No hay modo oscuro. Se decide con un ADR nuevo.
-13. Cormorant Garamond nunca en 900. Versalita de Lora con `uppercase`, nunca `font-variant-caps: small-caps`.
-14. Si compiten un componente de v1 y otro de v2 para el mismo uso, gana v2.
-15. Foco visible en todo elemento interactivo: `outline-2 outline-offset-2 outline-foco` (o `outline-foco-invertido`). Nunca se quita el outline sin reemplazo.
-16. Todo objetivo tocable mide al menos 44×44px (`--spacing-objetivo-tactil`), con al menos `--spacing-xs` (4px) entre objetivos adyacentes.
-17. El color nunca es el único portador de significado (acierto/error también por forma, ícono o texto).
-18. Los tokens `*-provisorio` solo existen en `/tarjetas`. No son escalones de ninguna rampa.
-19. No hay escalón entre `--blanco` y `--celeste-50`: una celda de dos estados es `--blanco` (reposo) + `--celeste-50` (hover).
-20. Los romanos de esquina de la tarjeta no autorizan romanos decorativos en otros componentes.
-
----
-
-## 3. Contraste medido
-
-Fórmula WCAG (luminancia relativa, canales linealizados). Piso: 4.5:1 texto,
-3:1 no-texto (WCAG 1.4.11).
-
-| Par | Contraste |
-| --- | ---: |
-| Blanco / `--celeste-700` | 4.56 |
-| Blanco / `--celeste-900` | 11.22 |
-| Blanco / `--celeste-600` | **3.12 — falla, sin texto** |
-| Blanco / `--celeste-400` | **2.46 — falla, nunca** |
-| `--texto-titulo` / `--celeste-400` | 4.77 |
-| `--celeste-900` / `--celeste-400` | 4.56 |
-| `--celeste-text` / `--celeste-50` | 5.87 |
-| `--celeste-text` / `--crema` | 6.12 |
-| `--texto-titulo` / `--blanco` | 11.72 |
-| `--texto-titulo` / `--celeste-50` | 10.54 |
-| `--texto-secundario` / `--blanco` | 6.38 |
-| `--texto-secundario` / `--celeste-50` | 5.74 |
-| `--texto-terciario` / `--crema` | 4.51 |
-| `--texto-terciario` / `--celeste-50` | **4.33 — falla** |
-| Textos principales / `--crema` | 5.98 a 10.98 |
-| `--dorado-text` / `--dorado-bg` | 4.52 |
-| `--dorado-text` / `--blanco` | 4.78 |
-| `--dorado-text` / `--crema` | **4.48 — falla texto normal** |
-| `--dorado-filete` / `--celeste-900` | 7.77 |
-| `--color-accent` / `--crema` | **1.93 — falla, nunca texto** |
-| `--color-accent-700` / `--crema` | 4.58 |
-| `--color-accent-700` / `--celeste-50` | **4.39 — falla**, no sobre celeste |
-| `--color-accent-700` (= `--color-foco`) / `--blanco` | 4.89 — **cifras del hero** (fondo real: `bg-blanco` del `<dl>`), ≥ 4.5 |
-| `--color-accent-700` / `--celeste-900` | **2.29 — falla, no usar ahí** (incluye `--color-foco`) |
-| `--color-accent-800` / `--crema` | 8.43 |
-| `--color-accent-800` / `--color-accent-300` | 6.81 |
-| `--color-accent-300` / `--celeste-900` | 8.48 |
-| `#FFF3D0` / `--celeste-900` | 10.14 |
-| `.au-dark` extremo `#E8BE63` / `--celeste-900` | 6.40 |
-| `--color-foco-invertido` (blanco) / `--celeste-900` | 11.21 |
-| `--ok` / `--ok-bg` | 4.53 |
-| `--ok` / `--celeste-900` | **2.21 — falla, no usar ahí** |
-| Blanco / `--ok` (botón, 14px) | 5.07 |
-| `--error` / `--error-bg` | 4.53 |
-| `--error` / `--crema` | 4.97 |
-| `--error` / `--celeste-900` | **2.11 — falla, no usar ahí** |
-| Blanco / `--error` (botón, 14px) | 5.30 |
-| `--error-invertido` / `--celeste-900` | 4.58 |
-| `--alerta` / `--alerta-bg` | 4.52 |
-| `--color-acento-repaso-700` / `-100` | 5.98 |
-| `--color-acento-repaso-700` / `--blanco` | 7.38 |
-| Tipos, texto / fondo (los 6) | 4.62 a 6.38 |
-| Ligas, texto / fondo (las 4) | 4.82 a 5.75 |
-| Etiqueta: borde `cat-*-text` / `#F5FAFF` | 5.00 a 7.16 (neutro 11.17) |
-| Etiqueta: fondo `cat-*-bg` / `--celeste-900` | 9.53 a 10.08 (neutro 11.22) |
-| Etiqueta: borde `cat-*-text` / `--celeste-900` | 1.49 a 2.13 — redundante, delimita el fondo |
-| Marco frente / `#F5FAFF`: `accent-700` · `accent-600` | 4.67 · 2.33 (decorativo) |
-| Marco dorso / `--celeste-900`: `accent-600` · `accent-400` · `accent-300` | 4.59 · 7.00 · 8.48 |
-| `--color-tarjetas-dorado-provisorio` / `--crema` · `--blanco` | 5.33 · 5.69 |
-| `--texto-titulo` · `--texto-secundario` / `#F5FAFF` | 11.17 · 6.08 |
-| `#F5FAFF` / `--crema` | 1.02 (no texto; delimitan marco y mazo) |
-| `--celeste-150` / `#F5FAFF` · `--crema` | 1.31 · 1.29 (decorativo) |
-| Centro dorado brillante `#FFD250` / `--crema` | **1.35 — falla** (deuda aceptada, §4) |
-| `#FFD250` / `#F5FAFF` (romanos de la tarjeta) | **1.37 — falla** (decorativo, aceptado) |
-| `#FFD250` / `--celeste-50` | **1.29 — falla** |
-| `#FFD250` / `--blanco` | **1.44 — falla** (ornamento, sin requisito) |
-| Salto interno del dorado brillante, `#623F04` → `#FFD250` | 6.53 (percepción de brillo, no es un par de AA) |
-
----
-
-## 4. Deudas aceptadas
-
-- **Centro del dorado brillante (`#FFD250`) bajo AA en reposo**: 1.35:1 sobre
-  `--crema`. Aceptado por el usuario porque `.au` viste el logotipo y numerales
-  decorativos; desde el ADR 0028 las cifras que se leen no lo usan. Si se vuelve a tocar, preguntar antes
-  qué se prioriza: brillo interno, contraste contra el fondo u oscurecimiento
-  general.
-- **Pico de `--brillo-banda` sin remedir** contra la base vigente. El último
-  número (1.81:1) se midió contra una base anterior. Alcanza a `.au` (logotipo
-  sitewide); `.filete-dorado` no lleva texto. Se remide la próxima
-  vez que se toque la banda o la base.
-- **Riesgo de Lora a tamaño chico**: labels y botones (13–14px) medio-alto;
-  chips y nav (11px) alto, kickers de sección (15px) medio; `tabular-nums` probable no-op. Verificar
-  con render real antes de una tabla de cifras apiladas. Contingencia:
-  `ui-monospace` acotado a los dígitos, nunca otra familia de marca.
-- **Código bajo el piso de 11px.** `text-[9px]` en la etiqueta de tipo y en el
-  `<dt>` de `franja-de-datos.tsx` (`/tarjetas`); `text-[10px]` en
-  `nav-principal.tsx`, `estadisticas-catalogo.tsx`, `grilla-salas.tsx`,
-  `grilla-laminas.tsx`, `quiz-pregunta.tsx`, `ficha-entidad.tsx` y el kicker de
-  `tarjetas-repaso.tsx` (línea 152). El nav ya
-  debía estar en 11px desde el ADR 0015. Ticket de código pendiente; hasta
-  entonces la skill dicta 11px.
-- **Código previo al ADR 0028.** `globals.css` todavía tiene `.shiny` y
-  `infinite`, y `estadisticas-catalogo.tsx` usa `.shiny`. Lo vigente es lo que
-  dice §1; el cambio de código es del `frontend-specialist` (ejecución del ADR).
-- **Acento de repaso cerca del matiz de Animales** (`#6B3FA0` contra
-  `#5A45A0`): puede leerse como ese tipo.
-- **Tokens `*-provisorio` de `/tarjetas`**: pendiente que el usuario decida si
-  esos dos valores pasan a toda la página; hasta entonces no se usan fuera.
-
----
-
-## 5. Lo que esta skill no resuelve — convocá al `brand-specialist`
-
-- Un token nuevo, o un par de tokens combinados cuyo contraste no está en la §3.
-- Un componente que ningún documento cubre.
-- Un conflicto v1/v2 que la regla 14 no alcance.
-- Extender el ornamento de v2 a un componente que v2 no menciona.
-- Modo oscuro, alto contraste o un cambio real de paleta o tipografía: siempre
-  un ADR nuevo.
+- Un valor o un par de color que no está acá.
+- La versión para celular de una pantalla: el diseño no la trae.
+- Una diferencia entre esta skill, la copia y un ADR.

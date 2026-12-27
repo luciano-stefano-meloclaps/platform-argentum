@@ -8,8 +8,462 @@
 
 /*
  * ============================================================================
+ * Sistema de diseño Argentum, «La Biblia»: los tokens vigentes (ADR 0033 y 0035)
+ * ============================================================================
+ * Fuente: docs/marca/system-argentum/argentum-tema.css, copiado valor por valor.
+ * Cambian dos cosas: las familias, que son las de `next/font`, y el chaflán, que
+ * va en capas aparte y no usa `--ar-marco`. Para qué sirve cada token: skill
+ * `identidad-argentum`.
+ *
+ * Van en dos pasos. Acá están los valores, en CSS común, porque algunos cambian
+ * con el modo. El `@theme inline` de más abajo les da su clase de Tailwind. En
+ * CSS escrito a mano se usa `var(--ar-…)`.
+ *
+ * Conviven con los tokens viejos, al final del archivo, hasta el cierre de la
+ * migración (#273). Ninguna pantalla usa ya los viejos: solo el `<body>`.
+ */
+
+/* 1 · Lo que no cambia con el modo. `layout.tsx` carga las tres fuentes. */
+:root {
+  --ar-fuente-titulo: var(--font-cormorant-garamond), Georgia, serif;
+  --ar-fuente-texto: var(--font-lora), Georgia, serif;
+  --ar-fuente-rotulo: var(--font-montserrat), system-ui, sans-serif;
+
+  --ar-fs-s: 12px;
+  --ar-fs-m: 15px;
+  --ar-fs-l: 18px;
+  --ar-fs-xl: 22px;
+  --ar-fs-2xl: 28px;
+  --ar-fs-3xl: 34px;
+  --ar-fs-4xl: 44px;
+  --ar-fs-display: clamp(44px,5.4vw,80px);
+  --ar-fs-capitulo: clamp(56px,7vw,96px);
+  --ar-fs-lamina: 80px;
+
+  --ar-lh-display: 1;
+  --ar-lh-titulo: 1.15;
+  --ar-lh-texto: 1.5;
+  --ar-lh-lectura: 1.7;
+
+  --ar-tracking: 0.16em;
+
+  --ar-esp-1: 4px;
+  --ar-esp-2: 8px;
+  --ar-esp-3: 12px;
+  --ar-esp-4: 16px;
+  --ar-esp-5: 24px;
+  --ar-esp-6: 32px;
+  --ar-esp-7: 48px;
+  --ar-esp-8: 72px;
+
+  --ar-radio-s: 2px;
+  --ar-radio: 4px;
+  --ar-radio-marco: 8px;
+  --ar-radio-pill: 999px;
+
+  --ar-btn-s: 44px;
+  --ar-btn-m: 48px;
+  --ar-btn-l: 56px;
+
+  --ar-levante: translateY(-1px);
+  --ar-levante-tarjeta: translateY(-4px);
+  --ar-transicion: background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s;
+
+  /*
+   * El chaflán, con las esquinas cortadas a 16px: la figura entera, para un fondo,
+   * y solo su línea de 1px, que comparten la tarjeta y el marco de portada.
+   */
+  --ar-chaflan-figura: polygon(
+    16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px
+  );
+  --ar-chaflan-linea: polygon(
+    evenodd,
+    16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px, 16px 0,
+    16.4px 1px, 1px 16.4px, 1px calc(100% - 16.4px), 16.4px calc(100% - 1px),
+    calc(100% - 16.4px) calc(100% - 1px), calc(100% - 1px) calc(100% - 16.4px),
+    calc(100% - 1px) 16.4px, calc(100% - 16.4px) 1px, 16.4px 1px
+  );
+}
+
+/* 2 · Modo claro, el que abre el sitio. */
+:root,
+[data-tema] {
+  color-scheme: light;
+
+  --ar-fondo: #f7f6f2;
+  --ar-superficie: #fdfdfb;
+  --ar-tarjeta: #efeee9;
+  --ar-noche: #1a1816;
+
+  --ar-texto: #201f1d;
+  --ar-texto-suave: #5f6266;
+  --ar-crema: #fdfaf3;
+  --ar-sobre-color: var(--ar-crema);
+
+  --ar-linea: #d6d1c6;
+  --ar-velo: rgba(0,0,0,0.6);
+
+  --ar-oro: #b68235;
+  --ar-oro-700: #7d5411;
+  --ar-celeste: #5b93c4;
+  --ar-celeste-700: #2f628f;
+
+  --ar-marino: #0f3a64;
+  --ar-vino: #7a3b3f;
+  --ar-violeta: #6b4f8f;
+  --ar-laurel: #3f6b4b;
+  --ar-punzo: #a8342b;
+  --ar-cobre: #8a4b22;
+
+  --ar-sombra: 0 20px 40px -24px rgba(32,31,29,0.4);
+}
+
+/*
+ * 3 · Modo oscuro. En `<html>` el atributo no se pone hasta el cierre (#273): ahí
+ * se enciende para todo el sitio. Ya lo lleva una pieza sobre `noche` con texto o
+ * controles, como el dorso de la tarjeta, para usar estos colores (ADR 0035).
+ */
+[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --ar-fondo: #141516;
+  --ar-superficie: #232427;
+  --ar-tarjeta: #232427;
+  --ar-noche: #1b1c1e;
+
+  --ar-texto: #ece4d4;
+  --ar-texto-suave: #a9acb0;
+  --ar-sobre-color: var(--ar-noche);
+
+  --ar-linea: #3f4246;
+
+  --ar-oro-700: #d9ad6a;
+  --ar-celeste: #7fb0dc;
+  --ar-celeste-700: #aacdec;
+
+  --ar-marino: #9fc0de;
+  --ar-vino: #d9969a;
+  --ar-violeta: #b8a1da;
+  --ar-laurel: #86b893;
+  --ar-punzo: #e88c83;
+  --ar-cobre: #dba27c;
+
+  --ar-sombra: 0 20px 40px -20px rgba(0,0,0,0.7);
+}
+
+/*
+ * 4 · Derivados: los tintes, con el 14% del color sobre `superficie`, y los
+ * filetes. Se repiten en `[data-tema]` para que se recalculen donde cambia el
+ * modo.
+ */
+:root,
+[data-tema] {
+  --ar-oro-100: color-mix(in srgb,var(--ar-oro) 14%,var(--ar-superficie));
+  --ar-celeste-100: color-mix(in srgb,var(--ar-celeste) 14%,var(--ar-superficie));
+  --ar-marino-100: color-mix(in srgb,var(--ar-marino) 14%,var(--ar-superficie));
+  --ar-vino-100: color-mix(in srgb,var(--ar-vino) 14%,var(--ar-superficie));
+  --ar-violeta-100: color-mix(in srgb,var(--ar-violeta) 14%,var(--ar-superficie));
+  --ar-laurel-100: color-mix(in srgb,var(--ar-laurel) 14%,var(--ar-superficie));
+  --ar-punzo-100: color-mix(in srgb,var(--ar-punzo) 14%,var(--ar-superficie));
+  --ar-cobre-100: color-mix(in srgb,var(--ar-cobre) 14%,var(--ar-superficie));
+  --ar-plata-100: color-mix(in srgb,var(--ar-texto-suave) 14%,var(--ar-superficie));
+
+  --ar-filete-marino: color-mix(in srgb,var(--ar-marino) 45%,transparent);
+  --ar-filete-celeste: color-mix(in srgb,var(--ar-celeste) 45%,transparent);
+}
+
+/*
+ * Las clases de Tailwind. `inline` hace que cada una lea `var(--ar-…)` en el
+ * elemento que la lleva: así también la sombra y los tintes siguen al modo.
+ *
+ * El espacio y el alto de los botones no están acá: usan la escala numérica de
+ * Tailwind (`p-6`, `h-11`).
+ */
+@theme inline {
+  --color-ar-fondo: var(--ar-fondo);
+  --color-ar-superficie: var(--ar-superficie);
+  --color-ar-tarjeta: var(--ar-tarjeta);
+  --color-ar-noche: var(--ar-noche);
+  --color-ar-texto: var(--ar-texto);
+  --color-ar-texto-suave: var(--ar-texto-suave);
+  --color-ar-crema: var(--ar-crema);
+  --color-ar-sobre-color: var(--ar-sobre-color);
+  --color-ar-linea: var(--ar-linea);
+  --color-ar-velo: var(--ar-velo);
+
+  --color-ar-oro: var(--ar-oro);
+  --color-ar-oro-700: var(--ar-oro-700);
+  --color-ar-oro-100: var(--ar-oro-100);
+  --color-ar-celeste: var(--ar-celeste);
+  --color-ar-celeste-700: var(--ar-celeste-700);
+  --color-ar-celeste-100: var(--ar-celeste-100);
+  --color-ar-marino: var(--ar-marino);
+  --color-ar-marino-100: var(--ar-marino-100);
+  --color-ar-vino: var(--ar-vino);
+  --color-ar-vino-100: var(--ar-vino-100);
+  --color-ar-violeta: var(--ar-violeta);
+  --color-ar-violeta-100: var(--ar-violeta-100);
+  --color-ar-laurel: var(--ar-laurel);
+  --color-ar-laurel-100: var(--ar-laurel-100);
+  --color-ar-punzo: var(--ar-punzo);
+  --color-ar-punzo-100: var(--ar-punzo-100);
+  --color-ar-cobre: var(--ar-cobre);
+  --color-ar-cobre-100: var(--ar-cobre-100);
+  --color-ar-plata-100: var(--ar-plata-100);
+
+  --color-ar-filete-marino: var(--ar-filete-marino);
+  --color-ar-filete-celeste: var(--ar-filete-celeste);
+
+  --font-ar-titulo: var(--ar-fuente-titulo);
+  --font-ar-texto: var(--ar-fuente-texto);
+  --font-ar-rotulo: var(--ar-fuente-rotulo);
+
+  /*
+   * Cada tamaño trae su interlineado más común, y `leading-ar-*` lo pisa: la
+   * prosa de una ficha suma `leading-ar-lectura`, y un título en `xl`,
+   * `leading-ar-titulo`.
+   */
+  --text-ar-s: var(--ar-fs-s);
+  --text-ar-s--line-height: var(--ar-lh-texto);
+  --text-ar-m: var(--ar-fs-m);
+  --text-ar-m--line-height: var(--ar-lh-texto);
+  --text-ar-l: var(--ar-fs-l);
+  --text-ar-l--line-height: var(--ar-lh-texto);
+  --text-ar-xl: var(--ar-fs-xl);
+  --text-ar-xl--line-height: var(--ar-lh-texto);
+  --text-ar-2xl: var(--ar-fs-2xl);
+  --text-ar-2xl--line-height: var(--ar-lh-titulo);
+  --text-ar-3xl: var(--ar-fs-3xl);
+  --text-ar-3xl--line-height: var(--ar-lh-titulo);
+  --text-ar-4xl: var(--ar-fs-4xl);
+  --text-ar-4xl--line-height: var(--ar-lh-titulo);
+  --text-ar-display: var(--ar-fs-display);
+  --text-ar-display--line-height: var(--ar-lh-display);
+  --text-ar-capitulo: var(--ar-fs-capitulo);
+  --text-ar-capitulo--line-height: var(--ar-lh-display);
+  --text-ar-lamina: var(--ar-fs-lamina);
+  --text-ar-lamina--line-height: var(--ar-lh-display);
+
+  --leading-ar-display: var(--ar-lh-display);
+  --leading-ar-titulo: var(--ar-lh-titulo);
+  --leading-ar-texto: var(--ar-lh-texto);
+  --leading-ar-lectura: var(--ar-lh-lectura);
+
+  --tracking-ar: var(--ar-tracking);
+
+  --radius-ar-s: var(--ar-radio-s);
+  --radius-ar: var(--ar-radio);
+  --radius-ar-marco: var(--ar-radio-marco);
+  --radius-ar-pill: var(--ar-radio-pill);
+
+  --shadow-ar: var(--ar-sombra);
+}
+
+/*
+ * El anillo de foco de todo lo que se toca. Ya trae `:focus-visible`: se usa sin
+ * variante. Sobre `noche` toma solo el color que se lee, porque esa pieza lleva
+ * `data-tema="oscuro"`.
+ */
+@utility anillo-foco {
+  &:focus-visible {
+    outline: 2px solid var(--ar-celeste-700);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * El fondo y la letra de una pantalla migrada, en su contenedor de más afuera.
+ * El `<body>` conserva los del juego viejo hasta el cierre (#273).
+ */
+@utility ar-pantalla {
+  flex: 1;
+  background-color: var(--ar-fondo);
+  color: var(--ar-texto);
+  font: 400 var(--ar-fs-m) / var(--ar-lh-texto) var(--ar-fuente-texto);
+  font-variant-numeric: lining-nums;
+
+  /* El color va fijo porque `texto-suave` no se lee sobre ese celeste. */
+  & ::selection {
+    background-color: var(--ar-filete-celeste);
+    color: var(--ar-texto);
+  }
+}
+
+/*
+ * ----------------------------------------------------------------------------
+ * Adornos
+ * ----------------------------------------------------------------------------
+ * La geometría es la de `argentum-tema.css`, §6. Salvo el chaflán, que envuelve
+ * contenido, van en un elemento vacío y con `aria-hidden`: el color se cambia con
+ * `text-ar-…` y el ancho con `w-…`. Los que llevan algo en el centro —filete con
+ * rombo, filete con sol y cinta— son componentes: `adornos.tsx`.
+ */
+
+/*
+ * El chaflán, la firma del sistema: el fondo y la línea de una tarjeta, con las
+ * esquinas cortadas. Sin más clases, fondo `tarjeta` y línea `marino`.
+ *
+ *   <article class="ar-chaflan p-6 after:bg-ar-vino">                       otra línea
+ *   <div class="ar-chaflan p-6 before:bg-ar-noche" data-tema="oscuro">      otro fondo
+ *
+ * - `::before` es el fondo, detrás del contenido, y `::after` la línea, encima.
+ *   El contenedor no se recorta: se ven los anillos de foco y todo se puede tocar.
+ * - El contenedor va sin `bg-…`, `border`, `rounded-…`, `shadow-…` ni
+ *   `overflow-hidden`: asomarían por las esquinas o cortarían el foco.
+ * - El aire interior es de 12px o más, para que nada llegue a la esquina.
+ */
+@utility ar-chaflan {
+  position: relative;
+  /* Encierra el `z-index` negativo del fondo, que si no se iría detrás de la página. */
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    z-index: -1;
+    background-color: var(--ar-tarjeta);
+    clip-path: var(--ar-chaflan-figura);
+  }
+
+  &::after {
+    z-index: 1;
+    background-color: var(--ar-marino);
+    clip-path: var(--ar-chaflan-linea);
+  }
+
+  /*
+   * En alto contraste el sistema cambia los fondos, y la línea es un fondo: se
+   * perdería. La reemplaza un borde recto, en la capa de atrás, que no mueve nada.
+   */
+  @media (forced-colors: active) {
+    &::before {
+      border: 1px solid;
+      clip-path: none;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Corte corto dentro de un texto largo. */
+@utility ar-filete {
+  height: 5px;
+  border: solid var(--ar-filete-marino);
+  border-width: 1px 0;
+}
+
+/* Abre el rótulo de una sección. */
+@utility ar-raya {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 1px 0;
+}
+
+/* Viñeta, en el color del capítulo. */
+@utility ar-rombo {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background-color: currentColor;
+}
+
+/* Marco de portada: la línea del chaflán, a 12px del borde. El contenedor va `relative`. */
+@utility ar-marco {
+  position: absolute;
+  inset: 12px;
+  background-color: var(--ar-filete-marino);
+  clip-path: var(--ar-chaflan-linea);
+  pointer-events: none;
+
+  /* En alto contraste, un borde recto, como en `ar-chaflan`. */
+  @media (forced-colors: active) {
+    border: 1px solid;
+    background-color: transparent;
+    clip-path: none;
+  }
+}
+
+/* El símbolo de la marca, de 28px. El fondo es blanco en los dos modos. */
+@utility ar-escarapela {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ar-celeste);
+  border-radius: 50%;
+  outline: 1px solid var(--ar-filete-celeste);
+  outline-offset: 2px;
+  background: repeating-conic-gradient(var(--ar-filete-celeste) 0deg 2deg, transparent 2deg 12deg) #fff;
+
+  &::after {
+    content: "";
+    width: 36%;
+    height: 36%;
+    border-radius: 50%;
+    background: var(--ar-celeste);
+  }
+}
+
+/*
+ * El Sol de Mayo, siempre en oro. Los dos dibujos son los del sistema, sin sus
+ * metadatos.
+ */
+@utility ar-sol {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 240 / 90;
+  width: 240px;
+  background-color: currentColor;
+  color: var(--ar-oro);
+  mask: url("./sol-de-mayo.svg") center / contain no-repeat;
+}
+
+/*
+ * Se suma a `ar-sol` en una portada: al 20% detrás del texto y, desde 1200px,
+ * pleno. Solo sirve si ahí el sol tiene lugar propio, sin texto, botón ni enlace
+ * encima. Si no lo tiene, va `ar-sol opacity-20` (ADR 0035).
+ */
+@utility ar-sol-fondo {
+  @media (width < 1200px) {
+    opacity: 20%;
+  }
+}
+
+/* La versión simplificada, para menos de 120px de ancho. */
+@utility ar-sol-chico {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 100 / 40;
+  width: 100px;
+  background-color: currentColor;
+  color: var(--ar-oro);
+  mask: url("./sol-de-mayo-chico.svg") center / contain no-repeat;
+}
+
+/*
+ * ============================================================================
  * Tokens de la identidad Argentum — ticket #26 (ADR 0008)
  * ============================================================================
+ * Juego viejo, superado por el ADR 0033. Solo lo usa el `<body>`, en
+ * `layout.tsx`; lo que queda se retira en el cierre de la migración (#273).
+ *
  * Fuente: docs/marca/sistema-de-diseno.md (v1.0), sección 11, con las
  * seis correcciones de contraste, los tres pesos tipográficos y las dos
  * reglas de uso del ADR 0008 ya aplicados. Donde el ADR corrige a la marca,
@@ -31,11 +485,11 @@
  *   --radius-*  → rounded-*
  *   --shadow-*  → shadow-*
  *
- * Los nombres de la marca (`--celeste-400`, `--texto-titulo`, `--type-h1`,
+ * Los nombres de la marca (`--celeste-600`, `--texto-titulo`, `--type-h1`,
  * `--space-md`, `--sombra-sm`, `--borde-default`) no traen ese prefijo, así
  * que quedan traducidos, no copiados. Resumen de las adaptaciones:
  *
- *   --celeste-400   → --color-celeste-400   (namespace --color-*)
+ *   --celeste-600   → --color-celeste-600   (namespace --color-*)
  *   --texto-titulo  → --color-texto-titulo  (namespace --color-*)
  *   --type-h1       → --text-h1             (--type-* no es un namespace de
  *                                            Tailwind; --text-* sí lo es, y
@@ -47,8 +501,8 @@
  *                                            traducirlo a "shadow": es el
  *                                            nombre que eligió la marca,
  *                                            igual que "borde" en vez de
- *                                            "border" más abajo)
- *   --radius-sm     → --radius-sm           (el namespace ya se llama
+ *                                            "border")
+ *   --radius-md     → --radius-md           (el namespace ya se llama
  *                                            "radius": sin cambio de
  *                                            nombre, pero sobrescribe el
  *                                            valor por defecto de Tailwind)
@@ -56,8 +510,8 @@
  *                                            "font": sin cambio)
  *   --borde-default → sin namespace propio: Tailwind v4 no tiene un
  *                     namespace de borde compuesto (ancho + estilo + color
- *                     en un solo valor). Se descompone — ver la sección
- *                     "Bordes" más abajo.
+ *                     en un solo valor). El color es un --color-* y el
+ *                     ancho lo da la utilidad `border`.
  *
  * Lo que NO hace este archivo: no carga las fuentes (eso es
  * `next/font/google` en `src/app/layout.tsx`, ADR 0008 corrección 5) y no
@@ -70,97 +524,30 @@
  * ============================================================================
  */
 @theme {
-  /* --- Celeste — primario (sistema de diseño, §3) --- */
-  --color-celeste-50:  #EAF4FE; /* fondos de página, cabeceras suaves */
-  --color-celeste-150: #BFE0FC; /* bordes sobre fondos celeste */
+  /* --- Celeste (sistema de diseño, §3) --- */
+  --color-celeste-600: #1E96F5; /* sin uso */
 
-  /*
-   * --celeste-400 es el color de marca, protagonista visual — pero es
-   * SUPERFICIE, nunca fondo de texto (ADR 0008). Blanco encima da 2.46:1 y
-   * no hay corrección de hex que lo salve sin perder el color de marca: la
-   * franja de la tarjeta de contenido es decorativa. Si alguna vez lleva
-   * texto, va en --color-texto-titulo (4.77:1) o --color-celeste-900
-   * (4.56:1) — nunca blanco, y nunca --color-texto-sobre-celeste.
-   */
-  --color-celeste-400: #5DADE2;
-
-  /*
-   * --celeste-600 queda para superficies y bordes SIN texto encima: blanco
-   * a 13–14px sobre #1E96F5 da 3.12:1 y no pasa AA. El botón primario usa
-   * --celeste-700, no este.
-   */
-  --color-celeste-600: #1E96F5;
-
-  /*
-   * --celeste-700 (ADR 0008 — no existía en la marca original). Fondo del
-   * botón primario. Blanco encima: 4.56:1, medido con la fórmula WCAG
-   * (luminancia relativa, canales linealizados) — ver "Contraste
-   * verificado" en el informe del ticket #26.
-   */
-  --color-celeste-700: #0978D0;
-
-  --color-celeste-text: #0A5FA8; /* texto y links sobre blanco o crema */
-
-  /*
-   * Texto oscuro sobre celeste claro, uso mínimo como superficie. También
-   * el fondo del dorso de la tarjeta de repaso (§7): ahí, y solo ahí, el
-   * dorado convive con celeste (excepción escrita en la marca).
-   */
-  --color-celeste-900: #0A3D66;
-
-  /*
-   * --celeste-cinta (v2, sistema-de-diseno-v2.md líneas ~172-330, "Cinta
-   * bandera del header"): token nuevo, EXCLUSIVO de esa cinta tricolor.
-   * No es un peldaño más de la escala --celeste-* de v1 (50/150/400/600/700/
-   * 900): es un color puntual para un componente puntual, así que no se lo
-   * intercala en esa numeración. Decorativo, sin texto encima — el header
-   * lleva el wordmark/nav sobre `--color-crema` o `--color-blanco`, no sobre
-   * la cinta, así que no hace falta medir contraste de texto acá.
-   */
+  /* Sin uso: era de la cinta del header, que se retiró en el #125. */
   --color-celeste-cinta: #4FA8DE;
 
   /* --- Dorado — acento 1: logros y ligas (§3) --- */
   --color-dorado-bg:     #FFF8E8; /* fondo de tarjeta de liga — NUNCA sobre celeste */
   --color-dorado-borde:  #F0DFB8;
-  --color-dorado-filete: #F2D488; /* filete decorativo; también la respuesta en el dorso de la tarjeta de repaso */
+  --color-dorado-filete: #F2D488; /* filete decorativo */
 
   /*
    * --dorado-text (ADR 0008): #C98A00 → #9A6900. Verificado: sobre
    * --color-dorado-bg da 4.52:1 (coincide con el número del ADR). Sobre
-   * --color-blanco da ~4.78:1. Medido también sobre --color-crema —el
+   * blanco da ~4.78:1. Medido también sobre --color-crema —el
    * propio documento de marca declara ese contexto en su §3 ("texto
    * dorado sobre fondo crema o blanco")— y da ~4.48:1: por debajo del
    * piso AA para texto normal (aunque muy por encima del piso AA-large,
    * 3:1). El ADR presenta este valor como si resolviera los dos contextos
    * a la vez, pero mi medición sobre --crema queda corta. Hasta que se
-   * revise: restringir este token a --color-dorado-bg o --color-blanco;
+   * revise: restringir este token a --color-dorado-bg o blanco;
    * no usarlo como texto corrido sobre --color-crema.
    */
   --color-dorado-text: #9A6900;
-
-  /*
-   * --- Dorado institucional — acento de marca v2 (ADR 0015, giro
-   * museístico): próceres, cifras destacadas, marcos. Familia de tokens
-   * DISTINTA de `--color-dorado-*` de arriba, que sigue rigiendo sin
-   * cambios para logros y ligas (v1, no se toca). `--color-accent` y
-   * `--color-accent-600` son decorativos —filete, superficie, borde— y
-   * NUNCA van como color de texto: el dorado base sobre `--color-crema` da
-   * 1.93:1, muy por debajo de AA. `--color-accent-700` y `--color-accent-800`
-   * sí son texto, derivados bajando *lightness* en HSL conservando tono y
-   * saturación, mismo método que corrigió `--color-dorado-text` en el ADR
-   * 0008. Valores citados de `sistema-de-diseno-v2.md` §3, no recalculados
-   * acá.
-   */
-  --color-accent:     #E0AC4C; /* decorativo — filete, superficie, ícono; NUNCA fondo de texto */
-  --color-accent-300: #F7DE9B;
-  --color-accent-400: #EDC873;
-  --color-accent-600: #D99A26; /* decorativo/borde — NUNCA texto */
-
-  /* --color-accent-700: texto y borde — sobre --color-crema da 4.58:1 (ADR 0015 §3). */
-  --color-accent-700: #94691A;
-
-  /* --color-accent-800: texto chico / estado hover-activo — sobre --color-crema da 8.43:1 (ADR 0015 §3). */
-  --color-accent-800: #604411;
 
   /* --- Verde laurel — acento 2: logros, próceres, estados positivos (§3) --- */
   --color-laurel-bg:    #EAF0DF;
@@ -168,184 +555,16 @@
   --color-laurel-text:  #4B6A2C;
   --color-laurel-dark:  #33471F;
 
-  /*
-   * --- Categorías de contenido (§3) ---
-   * Nota: el sistema de diseño solo declara paleta para seis categorías.
-   * "Eventos históricos" tiene ícono asignado (§9, ti-timeline-event) pero
-   * no tiene bg/borde/text propios acá — no invento uno: se deriva del
-   * mismo patrón (tono pastel + versión oscura) cuando haya una pantalla
-   * que lo necesite, siguiendo la nota del propio documento en su §3.
-   */
-  --color-cat-proceres-bg:      #EAF0DF;
-  --color-cat-proceres-borde:   #D6E2C2;
-  --color-cat-proceres-text:    #4B6A2C;
-
-  --color-cat-monumentos-bg:    #EAF4FE;
-  --color-cat-monumentos-borde: #CFE4F8;
-  --color-cat-monumentos-text:  #0A5FA8;
-
-  --color-cat-comidas-bg:       #FBECE4;
-  --color-cat-comidas-borde:    #F2D6C7;
-  --color-cat-comidas-text:     #A8492A;
-
-  --color-cat-fechas-bg:        #FBE9EF;
-  --color-cat-fechas-borde:     #F2CFDC;
-  --color-cat-fechas-text:      #96324F;
-
-  --color-cat-animales-bg:      #EFEAFB;
-  --color-cat-animales-borde:   #DDD2F4;
-  --color-cat-animales-text:    #5A45A0;
-
-  --color-cat-naturaleza-bg:    #E4F4EF;
-  --color-cat-naturaleza-borde: #C2E2D6;
-  --color-cat-naturaleza-text:  #1F7A5C;
-
-  /*
-   * --- Acento morado de repaso (ticket #91, formalizado por el
-   * `brand-specialist`) ---
-   * Nace en el ticket #91 como acento de "dominio/temática" de la pantalla
-   * de repaso, con la consigna de NO usar dorado ni celeste (esos dos ya
-   * tienen significado propio: logros/marca y estructura de interfaz).
-   * Hoy la etiqueta de categoría de /tarjetas usa --color-cat-*; este
-   * acento sigue vivo en el stat "Dominio de esta ficha"
-   * (`franja-de-datos.tsx`) y en el resultado del quiz
-   * (`resultado-quiz.tsx`).
-   *
-   * Contraste medido (fórmula WCAG, luminancia relativa):
-   *   #6B3FA0 / #EDE4F5 (-700 sobre -100):                  5.98:1
-   *   #6B3FA0 / --color-blanco (stat "Dominio de esta ficha"): 7.38:1
-   * Los dos pasan AA con margen.
-   *
-   * ⚠️ Riesgo señalado, no bloqueante: este morado queda MUY cerca del de
-   * la categoría "Animales" (--color-cat-animales-text #5A45A0 /
-   * --color-cat-animales-bg #EFEAFB, ver más abajo) — mismo matiz,
-   * diferencia perceptible pero chica. No es el mismo token, así que no
-   * repite exactamente el error que este mismo componente dice evitar en
-   * su comentario ("que dos conceptos usen exactamente el mismo color"),
-   * pero sí se le acerca: en una tarjeta de categoría "Próceres" o
-   * "Comidas" este acento puede leerse, de reojo, como si fuera el color
-   * de la categoría "Animales". No lo resuelvo acá cambiando el matiz por
-   * mi cuenta —correr la paleta a un octavo tono no está claramente mejor
-   * que la colisión que evita—: lo dejo documentado para que
-   * `frontend-specialist` decida si repasar categoría real
-   * (`--color-cat-*`) en vez de un acento fijo es preferible a largo
-   * plazo. Ver el informe del `brand-specialist` de esta tarea.
-   */
-  --color-acento-repaso-100: #EDE4F5;
-  --color-acento-repaso-700: #6B3FA0;
-
-  /*
-   * --- /tarjetas: valores EXACTOS de la especificación, PROVISORIOS ---
-   * Decisión explícita del usuario. La especificación de /tarjetas pedía
-   * dos hex que la rampa de la marca no tiene: #8A5E12 (dorado de texto) y
-   * #F5FAFF (fondo de la cara frontal de la carta). Se habían mapeado a
-   * --color-accent-700 (#94691A) y --color-celeste-50 (#EAF4FE); el usuario
-   * pidió en cambio los valores exactos, como tokens de USO ACOTADO a
-   * /tarjetas. Por eso el sufijo `-provisorio`: quedan pendientes del visto
-   * bueno del usuario, que después decidirá si extiende los colores exactos
-   * a toda la página (y cambia la variable global). Hasta entonces
-   * --color-accent-700 y --color-celeste-50 NO se tocan, y estos dos no se
-   * usan fuera de /tarjetas. Nombre y valor NO son un escalón de la rampa:
-   * en particular, --color-tarjetas-carta-provisorio NO resucita
-   * --celeste-25 (descartado en el ticket #88 como escalón de la rampa
-   * celeste); es un valor de una sola pantalla.
-   *
-   * --color-tarjetas-dorado-provisorio: #8A5E12. Texto grande, plano (sin
-   * `.au`): el <h1> "Tarjeta N" (40px) y el valor "Racha actual" (24px).
-   *   sobre --color-crema (#FBF7F0):  5.33:1 — pasa AA normal y AA-large.
-   *   sobre --color-blanco (#FFFFFF): 5.69:1 — pasa AA normal y AA-large.
-   * Es más oscuro que --color-accent-700 (4.58:1 / 4.89:1), así que no hay
-   * regresión de contraste; el sistema ya usó #8A5E12 como extremo del
-   * gradiente dorado antes del paso 5 de `.au`.
-   *
-   * --color-tarjetas-carta-provisorio: #F5FAFF. Fondo de la cara frontal de
-   * la carta. Contraste sobre él (fórmula WCAG; luminancia de #F5FAFF = 0.950):
-   *   --color-texto-titulo (#1F3B4D):          11.17:1
-   *   --color-texto-secundario (#6B5D4A):       6.08:1
-   *   `.au` centro #FFD250 (numerales romanos): 1.37:1 — decorativo,
-   *     aria-hidden, aceptado por rol (regla 16 de `identidad-argentum`).
-   *   --color-celeste-150 (#BFE0FC, bordes y filetes): 1.31:1 — decorativo.
-   */
-  --color-tarjetas-dorado-provisorio: #8A5E12;
-  --color-tarjetas-carta-provisorio:  #F5FAFF;
-
   /* --- Neutrales cálidos (§3) — la clave anti-gubernamental --- */
-  --color-crema:             #FBF7F0; /* fondo de página principal — nunca blanco puro */
-  --color-blanco:            #FFFFFF; /* tarjetas y superficies elevadas */
-  --color-arena-borde:       #EDE4D6; /* bordes de tarjetas sobre blanco/crema */
-  --color-arena-borde-suave: #F5EFE4; /* divisores finos */
+  --color-crema: #FBF7F0; /* fondo de página principal — nunca blanco puro */
 
   /* --- Textos (§3) --- */
-  --color-texto-titulo:     #1F3B4D; /* títulos, nombres, valores destacados */
   --color-texto-cuerpo:     #4A4235; /* párrafos de contenido */
-  --color-texto-secundario: #6B5D4A; /* subtítulos, descripciones */
 
-  /* --texto-terciario (ADR 0008): #8A7B66 → #7E705D. Sobre --color-crema: 4.51:1 (medido). */
-  --color-texto-terciario: #7E705D;
-
-  /*
-   * ADR 0008: deja de ser válido sobre --color-celeste-400 (blanco ahí da
-   * 2.46:1). Solo aplica sobre --color-celeste-700 o --color-celeste-900.
-   */
-  --color-texto-sobre-celeste: #FFFFFF;
-
-  /* --- Feedback (§3) — reservados, no usar para categorías --- */
-  /* --ok (ADR 0008): #2E7D5B → #2E7C5A. Sobre --color-ok-bg: 4.53:1 (medido). */
-  --color-ok:    #2E7C5A;
-  --color-ok-bg: #E9F5EF;
-
-  /* --error (ADR 0008): #C94A4A → #C23A3A. Sobre --color-error-bg: 4.53:1 (medido). */
-  --color-error:    #C23A3A;
-  --color-error-bg: #FBE9E9;
-
+  /* --- Feedback (§3) --- */
   /* --alerta (ADR 0008): #B26A00 → #9F5F00. Sobre --color-alerta-bg: 4.52:1 (según el ADR; no remedido en este ticket). */
   --color-alerta:    #9F5F00;
   --color-alerta-bg: #FBF0DA;
-
-  /*
-   * --- Foco visible (ticket #96) ---
-   * Ninguno de los dos documentos de marca declaraba un anillo de foco de
-   * sistema. El ADR 0015 §8 lo dejaba como deuda explícita ("cada
-   * componente nuevo necesita su propio tratamiento hasta que exista una
-   * regla de sistema", con el disparador "se define un sistema de foco
-   * consistente") y el único precedente era el outline puntual de
-   * `.btn-primary:focus-visible` (sistema-de-diseno-v2.md §6):
-   * `outline: 2px solid var(--color-accent-700)`. Este token generaliza ese
-   * mismo valor en vez de dejarlo exclusivo de un componente — no se inventa
-   * un color nuevo.
-   *
-   * --color-foco es un alias de --color-accent-700. Contraste (fórmula WCAG,
-   * luminancia relativa, piso no-texto 3:1 de WCAG 1.4.11 — un anillo de
-   * foco no es texto):
-   *   sobre --color-crema/--color-bg (#FBF7F0): 4.58:1 (ya medido, ADR 0015)
-   *   sobre --color-blanco (#FFFFFF):           4.89:1 (medido en este ticket)
-   *   sobre --color-celeste-900 (panel invertido): 2.29:1 — FALLA el piso de
-   *     3:1. No usar --color-foco dentro de un panel invertido: ahí va
-   *     --color-foco-invertido.
-   */
-  --color-foco: var(--color-accent-700);
-
-  /*
-   * --color-foco-invertido, exclusivo de paneles invertidos (fondo
-   * --color-celeste-900) — mismo patrón que --error-invertido (ADR 0015):
-   * una variante acotada a una superficie, nunca la variante por defecto.
-   * Alias de --color-blanco: sobre --color-celeste-900 da 11.21:1 (medido en
-   * este ticket; coincide con el "Blanco / --celeste-900" ya registrado en
-   * la skill `identidad-argentum`).
-   */
-  --color-foco-invertido: var(--color-blanco);
-
-  /*
-   * Grosor y separación del anillo (2px / 2px) se aplican con las
-   * utilidades estáticas de Tailwind `outline-2 outline-offset-2` — mismo
-   * criterio que ya resuelve --borde-default con la utilidad `border` más
-   * abajo: el token resuelve el color, la utilidad estática resuelve ancho
-   * y estilo, y ninguna pantalla escribe ninguno de los dos a mano. Uso:
-   * `outline-2 outline-offset-2 outline-foco` (o `outline-foco-invertido`
-   * dentro de un panel invertido). Documentado con su regla de aplicación
-   * completa en sistema-de-diseno-v2.md §6, "Foco visible y objetivo
-   * táctil".
-   */
 
   /* --- Sistema de ligas — metales argentinos (§3; nombres fijados por ADR 0008 punto 6, CONTEXT.md) --- */
   --color-liga-cobre-bg: #FBEDE4; --color-liga-cobre-text: #8A4E1F; /* 0–500 pts */
@@ -372,28 +591,22 @@
    * una serif, y un fallback sans-serif produciría un salto de forma visible
    * durante la carga (`display: "swap"`), no solo de métrica.
    */
-  --font-titulo: var(--font-cormorant-garamond), Georgia, serif; /* logotipo, H1–H3, números destacados */
-  --font-cuerpo: var(--font-lora), Georgia, serif; /* todo lo demás: párrafos, labels, botones, nav */
+  --font-cuerpo: var(--font-lora), Georgia, serif; /* todo lo demás: párrafos, labels, botones */
 
   /*
    * Escala tipográfica. Namespace --text-* (no --type-*: es el namespace
    * de font-size de Tailwind v4, verificado con Context7). Cada tamaño
    * empareja line-height, letter-spacing y font-weight con la sintaxis
-   * --text-<nombre>--<propiedad>, así que la utilidad `text-h1` aplica los
-   * cuatro de una sola vez. OJO: no incluye font-family — un título
-   * necesita además la clase `font-titulo`.
+   * --text-<nombre>--<propiedad>, así que la utilidad `text-h2` aplica los
+   * cuatro de una sola vez. OJO: no incluye font-family.
    *
-   * ADR 0015 (v2 §4): --text-display, --text-h1 y --text-h2 van en peso
+   * ADR 0015 (v2 §4): --text-display y --text-h2 van en peso
    * 400. Cormorant Garamond nunca en 900 (no existe: negrita sintética) y
    * ya no en 700: el contraste fino/grueso de la fuente se conserva en 400.
    */
   --text-display: 36px;
   --text-display--line-height: 1.1;
   --text-display--font-weight: 400; /* ADR 0015, v2 §4 */
-
-  --text-h1: 30px;
-  --text-h1--line-height: 1.15;
-  --text-h1--font-weight: 400; /* ADR 0015, v2 §4 */
 
   --text-h2: 24px;
   --text-h2--line-height: 1.2;
@@ -404,10 +617,6 @@
   --text-h3--font-weight: 600; /* sin corrección: la marca ya pedía 600 */
 
   /* Cuerpo e interfaz — Montserrat (font-cuerpo) */
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 1.75;
-  --text-body-lg--font-weight: 400;
-
   --text-body: 14px;
   --text-body--line-height: 1.7;
   --text-body--font-weight: 400;
@@ -420,157 +629,9 @@
   --text-label--line-height: 1.4;
   --text-label--font-weight: 600;
 
-  --text-button: 13px;
-  --text-button--line-height: 1;
-  --text-button--font-weight: 600;
-
-  /*
-   * type-chip: el documento de marca se contradice consigo mismo en el
-   * letter-spacing — §4 (escala tipográfica) declara 0.06em, el
-   * componente "Chip de categoría" en §7 declara 0.05em. Uso el valor de
-   * §4 porque es la escala tipográfica, que es la fuente de este token; si
-   * el chip construido necesita 0.05em, es una corrección al documento de
-   * marca, no a este archivo. §4 tampoco declara line-height para este
-   * token: asumo 1 (mismo criterio que --text-button). La versalita
-   * ("VERSALITA" en el documento) no es una propiedad que Tailwind
-   * empareje en --text-*: se aplica en el componente con la utilidad
-   * `uppercase`, que es la aproximación disponible sin instalar nada ni
-   * escribir una utilidad nueva.
-   */
-  --text-chip: 11px;
-  --text-chip--line-height: 1;
-  --text-chip--font-weight: 600;
-  --text-chip--letter-spacing: 0.06em;
-
   --text-meta: 12px;
   --text-meta--line-height: 1.5;
   --text-meta--font-weight: 500;
-
-  /*
-   * --text-kicker: extensión propia, no del documento de marca original.
-   * Ticket #88 ("grilla tabular de las salas del catálogo") necesitaba
-   * `text-[15px] font-semibold tracking-[0.2em] uppercase` para el kicker de
-   * sección — y al revisar el árbol, ese mismo bloque exacto de clases (salvo
-   * `uppercase`, que sigue siendo una utilidad aparte, igual que en
-   * --text-chip) ya vivía, byte a byte, en `src/app/laminas-destacadas.tsx`.
-   * Dos ocurrencias idénticas de un valor sin token es la señal de erosión
-   * que este archivo existe para cortar, así que se formaliza acá en vez de
-   * sumar una tercera copia suelta en `salas-del-catalogo.tsx`. No cubre
-   * `text-transform`: `uppercase` sigue aplicándose en el componente.
-   */
-  --text-kicker: 15px;
-  --text-kicker--line-height: 1;
-  --text-kicker--font-weight: 600;
-  --text-kicker--letter-spacing: 0.2em;
-
-  /*
-   * --text-tile-title: extensión propia, mismo criterio que --text-kicker de
-   * arriba y mismo ticket (#88). `text-[26px] leading-[1.15] font-normal`
-   * (font-titulo) ya vivía idéntico en `src/app/grilla-laminas.tsx` antes de
-   * esta tarea; `grilla-salas.tsx` lo necesita para el nombre de cada sala.
-   * Peso 400 porque Cormorant Garamond lo tiene nativo y es el peso vigente
-   * para títulos desde el ADR 0015 — no confundir con --text-h2, que sigue
-   * declarando 700 en este archivo (deuda separada, sin tocar en este
-   * ticket: ver el informe del `brand-specialist` para el ticket #88).
-   * No cubre el caso de `tarjetas-repaso.tsx`, que usa el mismo tamaño con
-   * `leading-none` para cifras de stat, no para un título de tarjeta — es un
-   * rol distinto y no se pliega acá sin que se pida.
-   */
-  --text-tile-title: 26px;
-  --text-tile-title--line-height: 1.15;
-  --text-tile-title--font-weight: 400;
-
-  /*
-   * ==========================================================================
-   * Espaciado (§5)
-   * ==========================================================================
-   * Namespace --spacing-* (no --space-*: el namespace de Tailwind v4 se
-   * llama "spacing", verificado con Context7 — no coincide letra por letra
-   * con el "space" de la marca). No toca la variable base `--spacing` de
-   * Tailwind, la que multiplica p-4, gap-8, w-17, etc.: esto es aditivo.
-   */
-  --spacing-xs:  4px;
-  --spacing-sm:  8px;
-  --spacing-md:  12px;
-  --spacing-lg:  16px;
-  --spacing-xl:  22px;
-  --spacing-2xl: 32px;
-
-  /*
-   * --spacing-objetivo-tactil (ticket #96): mínimo de alto y ancho de
-   * cualquier elemento interactivo tocable — botón, link independiente,
-   * ítem de nav, chip clickeable. No es un peldaño más de la progresión
-   * xs…2xl de arriba (esa es para padding/gap/márgenes): es una constante
-   * de accesibilidad, tan independiente de esa escala como lo es un color
-   * de feedback. Vive en el namespace --spacing-* (no uno propio) porque
-   * ADR 0008 §8 ya lo pedía así explícitamente: "los objetivos táctiles
-   * tienen un mínimo definido en la escala de espaciado, no a criterio de
-   * cada pantalla". Genera min-w-objetivo-tactil/min-h-objetivo-tactil
-   * (entre otras) — uso recomendado:
-   * `min-w-objetivo-tactil min-h-objetivo-tactil`.
-   *
-   * Valor: 44px, el piso AAA de WCAG 2.5.5 (Target Size Enhanced) — no el
-   * mínimo AA de 24px de WCAG 2.5.8, que además trae excepciones (espaciado
-   * equivalente, objetivo en línea de texto, etc.) que este sistema prefiere
-   * no administrar pantalla por pantalla. El motivo original de este piso
-   * (ADR 0008 §8: "lo usan chicos de ocho años en pantallas malas") envejeció
-   * con el ADR 0012, pero el requisito no: dedos imprecisos y pantallas
-   * baratas no dependen de la edad del lector (CLAUDE.md, sección
-   * "Audiencia y voz").
-   *
-   * Separación mínima entre dos objetivos táctiles adyacentes que ya
-   * cumplen este mínimo: --spacing-xs (4px) de espacio libre entre sus
-   * bordes. No hace falta más: a 44px ya se supera con margen el radio de
-   * 24px de la excepción de espaciado de WCAG 2.5.8, que solo se activa
-   * para objetivos más chicos que el mínimo — algo que este sistema no
-   * contempla.
-   */
-  --spacing-objetivo-tactil: 44px;
-
-  /*
-   * --- Corrección de colisión con la escala de contenedor (ticket #73) ---
-   * Tailwind v4 resuelve `max-w-<clave>` probando, en este orden exacto,
-   * `--max-width-<clave>` → `--spacing-<clave>` → `--container-<clave>`
-   * (tabla de prioridades verificada en
-   * `node_modules/tailwindcss/dist/lib.mjs`, build 4.3.3: la entrada
-   * `["max-w", ["--max-width", "--spacing", "--container"], "max-width"]`).
-   * Se queda con la primera que exista y no sigue buscando. Como arriba
-   * definimos `--spacing-xs/sm/md/lg/xl/2xl` para `px-*`/`py-*`/`gap-*`
-   * —y tienen que seguir existiendo, esos tokens son de la marca (§5)—,
-   * `max-w-xs`, `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` y `max-w-2xl`
-   * quedaban atrapados en el segundo escalón, resolviendo contra el
-   * espaciado (ej. `max-w-2xl` → 32px) en vez de contra el ancho de
-   * contenedor que evidentemente se pretende (42rem). Efecto real: texto
-   * partido palabra por palabra en `src/app/hero.tsx`,
-   * `src/app/catalogo/page.tsx` y `src/app/catalogo/[slug]/not-found.tsx`.
-   *
-   * La corrección: declarar `--max-width-*` explícito para cada clave que
-   * colisiona, apuntando con `var()` al `--container-*` que Tailwind ya
-   * trae por defecto (no hace falta declararlo: lo aporta
-   * `@import "tailwindcss"` de la línea 7). Esto intercepta la resolución
-   * en el primer escalón de la tabla, antes de que llegue a `--spacing`, sin
-   * tocar ni un valor ni una clase de espaciado existente. El CSS
-   * compilado queda `.max-w-2xl { max-width: var(--max-width-2xl) }`, y esa
-   * variable vale a su vez `var(--container-2xl)`: es la única forma
-   * estructural de que `max-w-2xl` "salte" `--spacing` sin renombrar la
-   * escala de espaciado (que sigue rigiendo para `px-lg`, `py-2xl`,
-   * `gap-md`, etc., sin cambios). El resultado visual y funcional es
-   * idéntico a usar `--container-2xl` directo: solo cambia el nombre de la
-   * variable intermedia.
-   *
-   * No cubre `w-*`/`min-w-*` (misma tabla de prioridades, pero sin ningún
-   * `w-lg`/`min-w-lg` hoy en el código que la necesite) ni las utilidades
-   * lógicas `inline-*`/`max-inline-*`/`min-inline-*` (misma ambigüedad
-   * --spacing/--container, pero sin un namespace propio como --max-width
-   * que permita interceptarlas del mismo modo, y sin uso hoy en el
-   * código). Quedan documentados como riesgo residual, no como bug abierto.
-   */
-  --max-width-xs:  var(--container-xs);
-  --max-width-sm:  var(--container-sm);
-  --max-width-md:  var(--container-md);
-  --max-width-lg:  var(--container-lg);
-  --max-width-xl:  var(--container-xl);
-  --max-width-2xl: var(--container-2xl);
 
   /*
    * ==========================================================================
@@ -578,7 +639,7 @@
    * ==========================================================================
    * Namespace --radius-*: coincide letra por letra con el nombre de la
    * marca. OJO: esto SOBRESCRIBE los valores por defecto de Tailwind para
-   * rounded-sm/md/lg/xl (que traen 4/6/8/12px de fábrica) — es
+   * rounded-md/xl (que traen 6/12px de fábrica) — es
    * intencional: cualquier `rounded-md` en el código va a usar el radio de
    * Argentum, no el genérico de Tailwind. --radius-full es documentación
    * de referencia: `rounded-full` de Tailwind ya usa
@@ -587,31 +648,9 @@
    * disponible como `var(--radius-full)` para el caso puntual que la
    * necesite explícita.
    */
-  --radius-sm:   8px;  /* chips, badges, botones chicos */
   --radius-md:   12px; /* tarjetas de categoría */
-  --radius-lg:   14px; /* bloques de estadística */
   --radius-xl:   16px; /* tarjeta principal de contenido */
   --radius-full: 9999px; /* pills y avatares — ver nota arriba */
-
-  /*
-   * ==========================================================================
-   * Bordes (§6)
-   * ==========================================================================
-   * La marca declara --borde-default y --borde-strong como shorthand
-   * compuesto ("1px solid #hex"). Tailwind v4 no tiene un namespace de
-   * borde compuesto (ancho + estilo + color en una sola utilidad): el
-   * color de borde es lo único que vive en un namespace (--color-*), y el
-   * ancho/estilo los aporta la utilidad estática `border` de Tailwind
-   * (1px solid por defecto). Uso: `border border-borde-default`.
-   *
-   * El sistema de diseño también documenta --borde-celeste en su §6
-   * (1px solid #CFE4F8, el mismo valor que --color-celeste-150), pero no
-   * está en la lista de la sección 11 y ninguna pantalla lo pide todavía:
-   * no lo agrego acá. Cuando haga falta, sigue el mismo patrón:
-   * --color-borde-celeste: var(--color-celeste-150).
-   */
-  --color-borde-default: #EDE4D6; /* tarjetas sobre crema */
-  --color-borde-strong:  #D6CAB8; /* énfasis, hover */
 
   /*
    * ==========================================================================
@@ -619,7 +658,7 @@
    * ==========================================================================
    * Namespace --shadow-*. Se conserva la palabra "sombra" en vez de
    * traducirla a "shadow": es el nombre que eligió la marca, igual que
-   * "borde" en vez de "border" más arriba — los nombres de la marca son
+   * "borde" en vez de "border": los nombres de la marca son
    * los nombres de los tokens. Esto además deja intactos los shadow-sm/md/lg
    * por defecto de Tailwind en vez de pisarlos con valores tintados de
    * celeste que no coinciden con lo que ese nombre significa en el resto
@@ -628,459 +667,4 @@
   --shadow-sombra-sm: 0 1px 3px rgba(31, 59, 77, 0.06), 0 1px 2px rgba(31, 59, 77, 0.04);
   --shadow-sombra-md: 0 2px 8px rgba(31, 59, 77, 0.07);
   --shadow-sombra-lg: 0 4px 14px rgba(93, 173, 226, 0.12); /* sombra teñida de celeste */
-}
-
-/*
- * ==============================================================================
- * Dorado institucional — gradiente y filete (v2, ADR 0015 §3 /
- * sistema-de-diseno-v2.md §3)
- * ==============================================================================
- * `--gradiente-filete` y `--gradiente-au` no viven dentro de `@theme`: no son
- * colores sólidos de un namespace de Tailwind (--color-*, --font-*, etc.),
- * son valores de `background` que un componente consume directo con
- * `var(...)` — mismo criterio que ya separa `--borde-default` (shorthand
- * compuesto) de los namespaces de arriba. Quedan como variables CSS de
- * :root, fuera del bloque de tokens de Tailwind.
- *
- * **Vigente (ADR 0028): esta paleta es solo del ornamento.** El dorado
- * brillante (`--dorado-brillante-stops`) y su banda (`--brillo-banda`) visten
- * únicamente el logotipo y los numerales decorativos (`.au`) y los dos
- * filetes vigentes (`.filete-dorado`). Lo que se lee no la usa: las cifras
- * del hero van en `--color-accent-700` sólido, sin banda (4.89:1 sobre el
- * `bg-blanco` de su `<dl>`). `.shiny`, la clase que vestía esas cifras, se
- * retiró; donde los pasos de abajo la nombran, cuentan la historia, no la
- * receta vigente.
- *
- * `--dorado-brillante-stops` — **unificación completa**, pedido explícito
- * del usuario en esta tarea. Hasta acá, `--gradiente-filete` y
- * `--gradiente-au` tenían cada una su propia paleta de stops (más clara la
- * del filete, más oscura la de `.au`/`.shiny`, ver el historial completo
- * más abajo, antes de `.au`) con el argumento de que forzar una sola
- * variable de color exigiría mover uno de los dos valores. El usuario
- * confirmó que sí quiere eso: una sola lista de stops de color, sin
- * `linear-gradient()` ni ángulo, para que cada consumidor arme su propio
- * `linear-gradient(<su ángulo>, var(--dorado-brillante-stops))`. Los valores
- * son los vigentes de `--gradiente-au` (los más recientes, ajustados dos
- * veces a pedido explícito del usuario: escalado proporcional L×0.85 y
- * después oscurecimiento adicional del extremo a L×0.90 — ver el historial
- * completo antes de `.au`), no los del filete viejo (`#8A5E12`/`#FFF3D0`),
- * que quedan descartados. Consecuencia esperada: el filete de 3px del
- * header se ve un poco más oscuro en los bordes que antes — es justamente
- * la convergencia hacia el "un poco más oscuro" que en su momento no se le
- * había aplicado al filete y que ahora sí alcanza por la unificación.
- *
- * `--brillo-banda` — **paso 9, unificación de la animación** (no solo el
- * color base). Hasta acá compartir `--dorado-brillante-stops` igualaba el
- * *color* del filete, `.au` y `.shiny`, pero solo `.shiny` tenía la segunda
- * capa de gradiente (la banda blanca semitransparente que se desliza con
- * `@keyframes shinySweep`) — el filete y `.au` eran gradientes **estáticos**.
- * Por eso, a pesar de compartir color, se percibían distintos: uno se ve
- * "vivo" y los otros dos "apagados". El usuario pidió una sola receta de
- * "efecto shiny" para los tres, animación incluida. Se extrae la banda de
- * brillo —antes escrita a mano una sola vez dentro de `.shiny`— a esta
- * variable, para que el filete, `.au` y `.shiny` la compartan igual que ya
- * comparten `--dorado-brillante-stops`. Mismos stops (`20%/50%/80%`, banda
- * del 60% de ancho) y misma opacidad de pico (`0.75`) que tenía `.shiny`;
- * ver el historial completo de esos dos valores más abajo, antes de
- * `.shiny` — no se recalculan acá, solo se centralizan. Desde el ADR 0028
- * la comparten solo `.au` y `.filete-dorado`.
- *
- * **Paso 10 — más saturación, no más luminosidad.** Pedido explícito del
- * usuario: quiere el dorado de base más "fuerte", pero como color (más
- * saturado), no más claro ni más oscuro — ese eje ya se ajustó en los
- * pasos 6-7 de abajo (escalado de L). Método: los tres colores distintos
- * de los stops (extremo, stop 20/80%, centro) se convirtieron a HSL y se
- * subió la S de cada uno +15 puntos porcentuales absolutos, manteniendo H
- * y L intactos:
- *
- *   #6A480E → H 37.8° S 76.7% L 23.5% → S+15 → S 91.7% → #734A05
- *   #D99A26 → H 38.9° S 70.2% L 50.0% → S+15 → S 85.2% → #ECA013
- *   #FFE18B → H 44.5° S 100%  L 77.3% → **ya en el límite del gamut RGB
- *             para esa L** (el canal rojo ya está en 255) — no hay forma
- *             de subir más la S sin bajar la L, así que el centro **no
- *             cambia**. Esto explica por qué el centro se percibe "lavado":
- *             a esa luminosidad, el dorado más intenso que existe en RGB
- *             ya es este.
- *
- * El matiz (H) no se tocó en ninguno de los tres, así que no hay riesgo de
- * que el dorado derive hacia un naranja de advertencia — solo gana cuerpo.
- * Efecto sobre las mediciones: el salto de luminosidad interno
- * (extremo → centro) **baja** de 6.44:1 a 6.05:1 (la versión más saturada
- * del extremo resulta, contraintuitivamente, un poco menos oscura en
- * luminancia relativa WCAG, que no es lineal con la L de HSL). El
- * contraste del centro contra `--color-bg` (1.20:1) y contra
- * `--celeste-50` (1.15:1) **no cambia**, porque el centro es el único stop
- * que no se tocó.
- *
- * **Paso 11 — oscurecer el rango completo, esta vez incluido el centro.**
- * Corrección de rumbo explícita del usuario: el paso 10 fue "más
- * saturación", no "más oscuro" — y esta vez pidió lo segundo, aplicado a
- * los **tres** colores distintos (extremo, stop 20/80% y, a diferencia de
- * los pasos 6-7, también el centro), no solo a los extremos. Método:
- * los tres colores del paso 10 se convirtieron a HSL y se multiplicó su L
- * por 0.85 (−15%), manteniendo H y S intactos:
- *
- *   #734A05 → H 37.6° S 91.7% L 23.5% → L×0.85 → L 20.0% → #623F04
- *   #ECA013 → H 39.0° S 85.1% L 50.0% → L×0.85 → L 42.5% → #C98810
- *   #FFE18B → H 44.5° S 100%  L 77.3% → L×0.85 → L 65.7% → #FFD250
- *
- * H y S se preservan (con la variación de redondeo propia de cuantizar a
- * 8 bits por canal), así que el matiz sigue siendo el mismo dorado, ahora
- * más oscuro en todo el rango, no solo en los bordes. Medido de nuevo, no
- * asumido: el salto de luminosidad interno (extremo → centro) **sube** de
- * 6.05:1 a **6.53:1** — se mantiene estable en el mismo orden, como se
- * esperaba de escalar los tres stops por el mismo factor. El contraste del
- * centro (ahora `#FFD250`, antes `#FFE18B`) contra `--color-bg` **mejora**
- * de 1.20:1 a **1.35:1**, y contra `--celeste-50` mejora de 1.15:1 a
- * **1.29:1** — sigue sin alcanzar AA-large (3:1), pero se acerca, porque
- * por primera vez el centro también se oscurece en vez de quedar fijo.
- */
-:root {
-  --dorado-brillante-stops: #623F04 0%, #C98810 20%, #FFD250 50%, #C98810 80%, #623F04 100%;
-  --brillo-banda: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
-
-  --gradiente-filete: linear-gradient(90deg, var(--dorado-brillante-stops));
-  --gradiente-au: linear-gradient(100deg, var(--dorado-brillante-stops));
-
-  /*
-   * `--gradiente-filete-invertido` — filete decorativo del dorso de la
-   * tarjeta de repaso (panel invertido, fondo --color-celeste-900), a pedido
-   * del usuario (spec de /tarjetas, ticket #91). ESTÁTICO y SIN banda de
-   * brillo: no es `.filete-dorado`, que es el dorado brillante animado del
-   * header y no lo cubre v2 fuera de ahí (regla de uso 8). Degradé claro que
-   * se desvanece a transparente en los dos extremos: centro --color-accent-300
-   * (#F7DE9B, 8.48:1 sobre #0A3D66), punto más claro #FFF3D0 (el mismo centro
-   * de `.au-dark`, 10.14:1 sobre #0A3D66). Los extremos son transparentes,
-   * así que no hay par de contraste que medir en ellos; el elemento es
-   * decorativo (`aria-hidden`, sin texto). Dorado sobre celeste está
-   * autorizado acá por la excepción del dorso / paneles invertidos (v1 §7,
-   * ADR 0015). Uso: `bg-[image:var(--gradiente-filete-invertido)]` con
-   * `h-[2px] w-[70px]`.
-   */
-  --gradiente-filete-invertido: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-accent-300),
-    #fff3d0,
-    var(--color-accent-300),
-    transparent
-  );
-}
-
-/*
- * `.au` — gradiente metálico de texto (dorado institucional). Rol vigente
- * (ADR 0028 §1): ornamento. Viste el logotipo y los numerales que cumplen
- * las dos condiciones del rol; ninguna cifra ni texto que se lee lo usa.
- *
- * Los stops de color fueron recalculados **seis** veces (pasos 1 a 6) y la
- * variable que los expone pasó, después, por **dos** reorganizaciones
- * estructurales sin cambiar valores (pasos 7 y 8: primero unificar `.au` con `.shiny`,
- * después unificar las tres — filete incluido — en una sola fuente):
- *
- * 1. ADR 0015 §3: el punto crítico del centro del handoff v2 original pasó
- *    de #C79331 (2.57:1 sobre `--color-bg`, no pasa AA) a #8B6722 (4.85:1),
- *    con 7 paradas simétricas (0/16/34/50/66/84/100).
- * 2. Pedido explícito del usuario, con el antecedente del ADR 0015 ya
- *    conocido y aceptado: reemplazar la base del gradiente por
- *    **exactamente los mismos 5 stops** del filete dorado de 3px que ya
- *    existe bajo la cinta tricolor del header (`--gradiente-filete`,
- *    definido arriba en este mismo archivo), con centro `#FFF3D0` —
- *    1.04:1 sobre `--color-bg`, muy por debajo incluso de AA-large. El
- *    usuario reportó que se veía "plano" (poco contraste contra el fondo,
- *    casi invisible).
- * 3. Pedido explícito del usuario, "un poco más oscuro" que el paso 2: se
- *    mantuvo la estructura de 5 paradas (0/20/50/80/100) y el ángulo
- *    `100deg`, y se subió el centro de `#FFF3D0` a `#D4A94A` — un punto
- *    intermedio entre ese extremo casi blanco y el `#8B6722` del ADR 0015.
- *    2.05:1 sobre `--color-bg` (mejora sobre el 1.04:1 del paso 2), pero el
- *    usuario **volvió a reportar "plano"** — esta vez no por falta de
- *    contraste contra el fondo, sino por falta de **rango de luminosidad
- *    interno del propio degradado**: de extremo oscuro (`#8A5E12`) a
- *    centro, el salto de luminancia relativa bajó de 5.14:1 (paso 2, con
- *    `#FFF3D0`) a solo 2.59:1 (con `#D4A94A`), y a esa escala de texto un
- *    salto de brillo tan chico no se percibe como brillo — se percibe
- *    chato, sin el efecto de "metal iluminado" que sí tiene el filete.
- * 4. Pedido explícito del usuario en la conversación siguiente: "vistoso y
- *    brilloso, como la línea dorada debajo de la bandera" — el objetivo
- *    pasó a ser maximizar el salto de luminosidad interno del degradado
- *    (de oscuro a casi blanco), no el contraste contra el fondo, que ya
- *    era deuda aceptada de todos modos. Se repuso el centro `#FFF3D0` del
- *    paso 2, con la estructura de 5 paradas (0/20/50/80/100) y el ángulo
- *    `100deg` sin cambios. Salto de luminosidad interno: 5.14:1 (de
- *    `#8A5E12` a `#FFF3D0`). Contraste contra `--color-bg`: 1.04:1.
- * 5. **Vigente**, pedido explícito del usuario en esta misma conversación:
- *    "un poco más oscuro en general", con la instrucción explícita de que
- *    los 5 stops bajen de luminosidad **de forma proporcional** en vez de
- *    tocar solo el centro (que fue exactamente el error del paso 3). Método:
- *    los tres colores distintos del paso 4 (`#8A5E12`, `#E0AC4C`, `#FFF3D0`)
- *    se convirtieron a HSL, se multiplicó la luminosidad (L) de cada uno por
- *    **0.85** (−15%) manteniendo matiz (H) y saturación (S) sin cambios, y
- *    se volvió a convertir a RGB. Resultado:
- *
- *      `#8A5E12` (H 38.0° S 76.9% L 30.6%) → L 26.0% → **`#75500F`**
- *      `#E0AC4C` (H 38.9° S 70.5% L 58.8%) → L 50.0% → **`#D99A26`**
- *      `#FFF3D0` (H 44.7° S 100%  L 90.8%) → L 77.2% → **`#FFE18B`**
- *
- *    (`#D99A26` coincide, sin buscarlo, con el token ya existente
- *    `--color-accent-600` — es la misma familia de dorado, escalada.)
- *    Con esto el centro deja de ser casi blanco y pasa a un dorado más
- *    saturado, lo que sube el contraste contra el fondo (1.20:1, ver abajo)
- *    **sin** aplanar el salto interno: extremo `#75500F` → centro `#FFE18B`
- *    da **5.64:1** de salto de luminosidad interno — igual o mejor que el
- *    5.14:1 del paso 4, porque escalar los tres puntos por el mismo factor
- *    preserva su proporción relativa. Contraste del centro vigente contra
- *    `--color-bg`/`--color-crema` (`#FBF7F0`): **1.20:1** — sigue sin pasar
- *    AA-large (3:1), sigue siendo deuda aceptada (regla 16 de
- *    `identidad-argentum`), pero mejora sobre el 1.04:1 anterior. Contra
- *    `--celeste-50` (`#EAF4FE`): **1.15:1**. Los pasos 2 a 4 quedan
- *    superados — ver la nota completa en `identidad-argentum`, secciones 1,
- *    2 (regla 16) y 3.
- *
- *    En este punto de la historia `--gradiente-filete` todavía no cambiaba:
- *    seguía con sus stops originales (`#8A5E12`/`#E0AC4C`/`#FFF3D0`), como
- *    variable separada. Eso se revirtió en el paso 8, más abajo.
- * 6. **Vigente**, pedido explícito del usuario en esta misma conversación:
- *    "oscurecer un poco más los dos extremos", con instrucción explícita de
- *    **no** tocar el centro (`#FFE18B`) ni el stop intermedio (`#D99A26`)
- *    fijados en el paso 5 — solo los dos extremos (`0%`/`100%`). Método:
- *    mismo criterio que el paso 5 (escalar L en HSL manteniendo H y S), pero
- *    aplicado solo al extremo, con un factor más suave: `#75500F`
- *    (H 38.0° S 76.9% L 26.0%) → **L × 0.90** → L 23.4% → **`#6A480E`**.
- *
- *    Como el paso 5 ya había verificado que `#75500F` reproduce exactamente
- *    esa terna HSL, escalar de nuevo por 0.90 es un segundo paso del mismo
- *    método, no uno nuevo — el centro y el stop intermedio no se recalculan
- *    porque no se tocan.
- *
- *    Efecto sobre el salto de luminosidad interno (extremo → centro,
- *    fórmula WCAG de luminancia relativa): **sube** de 5.64:1 (paso 5) a
- *    **6.44:1** — subir, no bajar, porque oscurecer el extremo sin tocar el
- *    centro agranda la distancia entre los dos, es la dirección esperada.
- *    Verificación de que no se cruzó a "casi negro" ni a un matiz marrón: el
- *    extremo sigue en el mismo H/S que toda la familia (`H 38° S 76.9%`,
- *    idéntico a `#8A5E12`/`#75500F`), con `L 23.4%` — oscuro, pero muy por
- *    encima de negro (`L 0%`) y de un marrón sin saturación (que requeriría
- *    bajar `S`, no solo `L`); a ese nivel de luminosidad y con la saturación
- *    intacta, `#6A480E` sigue leyéndose como un bronce/dorado oscuro, no
- *    como negro ni como marrón apagado.
- *
- *    Contraste del centro (sin cambios, `#FFE18B`) contra `--color-bg`/
- *    `--color-crema` (`#FBF7F0`): **1.20:1**, sin cambios respecto al paso
- *    5 — el extremo no participa de ese par. Contra `--celeste-50`
- *    (`#EAF4FE`): **1.15:1**, también sin cambios. Ambos siguen siendo la
- *    misma deuda aceptada de la regla 16 de `identidad-argentum`, no una
- *    deuda nueva ni distinta.
- *
- *    En este punto de la historia `--gradiente-filete` todavía mantenía su
- *    extremo original `#8A5E12` (más claro que el `#6A480E` fijado acá),
- *    por instrucción explícita del usuario en esa tarea. Eso también se
- *    revirtió en el paso 8.
- *
- * 7. Unificación de la duplicación real entre `.au` y `.shiny`: las dos
- *    reglas repetían el mismo `linear-gradient(100deg, ...)` de 5 stops
- *    escrito a mano, dos veces, palabra por palabra. Se extrajo a
- *    `--gradiente-au` (definida arriba, junto a `--gradiente-filete`), y las
- *    dos reglas pasaron a consumirla con `var(...)`. En este paso,
- *    `--gradiente-filete` **todavía no** compartía stops con `--gradiente-au`
- *    — tenían ángulo distinto (`90deg` contra `100deg`) y paleta distinta
- *    (`#8A5E12`/`#E0AC4C`/`#FFF3D0` contra `#6A480E`/`#D99A26`/`#FFE18B`), y
- *    en ese momento el usuario había pedido explícitamente **no** mover el
- *    extremo del filete para hacerlas converger. Esa fue una decisión
- *    correcta para esa tarea, no un principio permanente.
- *
- * 8. **Unificación completa**, pedido explícito del usuario en la
- *    conversación siguiente: las tres cosas —filete, `.au` y `.shiny`—
- *    pasan a compartir la misma lista de stops de color, expuesta como
- *    `--dorado-brillante-stops` (una custom property que contiene **solo**
- *    los stops, sin la palabra `linear-gradient()` ni el ángulo — válida en
- *    CSS, y es justamente la técnica que el paso 7 había descartado por no
- *    hacer falta todavía). `--gradiente-filete` arma
- *    `linear-gradient(90deg, var(--dorado-brillante-stops))` y
- *    `--gradiente-au` arma `linear-gradient(100deg,
- *    var(--dorado-brillante-stops))`: mismos colores, cada uno con su
- *    propio ángulo. Los valores que se conservan son los de `--gradiente-au`
- *    (los vigentes del paso 6, más oscuros), no los del filete viejo del
- *    paso 6 hacia atrás — el filete pasa a verse un poco más oscuro en los
- *    bordes que antes, que es exactamente lo que el usuario pidió y lo que
- *    en el paso 6 no le había tocado llegar por decisión explícita de esa
- *    tarea. La nota "por qué no se unifica con el filete" que estuvo acá
- *    entre el paso 7 y este queda **superada**: ese "no" era válido para esa
- *    tarea puntual (valores distintos, instrucción explícita de no mover el
- *    filete), no una prohibición permanente, y el usuario la revirtió al
- *    pedir la unificación completa.
- *
- * `color` es el fallback sólido para un navegador que no soporte
- * `background-clip: text` (ahí el gradiente ni se recorta ni se aplica, y
- * el texto se ve con este color plano). `-webkit-text-fill-color:
- * transparent` es lo que efectivamente revela el gradiente recortado en los
- * navegadores que sí lo soportan — sin esta línea (que el documento de
- * marca no incluye en su fragmento de CSS) el `color` sólido pintaría por
- * encima del recorte y el gradiente nunca se vería. Es un requisito de
- * mecánica CSS, no un valor de marca: no cambia ningún color de los citados
- * arriba.
- *
- * **Paso 9 — unificación de la animación, no solo del color.** El usuario
- * notó que el filete y `.au` no se veían "iguales" a `.shiny` a pesar de
- * compartir ya `--dorado-brillante-stops`: la razón real era que solo
- * `.shiny` tenía la segunda capa de gradiente en movimiento
- * (`@keyframes shinySweep`); el filete y `.au` eran gradientes estáticos.
- * En ese paso `.au` y `.shiny` quedaron idénticas y se agruparon en un
- * único selector compuesto, y `.filete-dorado` (ver más abajo) pasó a ser
- * el tercer consumidor de la misma receta, sobre un fondo (`background`, no
- * `background-clip: text`): el filete de 3px del header es un `<div>`
- * decorativo, no texto (confirmado contra `header.tsx`), así que no lleva
- * el recorte a texto ni el color de fallback, que no tienen sentido ahí.
- *
- * **Paso 12 — ADR 0028: ornamento de una sola pasada.** `.shiny` se
- * retiró: su único consumidor, las cifras del hero, es texto que se lee y
- * pasó a `--color-accent-700` sólido, sin banda. El selector vuelve a ser
- * solo `.au`. La animación dejó de ser infinita: corre una sola pasada (ver
- * `@keyframes shinySweep`, más abajo). `.au` y `.filete-dorado` comparten
- * ese keyframe y el mismo bloque de `prefers-reduced-motion`, así que
- * quedan sincronizados por construcción: no hay dos copias del keyframe
- * para que se desincronicen.
- */
-.au {
-  background-image: var(--gradiente-au), var(--brillo-banda);
-  background-size: 100% 100%, 200% 100%;
-  background-position: 0 0, -100% 0;
-  background-repeat: no-repeat, no-repeat;
-  background-blend-mode: normal, overlay;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: var(--color-accent-700); /* fallback sólido si background-clip no aplica */
-  -webkit-text-fill-color: transparent;
-  animation: shinySweep 3.4s ease-in-out 1;
-}
-
-/*
- * `.filete-dorado` — el filete de 3px bajo la cinta tricolor del header
- * (`header.tsx`) y el divisor del hero (`hero.tsx`), con la misma receta
- * que `.au`: el gradiente base más la capa de la banda, animada en una sola
- * pasada (ADR 0028 §1, rol 3: son los dos únicos filetes con el dorado
- * brillante; uno nuevo no se justifica con ese ADR). Reemplaza el `style={{
- * background: "var(--gradiente-filete)" }}` que tenía el `<div>` en
- * `header.tsx` por esta clase: la variable `--gradiente-filete` (base
- * estática, `90deg`) se conserva sin cambios para quien la necesite sola,
- * pero el consumo real del header pasa a esta clase, que le suma la banda
- * de brillo y la animación. Es un fondo, no texto: **sin**
- * `background-clip: text` ni el color de fallback que sí lleva `.au` —
- * esa mecánica es exclusiva de texto recortado.
- */
-.filete-dorado {
-  background-image: var(--gradiente-filete), var(--brillo-banda);
-  background-size: 100% 100%, 200% 100%;
-  background-position: 0 0, -100% 0;
-  background-repeat: no-repeat, no-repeat;
-  background-blend-mode: normal, overlay;
-  animation: shinySweep 3.4s ease-in-out 1;
-}
-
-/*
- * Ancho de la banda (stops de transparencia) y opacidad de pico: los de
- * `--brillo-banda` en `:root`, más arriba (stops 20%/50%/80%, opacidad de
- * pico 0.75, remedición de contraste pendiente contra la base vigente).
- *
- * Recorrido. `background-size: 200% 100%` en la capa de la banda (segundo
- * valor de cada lista) le da recorrido: con una imagen del doble de ancho
- * que el elemento, `background-position-x: p` la corre `-ancho × p`. En
- * `160%` la banda queda entera fuera del elemento, a la izquierda: su borde
- * transparente del 80% cae en el borde izquierdo. En `-100%` queda entera
- * fuera, a la derecha. El keyframe va de `160%` a `-100%`, así que la
- * pasada cruza de izquierda a derecha, y arranca y termina sin la banda en
- * cuadro (ADR 0028 §4, condición 5).
- *
- * El valor base de la banda, en `.au` y en `.filete-dorado`, también es
- * `-100%`: el mismo del último cuadro. Como `animation-fill-mode` queda en
- * `none`, al terminar la pasada el elemento vuelve a su valor base, que
- * coincide con el último cuadro, y queda en su gradiente estático sin
- * salto.
- *
- * La capa de la banda se mezcla con `background-blend-mode: overlay` (el
- * segundo valor de la lista; la capa del gradiente va en `normal`). La
- * receta es la misma para texto (`.au`) y para fondo (`.filete-dorado`):
- * no depende del recorte a texto.
- *
- * Una sola pasada (ADR 0028 §4, regla 9 de `identidad-argentum`):
- * `animation-iteration-count: 1`, 3.4 s sin retardo, por debajo de los
- * cinco segundos de WCAG 2.2.2. Los consumidores arrancan juntos, al
- * pintarse, y nada reinicia la pasada por script ni por temporizador. Un
- * consumidor que se vuelve a montar (el numeral de esquina de `/tarjetas`,
- * al pasar de tarjeta) repite su pasada por una interacción: eso es WCAG
- * 2.3.3 y lo cubre el bloque de abajo. Que el brillo se repita (al pasar el
- * cursor, cada cierto tiempo) se decide en un ADR nuevo.
- *
- * Con `prefers-reduced-motion: reduce`, `animation: none` y la banda
- * inmovilizada en `-100%`, fuera de cuadro a la derecha, en los dos
- * consumidores: se pierde el movimiento pero no el gradiente dorado de
- * base, que sigue pintando. No se saca la segunda capa, solo se la
- * inmoviliza fuera de cuadro.
- */
-@keyframes shinySweep {
-  0% {
-    background-position: 0 0, 160% 0;
-  }
-  100% {
-    background-position: 0 0, -100% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .au,
-  .filete-dorado {
-    animation: none;
-    background-position: 0 0, -100% 0;
-  }
-}
-
-/*
- * `.au-dark` — gradiente metálico de texto **para panel invertido** (fondo
- * `--color-celeste-900`). Primera implementación: la clase estaba
- * especificada en `sistema-de-diseno-v2.md` §143-155 y adoptada por el
- * ADR 0015, pero nunca había bajado a esta hoja de estilos porque ninguna
- * pantalla la consumía. Su primer consumidor real es la cifra de 96px de
- * la pantalla de resultado del quiz (ticket #106).
- *
- * Los stops son **los originales de v2, sin recalcular**, y eso es
- * deliberado: a diferencia de `.au` —cuya base pasó por doce
- * iteraciones a pedido explícito del usuario, todas sobre fondo claro—,
- * este gradiente vive sobre `--color-celeste-900` y ahí el problema de
- * contraste se invierte: el dorado claro es el que pasa. El extremo
- * `#E8BE63` da **6.40:1** contra `#0A3D66` (ADR 0015), así que todo el
- * rango de stops —que solo se aclara desde ahí hacia el centro `#FFF3D0`—
- * pasa AA con margen. No se toca ninguno de los siete valores.
- *
- * **Sin banda de brillo ni animación**, a diferencia de las dos clases de
- * arriba. v2 la describe como un gradiente estático, y la regla de uso 8
- * de `identidad-argentum` prohíbe extender el efecto ornamental de v2 a un
- * componente que v2 no cubre explícitamente. No consume `--brillo-banda`,
- * no entra al selector de `@keyframes shinySweep` y no necesita bloque de
- * `prefers-reduced-motion`: no se mueve.
- *
- * El fallback sólido **no puede ser `--color-accent-700`**, que es el que
- * usa `.au`: sobre `--color-celeste-900` da 2.29:1 y no llega ni
- * al piso no-texto de 3:1. Va `--color-accent-300` (`#F7DE9B`), **8.48:1
- * sobre `#0A3D66`** (medido por el `brand-specialist` para el ticket #106,
- * es el mismo token del badge de liga de esa pantalla): un navegador sin
- * `background-clip: text` ve un dorado claro sólido que pasa AA, y queda
- * consistente con el resto del panel invertido. El
- * `-webkit-text-fill-color: transparent` cumple acá la misma función de
- * mecánica CSS que en `.au` — sin él el color sólido pintaría por encima
- * del recorte y el gradiente nunca se vería.
- */
-.au-dark {
-  background-image: linear-gradient(
-    100deg,
-    #e8be63 0%,
-    #f2d488 18%,
-    #f7de9b 36%,
-    #fff3d0 50%,
-    #f7de9b 64%,
-    #f2d488 82%,
-    #e8be63 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: var(--color-accent-300); /* fallback sólido, 8.48:1 sobre --color-celeste-900 */
-  -webkit-text-fill-color: transparent;
 }

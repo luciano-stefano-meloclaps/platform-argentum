@@ -1,6 +1,8 @@
 # 0028 — El dorado brillante es ornamento, su brillo dura una sola pasada, y las cifras se leen en un dorado AA
 
-- **Estado:** Aceptado — **supersede parcialmente** al
+- **Estado:** **Superseded by 0032**
+  ([ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)).
+  Mientras rigió, **supersedía parcialmente** al
   [ADR 0015](0015-identidad-visual-argentum-v2.md) en dos puntos:
   - la fila «Gradiente `.au`, stop 50%» de la tabla de correcciones de su §3;
   - el alcance y la duración del brillo animado. Según

@@ -1,6 +1,8 @@
 # 0008 — Identidad visual Argentum
 
-- **Estado:** Aceptado — supersedido parcialmente por el
+- **Estado:** **Superseded by 0032**
+  ([ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)).
+  Antes había sido supersedido parcialmente por el
   [ADR 0015](0015-identidad-visual-argentum-v2.md) (concepto, logotipo,
   paleta de celeste/dorado/error y tipografía) y por el
   [ADR 0012](0012-audiencia-adulta-y-registro-epico.md) (la justificación de

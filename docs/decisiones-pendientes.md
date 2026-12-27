@@ -84,6 +84,10 @@ persiste nada de progreso.** Las **tarjetas** de la rebanada 3 se diseñan sin
 guardar resultados. Si aparece la tentación de guardar "algo mínimo" antes de
 tiempo, es señal de que el disparador ya se cumplió y toca escribir el ADR.
 
+**Nota del ADR 0031.** El progreso quedó fuera del MVP, así que el disparador no
+se cumple antes de cerrarlo. La regla interina pasa a ser también alcance: el
+MVP no persiste nada, ni de las tarjetas ni del quiz.
+
 **Nota del ADR 0019.** La forma de la cuenta quedó fijada: un usuario de
 Better Auth, con email y contraseña o Google, y su sesión. Eso resuelve una de
 las dos incógnitas; la otra —qué pasa con el progreso del visitante, y si se
@@ -156,43 +160,41 @@ prosa:
 
 ---
 
-## 4. El contrato del módulo `aprendizaje`
+## 4. El contrato del módulo `aprendizaje` — resuelta
 
-**Qué está pendiente.** ¿Cuál es la interfaz del módulo `aprendizaje` (ADR
-0002): qué funciones expone, con qué firmas, y qué le devuelve a la capa web
-para una **tarjeta** de repaso y para una pregunta de **quiz**?
+**Las tarjetas, el 2026-12-27 con #267; el quiz, el mismo día con #268.** El
+contrato es el encabezado de `src/aprendizaje/aprendizaje.ts`. Lo diseñó el
+`backend-specialist` y no lleva ADR: son dos funciones sin nada persistido,
+baratas de revertir, que aplican los ADR 0016, 0026, 0031 y 0034.
 
-**Por qué no se decide hoy.** Porque el módulo no existe, y la información que
-haría falta para diseñarlo tampoco: no está decidido cómo se arma un mazo, si el
-quiz se genera desde las entidades o se cura a mano, ni qué se guarda de una
-respuesta —esto último bloqueado por la entrada §2 de este mismo archivo—.
+- **`obtenerMazo()`** devuelve el único **mazo**, ya mezclado.
+- **`obtenerQuiz()`** devuelve `{ preguntas, preguntasPorPartida }`: todas las
+  preguntas que da el catálogo, siempre las mismas y en el mismo orden, y el
+  máximo de una **partida** (diez).
 
-Esta entrada es también el destino de las preguntas de la nota #92 (cómo se arma
-el mazo de repaso, dónde se registra la respuesta, qué contrato cruza la
-costura), que se cerró como duplicada de esta y de la §2
-(`decisiones-menores.md` §3).
+Del encuadre del `super-architect` se aceptó todo: los tres campos, los
+**distractores** del mismo tipo, sin pista ni explicación, la lectura por
+`listarPorTipo`, y la corrección en el navegador. Lo que se precisó al diseñar:
 
-Hay además un motivo específico para escribir esta entrada, y es el que la hace
-necesaria: **tres archivos de la capa web ya declaran anticipar esa firma**.
-`src/app/tarjetas/tarjetas-repaso.datos.ts`,
-`src/app/quiz/quiz-pregunta.datos.ts` y
-`src/app/quiz/resultado/resultado-quiz.datos.ts` (este último, también para
-`progreso`) dicen en su encabezado que su función mock anticipa la firma de la
-consulta real que algún día va a vivir en el módulo. Nadie aprobó esa firma: el módulo no tiene dueño
-asignado todavía y el `backend-specialist` no la revisó. Es exactamente la
-decisión que se toma sola por acumulación —la fija el primero que escribe
-código que la roza— que este archivo existe para evitar.
+- **La partida la sortea la pantalla, en el navegador.** El módulo no corta a
+  diez: la página se prerenderiza, y un corte fijo dejaría siempre afuera las
+  mismas preguntas.
+- **Nadie a quien el resumen nombra es distractor de ese resumen.** El de Güemes
+  nombra a San Martín, así que con cuatro fichas esa pregunta no se genera.
+- **La correcta viaja como texto**, no como posición: la pantalla puede volver a
+  mezclar las opciones.
 
-**Disparador.** El arranque de la rebanada de **aprendizaje**. El contrato se
-diseña ahí, con el `backend-specialist`, y si merece un ADR se escribe **antes**
-de la primera función del módulo, no durante.
+**Limitación conocida: una pregunta puede responder a otra.** El resumen de San
+Martín dice que murió en 1850, y otra pregunta es el año de su muerte. Pasa lo
+mismo con el de Güemes, cuando haya fichas para generar su pregunta de resumen.
+El módulo no lo evita: las dos pueden salir en la misma partida.
 
-**Regla interina.** **Los mocks no son contrato.** Cuando llegue el módulo se
-diseña desde cero, mirando el problema y no los archivos de la capa web; si
-la firma que sale es distinta, la que se cambia es la de las pantallas. Mientras
-tanto, ningún archivo nuevo puede citar a `obtenerMazoDeRepaso` ni a
-`obtenerQuizMock` como si fueran la interfaz del módulo, y un `*.datos.ts` nuevo
-que anticipe una firma tiene que decir en su encabezado que es simulada.
+**La regla que sigue vigente: los mocks no son contrato.** La firma la define el
+módulo; si la de una pantalla es distinta, cambia la de la pantalla. Un
+`*.datos.ts` nuevo que anticipe una firma dice en su encabezado que es simulada.
+Vale hoy para `progreso`, que todavía no existe.
+
+La entrada queda como marcador, para no renumerar las demás.
 
 ---
 
@@ -228,10 +230,11 @@ En cualquiera de los tres casos, el ADR que reabra la pregunta se escribe
 se agregue solo al módulo afectado, no a los cinco por igual.
 
 **Regla interina.** `catalogo.ts` sigue con Drizzle directo (ver ADR 0018). Un
-módulo nuevo (`moderacion`, `aprendizaje`, `progreso`) que se diseñe mientras
-esta entrada siga abierta hace lo mismo: importa `db` directo, sin anticipar
-una interfaz de persistencia por si acaso. `identidad` ya lo hace así, a través
-del adaptador de Drizzle de Better Auth (ADR 0019).
+módulo nuevo (`moderacion`, `progreso`) que se diseñe mientras esta entrada siga
+abierta hace lo mismo: importa `db` directo, sin anticipar una interfaz de
+persistencia por si acaso. `identidad` ya lo hace así, a través del adaptador de
+Drizzle de Better Auth (ADR 0019). `aprendizaje` no entra en la cuenta: no
+consulta la base, le pide las entidades a `catalogo`.
 
 ## 6. Proveedor de envío de correo, para verificar email y recuperar contraseña
 
@@ -279,8 +282,9 @@ distinta:
 
 - **Por módulo** (un agente por `catalogo`, `moderacion`, `aprendizaje`,
   `progreso`, `identidad`): hoy `catalogo` es el único módulo con una rebanada
-  entregada, `identidad` está implementado (ADR 0019) y los otros tres todavía
-  no existen en código; `moderacion` es fase posterior. Los módulos están acoplados por el mismo descriptor (ADR 0001):
+  entregada, `identidad` está implementado (ADR 0019), `aprendizaje` recién
+  empieza (#267) y los otros dos todavía no existen en código; `moderacion` es
+  fase posterior. Los módulos están acoplados por el mismo descriptor (ADR 0001):
   `aprendizaje` lee entidades de `catalogo` para sus distractores, y
   `moderacion` va a escribir entidades que `catalogo` lee. La mayoría de las
   rebanadas tempranas cruzan más de un módulo, así que partir convierte un
@@ -348,7 +352,7 @@ límites. Si pretende cambiar alguno, lo tiene que justificar ahí mismo.
 **Regla interina.** Cada especialista escribe las pruebas de su área, y el
 `delivery-specialist` lista en su informe de cierre cada criterio de aceptación
 del ticket: los verificados, con el comando o la prueba que los cubre, y los
-que quedan «a verificar por el usuario». A esto se suman tres límites que
+que quedan «a ver por el CTO». A esto se suman tres límites que
 también van a regir para el agente cuando llegue:
 
 1. **Sin dobles de la base.** Las pruebas de los módulos corren contra
@@ -372,18 +376,16 @@ descriptores (`T extends Tipo`), de modo que `listarPorTipo("proser")` no
 compile, o conserva la forma con `tipo: string` que devuelve `[]` sin consultar
 la base?
 
-**Por qué no se decide hoy.** La forma con `string` existe por una razón
-concreta: la portada enumera seis salas (`SALA_TIPOS`) y solo `procer` tiene
-descriptor; la capa web no puede importar el registro para saber cuáles existen
-(ADR 0016). Estrecharlo hoy rompería la portada o forzaría una abstracción
-nueva solo para ella. Lo que sí está decidido es la relación: una sala nombra un
-tipo previsto, y el tipo existe cuando tiene descriptor (`CONTEXT.md`, **Sala**).
-La forma estrecha es el estado final deseado; el costo de la ancha es que un
-error de tipeo en un literal compila y devuelve `[]` en silencio.
+**Por qué no se hace hoy.** La forma con `string` existe porque la portada
+todavía enumera seis tipos (`SALA_TIPOS`) y solo `procer` tiene descriptor.
+Estrecharla ahora rompería la portada. La forma estrecha es el estado final
+deseado; el costo de la ancha es que un error de tipeo en un literal compila y
+devuelve `[]` en silencio.
 
-**Disparador.** Cada una de las seis salas tiene su descriptor, o la portada
-deja de enumerar tipos sin descriptor. Con cualquiera de los dos, el segundo
-overload ya no tiene quién lo use.
+**Disparador.** La portada deja de enumerar tipos sin descriptor. **Ya tiene
+ticket:** los capítulos se derivan de los tipos que existen
+([ADR 0034](adr/0034-los-capitulos-se-derivan-del-tipo.md)), así que se cumple
+cuando la portada migra (#265).
 
 **Regla interina.** Se mantiene el segundo overload, documentado en
 `catalogo.ts`. Ningún código nuevo lo usa fuera de la portada. Al dispararse:
@@ -441,3 +443,49 @@ segundos, con todos sus consumidores arrancando a la vez, sin reinicio
 automático y con `prefers-reduced-motion` intacto. Las condiciones completas
 están en el §4 de ese ADR. La entrada queda solo como marcador, para no
 renumerar.
+
+---
+
+## 13. «Naturaleza» o «Paisajes» como nombre de la sala — resuelta
+
+**Quedó sin objeto con el
+[ADR 0034](adr/0034-los-capitulos-se-derivan-del-tipo.md).** Las salas ya no
+existen: el capítulo se llama **Geografía**. La entrada queda solo como marcador,
+para no renumerar.
+
+---
+
+## 14. Qué tipos abren los otros cuatro capítulos
+
+**Qué está pendiente.** Historia, Geografía, Arquitectura y Cultura no tienen
+fichas (ADR 0034). ¿Qué **tipos** los van a llenar, y con qué campos? Los cinco
+que enumeraba la portada (monumento, naturaleza, comida, fecha patria y animal)
+eran nombres previstos: ninguno tiene descriptor, y dejan de ser una lista.
+
+**Por qué no se decide hoy.** El MVP tiene un solo tipo, `procer` (ADR 0031). Los
+campos de un tipo salen de escribir su primera ficha, y qué fichas entran lo
+decide el CTO.
+
+**Disparador.** El CTO pide la primera ficha de un capítulo que no es Próceres.
+
+**Regla interina.** No se escribe ningún descriptor por adelantado ni se agrega el
+capítulo a los **datos**. Un capítulo sin fichas se muestra como dice el ADR 0034.
+
+---
+
+## 15. La forma y la letra de los botones
+
+**Qué está pendiente.** El CTO armó una hoja con diez formas de botón y tres
+letras. ¿Se queda la de hoy, o elige otra?
+
+**Por qué no se decide hoy.** Es gusto, y eso es siempre suyo
+(`docs/agents/ciclo-de-trabajo.md`). En la hoja, dos formas llevan la nota «El que
+te gustó», «Chaflán» y «Libro», pero ninguna pasó a la Biblia.
+
+**Disparador.** El CTO elige una, o publica una Biblia con otro botón.
+
+**Regla interina.** Rige el botón de la Biblia vigente (ADR 0035): una línea de
+1px, esquina de 4px y letra Montserrat en mayúsculas. No es el que tenía el sitio
+al abrir #301, que llevaba un segundo filete adentro. Todos los botones salen de
+`src/app/_componentes/botones.ts`, así que cambiarlos después toca un solo
+archivo, más el «Ver más» de la lámina.

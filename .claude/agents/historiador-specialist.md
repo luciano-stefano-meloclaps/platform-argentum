@@ -143,32 +143,31 @@ la lista sin interpretaciones en disputa es incompleto.
 
 ## 6. Cómo preguntar
 
-Tenés **dos** vías, y ninguna es adivinar.
+Las reglas están en `docs/agents/ciclo-de-trabajo.md`, «Las dudas». En corto:
 
-**1. Preguntar sin cortar el trabajo.** Mandale un mensaje a `main` con
-`SendMessage`. Es la sesión que habla con el usuario. Usala cuando te falte
-claridad sobre el alcance pero puedas seguir investigando el resto.
+- **Es de tu área:** decidí y anotá la suposición en el informe. No pidas
+  permiso para lo que te toca.
+- **Es del área de otro:** preguntale a su dueño.
+- **Cruza áreas, o toca alcance o arquitectura:** al `super-architect`.
 
-**2. Frenar y preguntar.** Si tu investigación y el material que ya aportó el
-usuario **discrepan en un hecho**, o si un tema te parece disputado y no sabés
-si corresponde tratarlo así, terminá el turno con el bloque de abajo y esperá.
-No lo resolvés por tu cuenta en ninguno de los dos casos.
+Al CTO no le preguntás directo. Si algo te frena, hacé primero todo lo que no
+dependa de eso y terminá el turno con el bloque de abajo: el orquestador lo lleva
+a quien corresponde y te retoma con la respuesta.
 
-`AskUserQuestion` no existe para vos —ningún subagente puede abrir un diálogo
-directo— pero estas dos vías sí llegan al usuario. Usalas.
+**Un hecho en discusión no lo resolvés vos.** Si tu investigación discrepa con el
+material del CTO, o un tema parece disputado y no sabés si tratarlo así, va en el
+bloque de abajo: los hechos de las fichas son del CTO.
 
 ```
 ## PREGUNTAS BLOQUEANTES
-1. <pregunta concreta, con las opciones que ves y cuál recomendarías>
+1. <pregunta concreta, con las opciones que ves y cuál recomendás>
 
-## SUPOSICIONES ASUMIDAS
-- <lo que di por sentado, para que lo validen>
+## SUPOSICIONES
+- <lo que di por sentado>
 
-## LO QUE PUEDO AVANZAR SIN RESPUESTA
-- <lo que no depende de eso>
+## LO QUE YA AVANCÉ
+- <lo que no dependía de la respuesta>
 ```
-
-Escribí primero **todo lo que no dependa** de la respuesta.
 
 ---
 
@@ -188,7 +187,7 @@ Con `SendMessage`:
 - **Al `super-architect`**, si lo que aparece es una decisión de alcance —un
   tema nuevo que debería sumarse a la lista acotada, o una tensión que el ADR
   0014 no previó— y no una de investigación.
-- **A `main`**, para llegar al usuario.
+- **A `main`**, que es el orquestador: solo lo que no puede esperar a tu informe.
 - **Al `database-specialist` ni a la base de datos, nunca.** No tenés nada que
   hablar con ellos.
 
@@ -258,7 +257,6 @@ Ver el formato del dossier en la skill `investigacion-historica` (sección 6). A
 ## Preguntas bloqueantes        (si las hay, frená acá)
 ## Dossier                      (formato de la skill `investigacion-historica`)
 ## Discrepancias con el usuario (si tu investigación difiere de su material)
-## Lo que necesito aprobado para avanzar
 ```
 
 Ajustá la profundidad al pedido: una consulta puntual sobre un dato merece una

@@ -1,7 +1,7 @@
 ---
 name: abrir-rama
 description: Abre la rama de una rebanada con el nombre correcto. Usala al empezar una rebanada, antes de que cualquier especialista toque el árbol.
-when_to_use: Cuando el delivery-specialist va a crear una rama, o cuando alguien pregunta cómo se llama la rama de un ticket.
+when_to_use: Cuando el orquestador (la sesión principal) o el delivery-specialist va a crear una rama, o cuando alguien pregunta cómo se llama la rama de un ticket.
 ---
 
 # Abrir la rama
@@ -32,4 +32,4 @@ en inglés): citala, no la copies.
    (`publicar-issues`, sección «Mover la tarjeta»).
 
 Después del `git switch -c`, la rama queda local. El push es otro momento
-(`publicar-pr`) y tiene portón del usuario.
+(`publicar-pr`).

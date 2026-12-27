@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { iniciarSesion, type Resultado } from "../../identidad/identidad.ts";
+import { iniciarSesion } from "../../identidad/identidad.ts";
+import { conLoEscrito, type EstadoDeAcceso } from "../_componentes/estado-de-acceso.ts";
 
 /**
  * Server Action del formulario de login (ticket #114, ADR 0019 Regla 5):
@@ -12,7 +13,10 @@ import { iniciarSesion, type Resultado } from "../../identidad/identidad.ts";
  * Better Auth al español (ADR 0019, Regla 4). Ningún mensaje se reescribe ni
  * se duplica acá.
  *
- * Firma de `useActionState`: `(estadoPrevio, formData) => Promise<Resultado>`.
+ * Con un error devuelve también lo escrito, menos la contraseña
+ * (`_componentes/estado-de-acceso.ts`).
+ *
+ * Firma de `useActionState`: `(estadoPrevio, formData) => Promise<EstadoDeAcceso>`.
  * `estadoPrevio` no se usa, mismo motivo que en `registrarse/acciones.ts`.
  *
  * Al `ok: true`, `iniciarSesion` ya dejó la cookie de sesión puesta (el
@@ -21,7 +25,10 @@ import { iniciarSesion, type Resultado } from "../../identidad/identidad.ts";
  * no hay hoy una pantalla de destino más específica construida.
  * `redirect()` va fuera de cualquier `try`.
  */
-export async function iniciarSesionConFormulario(_estadoPrevio: Resultado, formData: FormData): Promise<Resultado> {
+export async function iniciarSesionConFormulario(
+  _estadoPrevio: EstadoDeAcceso,
+  formData: FormData,
+): Promise<EstadoDeAcceso> {
   const resultado = await iniciarSesion({
     email: String(formData.get("email") ?? ""),
     contrasena: String(formData.get("contrasena") ?? ""),
@@ -29,5 +36,5 @@ export async function iniciarSesionConFormulario(_estadoPrevio: Resultado, formD
 
   if (resultado.ok) redirect("/");
 
-  return resultado;
+  return conLoEscrito(resultado, formData);
 }

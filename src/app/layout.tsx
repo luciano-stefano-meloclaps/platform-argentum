@@ -1,48 +1,26 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Lora } from "next/font/google";
+import { Cormorant_Garamond, Lora, Montserrat } from "next/font/google";
 
 import "./globals.css";
-import { Header } from "./header.tsx";
 
 /*
- * Las dos familias de la identidad Argentum, auto-hospedadas con
- * `next/font/google` por la corrección 5 del ADR 0008: sin esto, el
- * `@import` a Google Fonts haría una petición a un tercero desde el
- * navegador del chico y produciría salto de layout.
+ * Las tres familias del sistema de diseño (ADR 0033), auto-hospedadas con
+ * `next/font/google`: el `@import` a Google Fonts que trae el sistema haría una
+ * petición a un tercero desde el navegador del lector. Cada una expone una
+ * variable CSS que `globals.css` toma como `--ar-fuente-*`.
  *
- * Cada una expone su variable CSS, que el bloque `@theme` de `globals.css`
- * referencia como `--font-titulo` y `--font-cuerpo`. Los pesos pedidos son
- * los que la escala tipográfica realmente usa: 400 y 600 para
- * Cormorant Garamond (400 para logotipo, display/h1/h2 y cifras destacadas
- * por el ADR 0015 — `.au`, las cifras del hero y su `<h1>` en `font-normal`
- * no llevan ninguna otra clase de peso, así que dependen de que el 400 esté
- * realmente cargado como variante propia; 600 para h3 y kickers; el 700 ya
- * no se carga porque ningún título lo usa), 400/500/600 para Lora (cuerpo,
- * label, botón, meta). Cormorant Garamond carga además la itálica: el único peso con
- * el que se usa `italic` en la interfaz es el 400 (epíteto y pie de
- * imagen de la ficha, hint y nota de cierre de `/tarjetas`, pista del quiz,
- * meta de las láminas, resumen del resultado; todos `font-titulo` sin clase
- * de peso). `next/font` no permite pedir un solo peso por estilo: emite las
- * declaraciones 400/600 de la itálica, pero Google sirve la itálica
- * como un único archivo variable, así que los pesos de más no agregan
- * ningún archivo que descargar. Sin la itálica el navegador fabricaba una oblicua sintética, que
- * deforma el trazo fino/grueso de la fuente. Lora no se usa en itálica en
- * ningún componente, así que no la carga.
+ * Van sin `weight`: es la fuente variable, con todos sus pesos. No conviene
+ * volver a una lista. Para esos pedidos Google responde a veces con direcciones
+ * `/l/font?kit=…&skey=…`, que Turbopack no sabe leer: `next dev` y `next build`
+ * fallan al azar con «Can't resolve
+ * '@vercel/turbopack-next/internal/font/google/font'». A cambio, el peso lo cuida
+ * quien escribe la clase: los del sistema son 400 y 600.
  *
- * Lora reemplaza a Montserrat en toda la interfaz (ADR 0015, giro
- * museístico v2 — sistema-de-diseno-v2.md §4): no solo el cuerpo de
- * lectura largo de una ficha, sino también labels, botones, chips, nav,
- * metadatos y cifras de dashboard. Lora trae 400/500/600/700 como pesos
- * estáticos nativos (verificado contra el `font-data.json` que empaqueta
- * `next/font/google`), así que estos tres pesos no producen negrita
- * sintética — mismo criterio que ya se aplicó a Cormorant Garamond en el
- * ADR 0008. El riesgo que el ADR 0015 deja documentado y sin resolver por
- * adelantado es de legibilidad a tamaño chico y de `tabular-nums`, no de
- * disponibilidad de peso.
+ * La itálica se carga en las dos que la usan. Sin ella el navegador inclina la
+ * redonda, que deforma el trazo.
  */
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-cormorant-garamond",
@@ -50,9 +28,15 @@ const cormorantGaramond = Cormorant_Garamond({
 
 const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-lora",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
@@ -62,38 +46,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${cormorantGaramond.variable} ${lora.variable}`}>
+    <html lang="es" className={`${cormorantGaramond.variable} ${lora.variable} ${montserrat.variable}`}>
       {/*
-       * Fondo y tipografía por defecto del documento: `bg-crema` (nunca
-       * blanco puro, sistema de diseño §3) y `font-cuerpo` (Lora, ADR 0015).
-       * Es la aplicación mínima que hace falta para que los tokens de la
-       * marca dejen de ser solo declaración y pasen a estar en uso; no
-       * agrega ninguna pantalla ni componente.
+       * El fondo y la letra son los del juego viejo. Cada pantalla pone los
+       * suyos con `ar-pantalla`, y el cierre de la migración (#273) los pasa acá.
+       *
+       * La barra no está en este layout: la lleva cada pantalla, porque en el
+       * diseño a veces va adentro del marco de la portada (`barra.tsx`).
+       *
+       * `flex min-h-dvh flex-col` deja que una pantalla corta ocupe con `flex-1`
+       * todo el alto que la barra no usa.
        */}
-      <body className="flex min-h-dvh flex-col bg-crema font-cuerpo text-texto-cuerpo">
-        {/*
-         * Header sitewide (expansión de alcance de esta conversación, ver
-         * `header.tsx`): aparece en toda pantalla, no solo en la home, por
-         * eso vive acá y no en `page.tsx`.
-         *
-         * `min-h-dvh flex flex-col` acá, en el `<body>`, y no en el `<Hero>`:
-         * el conjunto Header + Hero tiene que ocupar exactamente el
-         * viewport completo, con el Header en su alto natural arriba y la
-         * caja celeste del Hero (ver `hero.tsx`) rellenando el resto hasta
-         * el borde inferior. Ponerle `min-h-dvh` al Hero por separado (como
-         * se hizo antes) suma su propio 100dvh al alto del Header y el
-         * conjunto termina pasándose de la ventana. El Header no lleva
-         * `flex-1` ni `min-h`: se queda en su alto natural, y es el Hero
-         * (que sí tiene `flex-1`) el que absorbe el espacio sobrante. Si
-         * `page.tsx` agrega más secciones después del Hero (como
-         * `SalasDelCatalogo`), quedan fuera de este cálculo: el `flex-1`
-         * vive en el propio `<Hero>`, no en `<main>` ni en `{children}`,
-         * así que esas secciones siguen apareciendo debajo con scroll
-         * normal, sin que este layout les robe espacio.
-         */}
-        <Header />
-        {children}
-      </body>
+      <body className="flex min-h-dvh flex-col bg-crema font-cuerpo text-texto-cuerpo">{children}</body>
     </html>
   );
 }

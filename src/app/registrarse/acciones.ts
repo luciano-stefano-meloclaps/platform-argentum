@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { registrarse, type Resultado } from "../../identidad/identidad.ts";
+import { registrarse } from "../../identidad/identidad.ts";
+import { conLoEscrito, type EstadoDeAcceso } from "../_componentes/estado-de-acceso.ts";
 
 /**
  * Server Action del formulario de alta (ticket #113, ADR 0019 Regla 5): la
@@ -12,7 +13,10 @@ import { registrarse, type Resultado } from "../../identidad/identidad.ts";
  * (Zod) y traduce los errores de Better Auth al español (ADR 0019, Regla 4).
  * Ningún mensaje se reescribe ni se duplica acá.
  *
- * Firma de `useActionState`: `(estadoPrevio, formData) => Promise<Resultado>`.
+ * Con un error devuelve también lo escrito, menos la contraseña
+ * (`_componentes/estado-de-acceso.ts`).
+ *
+ * Firma de `useActionState`: `(estadoPrevio, formData) => Promise<EstadoDeAcceso>`.
  * `estadoPrevio` no se usa —`registrarse` no necesita saber qué pasó en el
  * envío anterior—, pero el parámetro es obligatorio para que React reconozca
  * la función como acción de formulario con estado.
@@ -25,7 +29,10 @@ import { registrarse, type Resultado } from "../../identidad/identidad.ts";
  * lanza una excepción interna de Next.js que no hay que capturar: por eso va
  * fuera de cualquier `try`.
  */
-export async function registrarseConFormulario(_estadoPrevio: Resultado, formData: FormData): Promise<Resultado> {
+export async function registrarseConFormulario(
+  _estadoPrevio: EstadoDeAcceso,
+  formData: FormData,
+): Promise<EstadoDeAcceso> {
   const resultado = await registrarse({
     nombre: String(formData.get("nombre") ?? ""),
     email: String(formData.get("email") ?? ""),
@@ -34,5 +41,5 @@ export async function registrarseConFormulario(_estadoPrevio: Resultado, formDat
 
   if (resultado.ok) redirect("/");
 
-  return resultado;
+  return conLoEscrito(resultado, formData);
 }

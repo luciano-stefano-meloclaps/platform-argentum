@@ -1,5 +1,9 @@
 # Argentum — Sistema de diseño v2 (giro museístico)
 
+> **Superado por el [ADR 0032](../adr/0032-el-sistema-de-diseno-argentum-es-la-fuente.md).**
+> El sistema vigente está en [`argentum/`](argentum/README.md). Este documento
+> queda como historia: ninguna pantalla nueva se construye con él.
+
 - **Estado:** fuente de la identidad visual para las áreas que cubre, adoptada
   por el [ADR 0015](../adr/0015-identidad-visual-argentum-v2.md), que
   **supersede parcialmente** al [ADR 0008](../adr/0008-identidad-visual-argentum.md).
