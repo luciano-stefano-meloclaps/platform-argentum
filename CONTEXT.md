@@ -129,7 +129,9 @@ _Evitar_: aceptar, denegar, descartar
 ## Aprendizaje
 
 **Tarjeta**:
-Unidad de repaso con una pregunta de un lado y la respuesta del otro.
+Unidad de repaso, que sale de una ficha publicada. De un lado lleva una
+afirmación, que el lector juzga verdadera o falsa; del otro, el dato correcto
+(ADR 0031).
 _Evitar_: flashcard, card, carta, ficha y lámina (que son otra cosa)
 
 **Mazo**:

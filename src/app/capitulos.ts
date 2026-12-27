@@ -58,3 +58,11 @@ export type IdDeCapitulo = Capitulo["id"];
 export const CAPITULO_DE_TIPO = {
   procer: "proceres",
 } satisfies Record<Entidad["tipo"], IdDeCapitulo>;
+
+export function capituloDe(tipo: Entidad["tipo"]): Capitulo {
+  const id = CAPITULO_DE_TIPO[tipo];
+  const capitulo = CAPITULOS.find((uno) => uno.id === id);
+  if (capitulo === undefined) throw new Error(`No existe el capítulo «${id}», el del tipo «${tipo}».`);
+
+  return capitulo;
+}

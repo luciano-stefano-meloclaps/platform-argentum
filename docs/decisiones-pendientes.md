@@ -160,59 +160,53 @@ prosa:
 
 ---
 
-## 4. El contrato del módulo `aprendizaje`
+## 4. El contrato del quiz en el módulo `aprendizaje`
 
-**Qué está pendiente.** ¿Cuál es la interfaz del módulo `aprendizaje` (ADR
-0002): qué funciones expone, con qué firmas, y qué le devuelve a la capa web
-para una **tarjeta** de repaso y para una pregunta de **quiz**?
+**La parte de las tarjetas está resuelta (2026-12-27, #267).** El módulo existe y
+su contrato es el encabezado de `src/aprendizaje/aprendizaje.ts`: `obtenerMazo()`
+devuelve el único **mazo**, ya mezclado. Lo diseñó el `backend-specialist` y no
+lleva ADR: es una función sin nada persistido, barata de revertir, y aplica lo
+que ya fijan los ADR 0016, 0026, 0031 y 0034. Con eso queda respondida también la
+nota #92 en lo que era del mazo (`decisiones-menores.md` §3).
 
-**Por qué no se decide hoy.** Porque el módulo no existe, y la información que
-haría falta para diseñarlo aparece recién al arrancar la rebanada. Lo que es de
-producto ya lo cerró el [ADR 0031](adr/0031-alcance-del-mvp.md): las tarjetas y
-el quiz **se generan** desde el catálogo, no se curan a mano; hay **un solo
-mazo**, y en el MVP **no se guarda nada** de una respuesta. Falta la interfaz.
+**Qué está pendiente.** ¿Qué función suma `aprendizaje` para el **quiz**, con qué
+firma, y qué le devuelve a la capa web para una **partida** y sus preguntas?
 
-Esta entrada es también el destino de las preguntas de la nota #92 (cómo se arma
-el mazo de repaso, dónde se registra la respuesta, qué contrato cruza la
-costura), que se cerró como duplicada de esta y de la §2
-(`decisiones-menores.md` §3).
+**Por qué no se decide hoy.** Porque su rebanada (#268) no arrancó, y la
+información que haría falta aparece recién ahí. Lo que es de producto ya lo cerró
+el [ADR 0031](adr/0031-alcance-del-mvp.md): las preguntas **se generan** desde el
+catálogo, no se curan a mano, y en el MVP **no se guarda nada** de una respuesta.
 
-Hay además un motivo específico para escribir esta entrada, y es el que la hace
-necesaria: **tres archivos de la capa web ya declaran anticipar esa firma**.
-`src/app/tarjetas/tarjetas-repaso.datos.ts`,
-`src/app/quiz/quiz-pregunta.datos.ts` y
+Los mocks de `src/app/quiz/quiz-pregunta.datos.ts` y
 `src/app/quiz/resultado/resultado-quiz.datos.ts` (este último, también para
-`progreso`) dicen en su encabezado que su función mock anticipa la firma de la
-consulta real que algún día va a vivir en el módulo. Nadie aprobó esa firma: el módulo no tiene dueño
-asignado todavía y el `backend-specialist` no la revisó. Es exactamente la
-decisión que se toma sola por acumulación —la fija el primero que escribe
-código que la roza— que este archivo existe para evitar.
+`progreso`) dicen en su encabezado que anticipan la firma de la consulta real.
+Nadie aprobó esa firma. Es la decisión que se toma sola por acumulación, y por
+eso existe esta entrada. El mock de `src/app/tarjetas/` se va con la pantalla de
+#267.
 
-**Disparador.** El arranque de la rebanada de **aprendizaje**. El contrato se
-diseña ahí, con el `backend-specialist`, y si merece un ADR se escribe **antes**
-de la primera función del módulo, no durante.
+**Disparador.** El arranque de #268. El contrato se diseña ahí, con el
+`backend-specialist`, y si merece un ADR se escribe **antes** de la primera
+función del quiz, no durante.
 
-**Regla interina.** **Los mocks no son contrato.** Cuando llegue el módulo se
-diseña desde cero, mirando el problema y no los archivos de la capa web; si
-la firma que sale es distinta, la que se cambia es la de las pantallas. Mientras
-tanto, ningún archivo nuevo puede citar a `obtenerMazoDeRepaso` ni a
-`obtenerQuizMock` como si fueran la interfaz del módulo, y un `*.datos.ts` nuevo
-que anticipe una firma tiene que decir en su encabezado que es simulada.
+**Regla interina.** **Los mocks no son contrato.** El del quiz se diseña mirando
+el problema y no los archivos de la capa web; si la firma que sale es distinta,
+la que se cambia es la de las pantallas. Mientras tanto, ningún archivo nuevo
+puede citar a `obtenerQuizMock` como si fuera la interfaz del módulo, ni a
+`obtenerMazoDeRepaso`, que nunca lo fue. Un `*.datos.ts` nuevo que anticipe una
+firma tiene que decir en su encabezado que es simulada.
 
 **Encuadre para el arranque.** Las preguntas que hay que cerrar antes de escribir
-código. Las marcadas «producto» **ya las decidió el CTO** (ADR 0031). El resto de
-la columna derecha es **recomendación del `super-architect`, no decisión**: el
+código. La marcada «producto» **ya la decidió el CTO** (ADR 0031). El resto de la
+columna derecha es **recomendación del `super-architect`, no decisión**: el
 contrato lo diseña el `backend-specialist` al arrancar.
 
 | Pregunta | Recomendación |
 | -------- | ------------- |
 | ¿De qué campos sale una pregunta? | De `anioDeNacimiento`, `anioDeMuerte` y `resumen` (de quién habla). `nombreCompleto` contiene la respuesta. `contexto` y `semblanza` son prosa libre: sacarles una pregunta es redactarla. La imagen, no por ahora: la de Belgrano es provisoria |
 | ¿Qué pasa si falta un dato? | No se genera esa pregunta. `anioDeMuerte` es opcional |
-| ¿El `resumen` puede delatar la respuesta? | Hoy ninguno de los cuatro nombra a su prócer, pero nada lo garantiza. El módulo descarta el que contenga el `nombre` de su entidad. Ojo: el de San Martín y el de Güemes dicen el año de su muerte, así que no sirven de pista para esa pregunta |
+| ¿El `resumen` puede delatar la respuesta? | Hoy ninguno de los cuatro nombra a su prócer, pero nada lo garantiza. Las tarjetas ya descartan el que nombra a su entidad por el apellido; el quiz necesita lo mismo. Ojo: el de San Martín y el de Güemes dicen el año de su muerte, así que no sirven de pista para esa pregunta |
 | ¿De dónde salen los distractores? | De otras entidades del mismo tipo (`CONTEXT.md`), sin valores repetidos ni iguales al correcto. Con cuatro opciones hacen falta cuatro entidades con el dato; si no alcanzan, la pregunta no se genera |
 | ¿Cuántas preguntas tiene una partida? (producto) | Hasta diez, y menos si no alcanzan. Cinco próceres dan quince como máximo: tres por ficha |
-| ¿Cómo se arma un mazo? (producto) | Uno solo, con todas las fichas publicadas. Mazos por tipo, cuando haya un segundo tipo |
-| ¿La tarjeta sigue siendo de verdadero o falso, como la pantalla actual? (producto) | Sí: la afirmación falsa se arma con el dato de otro prócer. El dorso tiene que mostrar el dato correcto, que hoy no muestra |
 | ¿Y la pista y la explicación del mock del quiz? | Salen: ningún campo las sostiene. Tras responder, el dato correcto y el enlace a la ficha |
 | ¿De dónde lee el módulo? | De la interfaz de `catalogo` (`listarPorTipo`), nunca de la tabla `entidad` ni de `contenido/` |
 | ¿Dónde está el azar? | Fuera de la generación, que es determinista y se prueba sin sorteos. Si se sorteara al prerenderizar, el orden quedaría congelado en el build (ADR 0016, Regla 5) |
@@ -252,10 +246,11 @@ En cualquiera de los tres casos, el ADR que reabra la pregunta se escribe
 se agregue solo al módulo afectado, no a los cinco por igual.
 
 **Regla interina.** `catalogo.ts` sigue con Drizzle directo (ver ADR 0018). Un
-módulo nuevo (`moderacion`, `aprendizaje`, `progreso`) que se diseñe mientras
-esta entrada siga abierta hace lo mismo: importa `db` directo, sin anticipar
-una interfaz de persistencia por si acaso. `identidad` ya lo hace así, a través
-del adaptador de Drizzle de Better Auth (ADR 0019).
+módulo nuevo (`moderacion`, `progreso`) que se diseñe mientras esta entrada siga
+abierta hace lo mismo: importa `db` directo, sin anticipar una interfaz de
+persistencia por si acaso. `identidad` ya lo hace así, a través del adaptador de
+Drizzle de Better Auth (ADR 0019). `aprendizaje` no entra en la cuenta: no
+consulta la base, le pide las entidades a `catalogo`.
 
 ## 6. Proveedor de envío de correo, para verificar email y recuperar contraseña
 
@@ -303,8 +298,9 @@ distinta:
 
 - **Por módulo** (un agente por `catalogo`, `moderacion`, `aprendizaje`,
   `progreso`, `identidad`): hoy `catalogo` es el único módulo con una rebanada
-  entregada, `identidad` está implementado (ADR 0019) y los otros tres todavía
-  no existen en código; `moderacion` es fase posterior. Los módulos están acoplados por el mismo descriptor (ADR 0001):
+  entregada, `identidad` está implementado (ADR 0019), `aprendizaje` recién
+  empieza (#267) y los otros dos todavía no existen en código; `moderacion` es
+  fase posterior. Los módulos están acoplados por el mismo descriptor (ADR 0001):
   `aprendizaje` lee entidades de `catalogo` para sus distractores, y
   `moderacion` va a escribir entidades que `catalogo` lee. La mayoría de las
   rebanadas tempranas cruzan más de un módulo, así que partir convierte un

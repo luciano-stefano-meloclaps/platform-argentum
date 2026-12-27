@@ -13,12 +13,18 @@ const GRANDE = "min-h-14 gap-2 px-4 text-ar-m sm:gap-3 sm:px-6";
 const PRIMARIO =
   "border-ar-marino bg-ar-marino text-ar-sobre-color outline-ar-sobre-color hover:border-ar-oro-700 hover:bg-ar-oro-700";
 
+const SECUNDARIO =
+  "border-ar-marino text-ar-marino hover:border-ar-oro-700 hover:bg-ar-oro-100 hover:text-ar-oro-700";
+
 const NEUTRO =
   "border-ar-texto-suave text-ar-texto-suave hover:border-ar-oro-700 hover:bg-ar-oro-100 hover:text-ar-oro-700";
 
 /** Uno por pantalla, sea mediano o grande. */
 export const BOTON_PRIMARIO = `${BASE} ${MEDIANO} ${PRIMARIO}`;
 export const BOTON_PRIMARIO_GRANDE = `${BASE} ${GRANDE} ${PRIMARIO}`;
+
+/** Opciones parejas, sin una principal, o la que acompaña a un primario mediano. */
+export const BOTON_SECUNDARIO = `${BASE} ${MEDIANO} ${SECUNDARIO}`;
 
 /** La acción que acompaña a la primaria. */
 export const BOTON_NEUTRO_CHICO = `${BASE} ${CHICO} ${NEUTRO}`;

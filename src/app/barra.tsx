@@ -7,7 +7,7 @@ import Link from "next/link";
  */
 const DESTINOS = [
   { seccion: "catalogo", etiqueta: "Catálogo", vistaPrevia: false },
-  { seccion: "tarjetas", etiqueta: "Tarjetas", vistaPrevia: true },
+  { seccion: "tarjetas", etiqueta: "Tarjetas", vistaPrevia: false },
   { seccion: "quiz", etiqueta: "Quiz", vistaPrevia: true },
 ] as const;
 
@@ -98,7 +98,7 @@ export function Barra({ seccion, interior = false }: UbicacionEnLaBarra) {
                   <span className={`${clasesPalabra} ${activo ? clasesActivo : clasesReposo}`}>{destino.etiqueta}</span>
                   {destino.vistaPrevia && (
                     <>
-                      {/* La pausa del lector de pantalla: «Tarjetas, vista previa». */}
+                      {/* La pausa del lector de pantalla: «Quiz, vista previa». */}
                       <span className="sr-only">, </span>
                       <span className="mt-2 font-ar-texto text-ar-s leading-ar-display text-ar-texto-suave italic md:mt-0">
                         vista previa

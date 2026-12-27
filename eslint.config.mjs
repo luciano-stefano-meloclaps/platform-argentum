@@ -177,6 +177,11 @@ const configuracion = [
               message:
                 "Desde `src/app` solo se importa la interfaz pública del módulo, `identidad/identidad.ts` (ADR 0019).",
             },
+            {
+              group: ["**/aprendizaje/**", "!**/aprendizaje/aprendizaje.ts"],
+              message:
+                "Desde `src/app` solo se importa la interfaz pública del módulo, `aprendizaje/aprendizaje.ts` (ADR 0017).",
+            },
           ],
         },
       ],
