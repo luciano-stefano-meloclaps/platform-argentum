@@ -131,7 +131,7 @@ CTO            mergea development → main (merge commit, no squash) y despliega
 - **Regla de proceso vigente.** Hasta que el catálogo tenga entre cinco y ocho
   fichas curadas (#30), no se crean agentes, skills ni ADR de proceso nuevos.
   Las rebanadas son de producto. Un arreglo de una guarda existente sí entra. El
-  ciclo de trabajo fue una excepción pedida por el CTO.
+  ciclo de trabajo y la skill `ficha-curada` fueron excepciones pedidas por el CTO.
 
 ## Equipo
 
@@ -223,6 +223,7 @@ cita:
 | `voz-narrativa` | `narrative-specialist` | La prosa épica |
 | `identidad-argentum` | `brand-specialist` | La interfaz; es un resumen citable, no la fuente |
 | `investigacion-historica` | `historiador-specialist` | El método de investigación |
+| `ficha-curada` | — | Sumar una ficha al catálogo: el orden, los responsables y las aprobaciones del CTO |
 | `revision-de-ui` | — | La referencia de accesibilidad |
 | `convenciones-git` | — | Ramas, commits y títulos de issue |
 

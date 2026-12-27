@@ -290,3 +290,22 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 - **Costo de revertir:** bajo; devolver los portones a `publicar-pr` y a
   `ciclo-de-trabajo.md`.
 - **Ejecuta:** la sesión principal.
+
+## 12. Una skill para sumar fichas, `ficha-curada`
+
+- **Decisión (2026-12-27, CTO):** se crea `.claude/skills/ficha-curada/`, con el
+  recorrido de una ficha, la plantilla de su ticket y un script que cuenta la
+  prosa contra los rangos de `voz-narrativa` §2. Remite a las reglas que ya
+  existen; no las repite.
+- **Contexto.** El recorrido estaba repartido entre tres agentes, dos skills y
+  varios ADR, y cada ticket lo volvía a escribir (#243, #246). Lo que se salteó
+  costó arreglos: el dossier de Belgrano se perdió (#177) y su retrato sigue
+  provisorio (#245).
+- **Qué fija que no estaba escrito.** El dossier se publica en el ticket **antes**
+  de que el CTO lo apruebe, y el texto final se aprueba **antes** del commit.
+- **Excepción a la regla de proceso vigente** (#30), pedida por él con cuatro
+  fichas curadas. No sienta precedente.
+- **Revisar si:** la quinta ficha (#30) muestra un paso que falta o que sobra, o
+  si entra una ficha de otro tipo.
+- **Costo de revertir:** borrar una carpeta y su fila en `CLAUDE.md`.
+- **Ejecuta:** la sesión principal.
