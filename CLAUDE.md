@@ -77,10 +77,11 @@ que no se puede olvidar:
   que algo compile. Todo import de valor lleva su extensión; los `import type`
   no la llevan. Si `pnpm lint` marca `import/extensions`, se corrige el import,
   nunca la regla.
-- **«La Biblia» es la fuente de lo visual** (ADR 0033), con copia en
+- **«La Biblia» es la fuente de lo visual** (ADR 0033 y 0035), con copia en
   `docs/marca/system-argentum/`. **No se propone paleta ni tipografía**, y las
-  pantallas del CTO se copian. Se cita la skill `identidad-argentum`, que trae la
-  equivalencia con los tokens viejos: el código todavía no migró.
+  pantallas del CTO se copian. El dorado va solo en el sol y en lo que se gana.
+  Se cita la skill `identidad-argentum`. Las pantallas ya migraron; el modo oscuro
+  y el retiro de los tokens viejos son de #273.
 - **Las fichas se agrupan en cinco capítulos** (ADR 0034): Historia, Geografía,
   Arquitectura, Cultura y Próceres.
 - **Producción:**
