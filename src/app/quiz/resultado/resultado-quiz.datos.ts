@@ -2,7 +2,7 @@
  * Mock del resultado que muestra la pantalla "Resultado del quiz"
  * (ticket #106): presentación pura, **datos simulados**, sin conexión a
  * ningún módulo ni a la base — mismo criterio que
- * `quiz-pregunta.datos.ts` y `tarjetas-repaso.datos.ts`.
+ * `quiz-pregunta.datos.ts`.
  *
  * `obtenerResultadoDeQuizMock` anticipa la firma de la consulta real que
  * algún día va a vivir repartida entre **dos** módulos futuros (ADR 0002:

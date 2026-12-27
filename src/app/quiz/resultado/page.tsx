@@ -8,8 +8,8 @@ import { ResultadoQuiz } from "./resultado-quiz.tsx";
  * La pantalla "Resultado del quiz" (ticket #106): lo que ve el visitante al
  * terminar una partida de diez preguntas. Presentación pura contra el mock
  * de `resultado-quiz.datos.ts`, sin conexión a ningún módulo ni a la base —
- * los módulos `aprendizaje` y `progreso` (ADR 0002) todavía no existen,
- * mismo estado que `/quiz` (ticket #94) y `/tarjetas` (ticket #91).
+ * `aprendizaje` todavía no genera el quiz (#268) y `progreso` no existe,
+ * mismo estado que `/quiz` (ticket #94).
  *
  * Vive en `/quiz/resultado`, dentro del árbol de `/quiz`, y no como una
  * ruta hermana de primer nivel: es el final de la misma partida, no otra

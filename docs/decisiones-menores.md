@@ -87,6 +87,8 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
   ruido en el tracker.
 - **Señal para retomar #92:** el arranque de la rebanada de `aprendizaje`
   (disparador de §4); ahí nace el ticket real, con el contrato diseñado.
+  **Cumplida el 2026-12-27 con #267:** cómo se arma el mazo está en
+  `src/aprendizaje/aprendizaje.ts`.
 - **Ejecuta:** `delivery-specialist`, sobre el tracker (ver el informe del #158).
 
 ## 4. Cuatro skills de flujo git/GitHub para el `delivery-specialist`
@@ -134,6 +136,9 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
 
 > **Vence con la migración del ADR 0033 (2026-12-24).** El color pasa a ser del
 > capítulo, así que los tokens `cat-*` y `*-provisorio` se borran.
+>
+> **2026-12-27 (#267):** los dos `tarjetas-*-provisorio` ya se borraron, con la
+> pantalla de tarjetas. No hubo renombre.
 
 - **Decisión (2026-10-04, auditoría de marca y UI):**
   - Los tokens `--color-cat-*` conservan el nombre. `cat` es un nombre heredado
@@ -254,6 +259,9 @@ Las decisiones que se **posponen** viven en `decisiones-pendientes.md`, no acá.
   `delivery-specialist` lo verifica contra el ticket.
 
 ## 10. Tarjetas y Quiz siguen en la nav, con el rótulo «vista previa»
+
+> **2026-12-27 (#267):** «Tarjetas» ya lee datos reales de `aprendizaje` y perdió
+> el rótulo. «Quiz» lo conserva hasta #268.
 
 - **Decisión (2026-10-11, CTO, #175):** «Tarjetas» y «Quiz» siguen en la
   navegación principal, con un rótulo visible de «vista previa» que dice que

@@ -7,9 +7,7 @@ import { QuizPregunta } from "./quiz-pregunta.tsx";
 /**
  * La pantalla "Quiz" (ticket #94): repaso de opción múltiple contra el mock
  * de `quiz-pregunta.datos.ts`. Presentación pura, sin conexión a ningún
- * módulo ni a la base — el módulo `aprendizaje` (ADR 0002) todavía no
- * existe, mismo estado que `/tarjetas` (ticket #91) antes de su nota de
- * revisión #92.
+ * módulo ni a la base: `aprendizaje` todavía no genera el quiz (#268).
  *
  * Server Component: solo lee el mock y se lo pasa al Client Component.
  * Ningún callback se pasa a propósito — no hay pantalla de destino más allá

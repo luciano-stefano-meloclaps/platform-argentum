@@ -197,8 +197,10 @@ React y Tailwind, no se importan.
 | Pieza | Dónde | Lo que hay que saber |
 | --- | --- | --- |
 | Lámina | `_componentes/lamina.tsx`, con sus datos en `lamina.datos.ts` | Triple marco cuadrado en el color del capítulo, con el retrato adentro de la última línea o el ícono a 80px. Un solo enlace, el nombre, que cubre todo. «Ver más» se dibuja con `aria-hidden` |
-| Etiqueta de capítulo | `_componentes/etiqueta-de-capitulo.tsx` | El nombre del capítulo en su color y su tinte, con rombo |
-| Botones | `_componentes/botones.ts` | Son clases, porque a veces es `<button>` y a veces enlace. El primario, mediano de 48px o grande de 56, uno por pantalla; el neutro grande lo acompaña, y delante del sol lleva fondo `bg-ar-tarjeta` |
+| Etiqueta de capítulo | `_componentes/etiqueta-de-capitulo.tsx` | El nombre del capítulo en su color y su tinte, con rombo. Sobre `noche` va en oro, con `sobreNoche` |
+| Tarjeta | `tarjetas/tarjeta.tsx` | Frente en `tarjeta`, dorso en `noche`, con giro. La cara oculta lleva `inert`. Sin giro con `prefers-reduced-motion` |
+| Estado vacío | `_componentes/estado-vacio.tsx` | Título, una línea en itálica y, si hay, una acción |
+| Botones | `_componentes/botones.ts` | Son clases, porque a veces es `<button>` y a veces enlace. El primario, mediano de 48px o grande de 56, uno por pantalla; el secundario, para opciones parejas o junto a un primario mediano; el neutro grande lo acompaña, y delante del sol lleva fondo `bg-ar-tarjeta` |
 | Ficha | `catalogo/[slug]/ficha.tsx` | Retrato en marco dorado de 4:5. El que no se puede recortar va entero sobre `ar-crema`. Sin retrato, el ícono del capítulo a 80px, y a 128 desde `lg`; en celular, en marco 3:2. La lectura va centrada mientras no tenga costado (#279) |
 | Capítulo del inicio | `src/app/inicio.tsx` | Ícono en doble círculo de su color. Con fichas, el nombre es un enlace que cubre toda la columna; sin fichas es solo texto y dice «Todavía sin fichas» |
 | Encabezado de capítulo | `catalogo/encabezado-de-capitulo.tsx` | Romano y nombre a `capitulo`, y el filete con rombo. En celular, el romano va arriba |

@@ -8,14 +8,16 @@ viejo.
 
 ## Estado actual
 
-- **Dos módulos existen**:
+- **Tres módulos existen**:
   - `catalogo`: punto de entrada `src/catalogo/catalogo.ts`, con tres funciones
     (`listarPorTipo`, `obtenerPorSlug`, `listarSlugs`), sus descriptores y la
     importación del contenido curado.
   - `identidad`: punto de entrada `src/identidad/identidad.ts`, sobre Better
     Auth, con email y contraseña más Google (ADR 0019 y 0020). En producción
     espera sus variables de Vercel (#123).
-- **Todavía no existen** `moderacion`, `aprendizaje` ni `progreso`.
+  - `aprendizaje`: punto de entrada `src/aprendizaje/aprendizaje.ts`, con
+    `obtenerMazo`, que genera las tarjetas desde `catalogo`. El quiz falta (#268).
+- **Todavía no existen** `moderacion` ni `progreso`.
 
 **El árbol se entrega verde.** Quien termina un ticket corre esto antes de
 decir que terminó:

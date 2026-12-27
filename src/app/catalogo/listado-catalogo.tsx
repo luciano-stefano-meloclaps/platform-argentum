@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 
 import { BOTON_PRIMARIO } from "../_componentes/botones.ts";
+import { EstadoVacio } from "../_componentes/estado-vacio.tsx";
 import { Lamina } from "../_componentes/lamina.tsx";
 import type { IdDeCapitulo } from "../capitulos";
 import { Buscador } from "./buscador.tsx";
@@ -118,20 +119,5 @@ export function ListadoCatalogo({ capitulos }: Readonly<{ capitulos: CapituloDel
         </div>
       )}
     </>
-  );
-}
-
-/** Lo que se ve cuando la lista no tiene nada: qué pasa y, si hay, cómo seguir. */
-function EstadoVacio({
-  titulo,
-  children,
-  accion,
-}: Readonly<{ titulo: string; children: ReactNode; accion?: ReactNode }>) {
-  return (
-    <div className="flex flex-col items-center gap-3 py-12 text-center">
-      <h2 className="font-ar-titulo text-ar-2xl text-balance">{titulo}</h2>
-      <p className="text-pretty text-ar-texto-suave italic">{children}</p>
-      {accion}
-    </div>
   );
 }

@@ -3,16 +3,16 @@
 Catálogo web sobre Argentina, con prosa épica de registro alto.
 
 > **Estado.** La aplicación compila, corre contra PostgreSQL y está desplegada.
-> Existen dos módulos: `catalogo`, con la tabla `entidad`, el registro de
-> descriptores y la primera ficha curada (`contenido/procer/manuel-belgrano.ts`),
-> y `identidad`, con cuentas de email y contraseña o Google sobre Better Auth
-> (ADR 0019). `/catalogo` y `/catalogo/[slug]` se sirven contra el módulo real,
-> y `/ingresar` y `/registrarse` contra `identidad`; el inicio de sesión en
-> producción espera la configuración de sus variables (#123). **Todavía no
-> existen** `moderacion`, `aprendizaje` ni `progreso`: las pantallas de
-> `/tarjetas`, `/quiz` y `/quiz/resultado` son presentación con datos
-> simulados. La arquitectura y el stack están decididos en
-> [`docs/adr/`](docs/adr/).
+> Existen tres módulos: `catalogo`, con la tabla `entidad`, el registro de
+> descriptores y la primera ficha curada (`contenido/procer/manuel-belgrano.ts`);
+> `identidad`, con cuentas de email y contraseña o Google sobre Better Auth
+> (ADR 0019); y `aprendizaje`, que genera el mazo de tarjetas desde el catálogo
+> y todavía no genera el quiz (#268). `/catalogo`, `/catalogo/[slug]` y
+> `/tarjetas` se sirven contra los módulos reales, y `/ingresar` y `/registrarse`
+> contra `identidad`; el inicio de sesión en producción espera la configuración
+> de sus variables (#123). **Todavía no existen** `moderacion` ni `progreso`. Las
+> pantallas de `/quiz` y `/quiz/resultado` son presentación con datos simulados.
+> La arquitectura y el stack están decididos en [`docs/adr/`](docs/adr/).
 
 ## Qué es
 

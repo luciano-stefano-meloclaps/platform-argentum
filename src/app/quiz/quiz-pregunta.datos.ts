@@ -1,7 +1,7 @@
 /**
  * Mock de la pregunta que muestra la pantalla "Quiz" (ticket #94):
- * presentación pura, sin conexión a ningún módulo ni a la base — mismo
- * criterio que `tarjetas-repaso.datos.ts`. `obtenerQuizMock` anticipa la
+ * presentación pura, sin conexión a ningún módulo ni a la base.
+ * `obtenerQuizMock` anticipa la
  * firma de la consulta real que algún día va a vivir en el módulo
  * `aprendizaje` (ADR 0002: la capa web no consulta la base de datos, le pide
  * al módulo) —

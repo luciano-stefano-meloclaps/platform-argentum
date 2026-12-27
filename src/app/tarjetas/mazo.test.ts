@@ -1,67 +1,92 @@
 import { describe, expect, it } from "vitest";
 
-import { estadoInicialDelMazo, reducirMazo, type AccionDelMazo, type EstadoDelMazo } from "./mazo.ts";
+import {
+  esDobleToque,
+  estadoInicialDelMazo,
+  estaTerminado,
+  reducirMazo,
+  type AccionDelMazo,
+  type EstadoDelMazo,
+} from "./mazo.ts";
 
 function aplicar(estado: EstadoDelMazo, ...acciones: AccionDelMazo[]): EstadoDelMazo {
   return acciones.reduce(reducirMazo, estado);
 }
 
-const acertar: AccionDelMazo = { tipo: "responder", elegido: true, esVerdadero: true };
-const errar: AccionDelMazo = { tipo: "responder", elegido: false, esVerdadero: true };
+const acertar: AccionDelMazo = { tipo: "responder", elegido: true, esVerdadera: true };
+const errar: AccionDelMazo = { tipo: "responder", elegido: false, esVerdadera: true };
 const siguiente: AccionDelMazo = { tipo: "siguiente" };
 
 describe("reducirMazo", () => {
-  it("arranca en la primera tarjeta, sin aciertos ni respuesta", () => {
-    expect(estadoInicialDelMazo(3)).toEqual({ total: 3, indice: 0, aciertos: 0, resultado: null, terminado: false });
+  it("arranca en la primera tarjeta, sin respuesta y con el recuento en cero", () => {
+    const estado = estadoInicialDelMazo(3);
+
+    expect(estado).toEqual({ total: 3, indice: 0, aciertos: 0, paraRepasar: 0, resultado: undefined });
+    expect(estaTerminado(estado)).toBe(false);
   });
 
-  it("un mazo vacío nace terminado", () => {
-    expect(estadoInicialDelMazo(0).terminado).toBe(true);
-  });
+  it.each([
+    { elegido: true, esVerdadera: true, resultado: "acierto", aciertos: 1, paraRepasar: 0 },
+    { elegido: false, esVerdadera: false, resultado: "acierto", aciertos: 1, paraRepasar: 0 },
+    { elegido: true, esVerdadera: false, resultado: "error", aciertos: 0, paraRepasar: 1 },
+    { elegido: false, esVerdadera: true, resultado: "error", aciertos: 0, paraRepasar: 1 },
+  ])("elegir $elegido cuando es $esVerdadera da $resultado", ({ elegido, esVerdadera, ...esperado }) => {
+    const estado = aplicar(estadoInicialDelMazo(3), { tipo: "responder", elegido, esVerdadera });
 
-  it("acierto: coincide lo elegido con lo que afirma la tarjeta y suma uno", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), acertar);
-    expect(estado).toMatchObject({ resultado: "acierto", aciertos: 1, indice: 0 });
-  });
-
-  it("acierto también cuando la tarjeta es falsa y se elige Falso", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), { tipo: "responder", elegido: false, esVerdadero: false });
-    expect(estado.resultado).toBe("acierto");
-  });
-
-  it("error: no suma y no avanza sola", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), errar);
-    expect(estado).toMatchObject({ resultado: "error", aciertos: 0, indice: 0, terminado: false });
+    // No avanza sola: primero se lee el dorso.
+    expect(estado).toMatchObject({ ...esperado, indice: 0 });
   });
 
   it("responder dos veces la misma tarjeta no cuenta dos veces", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), acertar, acertar);
-    expect(estado.aciertos).toBe(1);
+    expect(aplicar(estadoInicialDelMazo(3), acertar, errar)).toMatchObject({ aciertos: 1, paraRepasar: 0 });
   });
 
-  it("siguiente avanza y limpia el resultado", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), acertar, siguiente);
-    expect(estado).toMatchObject({ indice: 1, resultado: null, aciertos: 1, terminado: false });
+  it("siguiente avanza, limpia el resultado y conserva el recuento", () => {
+    expect(aplicar(estadoInicialDelMazo(3), acertar, siguiente)).toMatchObject({
+      indice: 1,
+      resultado: undefined,
+      aciertos: 1,
+    });
   });
 
   it("siguiente sin haber respondido no hace nada", () => {
     const inicial = estadoInicialDelMazo(3);
-    expect(aplicar(inicial, siguiente)).toEqual(inicial);
+
+    expect(aplicar(inicial, siguiente)).toBe(inicial);
   });
 
-  it("fin de mazo: tras la última tarjeta queda terminado, con el conteo correcto", () => {
-    const estado = aplicar(estadoInicialDelMazo(3), acertar, siguiente, errar, siguiente, acertar, siguiente);
-    expect(estado).toMatchObject({ terminado: true, indice: 3, aciertos: 2, total: 3 });
+  it("después de la última queda terminado, y el recuento suma todas las tarjetas", () => {
+    const fin = aplicar(estadoInicialDelMazo(3), acertar, siguiente, errar, siguiente, acertar, siguiente);
+
+    expect(estaTerminado(fin)).toBe(true);
+    expect(fin).toMatchObject({ aciertos: 2, paraRepasar: 1 });
+    expect(aplicar(fin, acertar, siguiente)).toBe(fin);
   });
 
-  it("terminado ignora respuestas y avances", () => {
-    const fin = aplicar(estadoInicialDelMazo(1), acertar, siguiente);
-    expect(aplicar(fin, acertar, siguiente)).toEqual(fin);
-  });
+  it("reiniciar vuelve a cero, a mitad del mazo o al final", () => {
+    const aMitad = aplicar(estadoInicialDelMazo(2), errar);
+    const fin = aplicar(aMitad, siguiente, acertar, siguiente);
 
-  it("repasar de nuevo reinicia índice, aciertos y fin", () => {
-    const fin = aplicar(estadoInicialDelMazo(2), acertar, siguiente, acertar, siguiente);
-    expect(fin.terminado).toBe(true);
+    expect(aplicar(aMitad, { tipo: "reiniciar" })).toEqual(estadoInicialDelMazo(2));
     expect(aplicar(fin, { tipo: "reiniciar" })).toEqual(estadoInicialDelMazo(2));
+  });
+});
+
+describe("esDobleToque", () => {
+  it("el primer toque siempre cuenta", () => {
+    expect(esDobleToque(undefined, { detail: 1, timeStamp: 10 })).toBe(false);
+  });
+
+  it("descarta el que llega enseguida, aunque el dispositivo no lo informe como doble", () => {
+    expect(esDobleToque(1000, { detail: 2, timeStamp: 1250 })).toBe(true);
+    expect(esDobleToque(1000, { detail: 1, timeStamp: 1250 })).toBe(true);
+  });
+
+  it("no descarta a quien toca rápido pero de a uno", () => {
+    expect(esDobleToque(1000, { detail: 2, timeStamp: 1450 })).toBe(false);
+  });
+
+  it("el teclado nunca es un doble toque", () => {
+    expect(esDobleToque(1000, { detail: 0, timeStamp: 1050 })).toBe(false);
   });
 });
