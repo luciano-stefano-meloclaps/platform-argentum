@@ -18,9 +18,8 @@
  * con el modo. El `@theme inline` de más abajo les da su clase de Tailwind. En
  * CSS escrito a mano se usa `var(--ar-…)`.
  *
- * Conviven con los tokens viejos, que empiezan después de `anillo-foco`, hasta
- * el cierre de la migración (#273). Una pantalla usa un juego o el otro, nunca
- * los dos.
+ * Conviven con los tokens viejos, al final del archivo, hasta el cierre de la
+ * migración (#273). Ninguna pantalla usa ya los viejos: solo el `<body>`.
  */
 
 /* 1 · Lo que no cambia con el modo. `layout.tsx` carga las tres fuentes. */
@@ -265,7 +264,7 @@
 
 /*
  * El fondo y la letra de una pantalla migrada, en su contenedor de más afuera.
- * El `<body>` conserva los de las pantallas sin migrar hasta el cierre (#273).
+ * El `<body>` conserva los del juego viejo hasta el cierre (#273).
  */
 @utility ar-pantalla {
   flex: 1;
@@ -393,7 +392,8 @@
  * ============================================================================
  * Tokens de la identidad Argentum — ticket #26 (ADR 0008)
  * ============================================================================
- * Juego viejo, superado por el ADR 0033: solo para pantallas sin migrar.
+ * Juego viejo, superado por el ADR 0033. Solo lo usa el `<body>`, en
+ * `layout.tsx`; lo que queda se retira en el cierre de la migración (#273).
  *
  * Fuente: docs/marca/sistema-de-diseno.md (v1.0), sección 11, con las
  * seis correcciones de contraste, los tres pesos tipográficos y las dos
@@ -456,7 +456,6 @@
  */
 @theme {
   /* --- Celeste (sistema de diseño, §3) --- */
-  --color-celeste-text: #0A5FA8; /* texto y links sobre blanco o crema */
   --color-celeste-600: #1E96F5; /* sin uso */
 
   /* Sin uso: era de la cinta del header, que se retiró en el #125. */
@@ -481,25 +480,6 @@
    */
   --color-dorado-text: #9A6900;
 
-  /*
-   * --- Dorado institucional — acento de marca v2 (ADR 0015, giro
-   * museístico): próceres, cifras destacadas, marcos. Familia de tokens
-   * DISTINTA de `--color-dorado-*` de arriba, que sigue rigiendo sin
-   * cambios para logros y ligas (v1, no se toca). `--color-accent-300`
-   * es fondo de hover, nunca texto sobre claro. `--color-accent-700` y
-   * `--color-accent-800` sí son texto, derivados bajando *lightness* en HSL
-   * conservando tono y saturación, mismo método que corrigió
-   * `--color-dorado-text` en el ADR 0008. Valores citados de
-   * `sistema-de-diseno-v2.md` §3, no recalculados acá.
-   */
-  --color-accent-300: #F7DE9B;
-
-  /* --color-accent-700: texto y borde — sobre --color-crema da 4.58:1 (ADR 0015 §3). */
-  --color-accent-700: #94691A;
-
-  /* --color-accent-800: texto chico / estado hover-activo — sobre --color-crema da 8.43:1 (ADR 0015 §3). */
-  --color-accent-800: #604411;
-
   /* --- Verde laurel — acento 2: logros, próceres, estados positivos (§3) --- */
   --color-laurel-bg:    #EAF0DF;
   --color-laurel-borde: #D6E2C2;
@@ -510,44 +490,12 @@
   --color-crema: #FBF7F0; /* fondo de página principal — nunca blanco puro */
 
   /* --- Textos (§3) --- */
-  --color-texto-titulo:     #1F3B4D; /* títulos, nombres, valores destacados */
   --color-texto-cuerpo:     #4A4235; /* párrafos de contenido */
-  --color-texto-secundario: #6B5D4A; /* subtítulos, descripciones */
 
   /* --- Feedback (§3) --- */
   /* --alerta (ADR 0008): #B26A00 → #9F5F00. Sobre --color-alerta-bg: 4.52:1 (según el ADR; no remedido en este ticket). */
   --color-alerta:    #9F5F00;
   --color-alerta-bg: #FBF0DA;
-
-  /*
-   * --- Foco visible (ticket #96) ---
-   * Ninguno de los dos documentos de marca declaraba un anillo de foco de
-   * sistema. El ADR 0015 §8 lo dejaba como deuda explícita ("cada
-   * componente nuevo necesita su propio tratamiento hasta que exista una
-   * regla de sistema", con el disparador "se define un sistema de foco
-   * consistente") y el único precedente era el outline puntual de
-   * `.btn-primary:focus-visible` (sistema-de-diseno-v2.md §6):
-   * `outline: 2px solid var(--color-accent-700)`. Este token generaliza ese
-   * mismo valor en vez de dejarlo exclusivo de un componente — no se inventa
-   * un color nuevo.
-   *
-   * --color-foco es un alias de --color-accent-700. Contraste (fórmula WCAG,
-   * luminancia relativa, piso no-texto 3:1 de WCAG 1.4.11 — un anillo de
-   * foco no es texto):
-   *   sobre --color-crema/--color-bg (#FBF7F0): 4.58:1 (ya medido, ADR 0015)
-   *   sobre blanco (#FFFFFF):                   4.89:1 (medido en este ticket)
-   */
-  --color-foco: var(--color-accent-700);
-
-  /*
-   * Grosor y separación del anillo (2px / 2px) se aplican con las
-   * utilidades estáticas de Tailwind `outline-2 outline-offset-2` — mismo
-   * criterio que --borde-default con la utilidad `border`: el token resuelve el color, la utilidad estática resuelve ancho
-   * y estilo, y ninguna pantalla escribe ninguno de los dos a mano. Uso:
-   * `outline-2 outline-offset-2 outline-foco`. Documentado con su regla de
-   * aplicación completa en sistema-de-diseno-v2.md §6, "Foco visible y objetivo
-   * táctil".
-   */
 
   /* --- Sistema de ligas — metales argentinos (§3; nombres fijados por ADR 0008 punto 6, CONTEXT.md) --- */
   --color-liga-cobre-bg: #FBEDE4; --color-liga-cobre-text: #8A4E1F; /* 0–500 pts */
@@ -574,28 +522,22 @@
    * una serif, y un fallback sans-serif produciría un salto de forma visible
    * durante la carga (`display: "swap"`), no solo de métrica.
    */
-  --font-titulo: var(--font-cormorant-garamond), Georgia, serif; /* H1–H3, números destacados */
   --font-cuerpo: var(--font-lora), Georgia, serif; /* todo lo demás: párrafos, labels, botones */
 
   /*
    * Escala tipográfica. Namespace --text-* (no --type-*: es el namespace
    * de font-size de Tailwind v4, verificado con Context7). Cada tamaño
    * empareja line-height, letter-spacing y font-weight con la sintaxis
-   * --text-<nombre>--<propiedad>, así que la utilidad `text-h1` aplica los
-   * cuatro de una sola vez. OJO: no incluye font-family — un título
-   * necesita además la clase `font-titulo`.
+   * --text-<nombre>--<propiedad>, así que la utilidad `text-h2` aplica los
+   * cuatro de una sola vez. OJO: no incluye font-family.
    *
-   * ADR 0015 (v2 §4): --text-display, --text-h1 y --text-h2 van en peso
+   * ADR 0015 (v2 §4): --text-display y --text-h2 van en peso
    * 400. Cormorant Garamond nunca en 900 (no existe: negrita sintética) y
    * ya no en 700: el contraste fino/grueso de la fuente se conserva en 400.
    */
   --text-display: 36px;
   --text-display--line-height: 1.1;
   --text-display--font-weight: 400; /* ADR 0015, v2 §4 */
-
-  --text-h1: 30px;
-  --text-h1--line-height: 1.15;
-  --text-h1--font-weight: 400; /* ADR 0015, v2 §4 */
 
   --text-h2: 24px;
   --text-h2--line-height: 1.2;
@@ -606,10 +548,6 @@
   --text-h3--font-weight: 600; /* sin corrección: la marca ya pedía 600 */
 
   /* Cuerpo e interfaz — Montserrat (font-cuerpo) */
-  --text-body-lg: 16px;
-  --text-body-lg--line-height: 1.75;
-  --text-body-lg--font-weight: 400;
-
   --text-body: 14px;
   --text-body--line-height: 1.7;
   --text-body--font-weight: 400;
@@ -622,102 +560,9 @@
   --text-label--line-height: 1.4;
   --text-label--font-weight: 600;
 
-  --text-button: 13px;
-  --text-button--line-height: 1;
-  --text-button--font-weight: 600;
-
   --text-meta: 12px;
   --text-meta--line-height: 1.5;
   --text-meta--font-weight: 500;
-
-  /*
-   * ==========================================================================
-   * Espaciado (§5)
-   * ==========================================================================
-   * Namespace --spacing-* (no --space-*: el namespace de Tailwind v4 se
-   * llama "spacing", verificado con Context7 — no coincide letra por letra
-   * con el "space" de la marca). No toca la variable base `--spacing` de
-   * Tailwind, la que multiplica p-4, gap-8, w-17, etc.: esto es aditivo.
-   */
-  --spacing-sm:  8px;
-  --spacing-md:  12px;
-  --spacing-lg:  16px;
-  --spacing-xl:  22px;
-  --spacing-2xl: 32px;
-
-  /*
-   * --spacing-objetivo-tactil (ticket #96): mínimo de alto y ancho de
-   * cualquier elemento interactivo tocable — botón, link independiente,
-   * ítem de nav, chip clickeable. No es un peldaño más de la progresión
-   * xs…2xl de arriba (esa es para padding/gap/márgenes): es una constante
-   * de accesibilidad, tan independiente de esa escala como lo es un color
-   * de feedback. Vive en el namespace --spacing-* (no uno propio) porque
-   * ADR 0008 §8 ya lo pedía así explícitamente: "los objetivos táctiles
-   * tienen un mínimo definido en la escala de espaciado, no a criterio de
-   * cada pantalla". Genera min-w-objetivo-tactil/min-h-objetivo-tactil
-   * (entre otras) — uso recomendado:
-   * `min-w-objetivo-tactil min-h-objetivo-tactil`.
-   *
-   * Valor: 44px, el piso AAA de WCAG 2.5.5 (Target Size Enhanced) — no el
-   * mínimo AA de 24px de WCAG 2.5.8, que además trae excepciones (espaciado
-   * equivalente, objetivo en línea de texto, etc.) que este sistema prefiere
-   * no administrar pantalla por pantalla. El motivo original de este piso
-   * (ADR 0008 §8: "lo usan chicos de ocho años en pantallas malas") envejeció
-   * con el ADR 0012, pero el requisito no: dedos imprecisos y pantallas
-   * baratas no dependen de la edad del lector (CLAUDE.md, sección
-   * "Audiencia y voz").
-   *
-   * Separación mínima entre dos objetivos táctiles adyacentes que ya
-   * cumplen este mínimo: 4px de espacio libre entre sus
-   * bordes. No hace falta más: a 44px ya se supera con margen el radio de
-   * 24px de la excepción de espaciado de WCAG 2.5.8, que solo se activa
-   * para objetivos más chicos que el mínimo — algo que este sistema no
-   * contempla.
-   */
-  --spacing-objetivo-tactil: 44px;
-
-  /*
-   * --- Corrección de colisión con la escala de contenedor (ticket #73) ---
-   * Tailwind v4 resuelve `max-w-<clave>` probando, en este orden exacto,
-   * `--max-width-<clave>` → `--spacing-<clave>` → `--container-<clave>`
-   * (tabla de prioridades verificada en
-   * `node_modules/tailwindcss/dist/lib.mjs`, build 4.3.3: la entrada
-   * `["max-w", ["--max-width", "--spacing", "--container"], "max-width"]`).
-   * Se queda con la primera que exista y no sigue buscando. Como arriba
-   * definimos `--spacing-sm/md/lg/xl/2xl` para `px-*`/`py-*`/`gap-*`
-   * —y tienen que seguir existiendo, esos tokens son de la marca (§5)—,
-   * `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` y `max-w-2xl`
-   * quedaban atrapados en el segundo escalón, resolviendo contra el
-   * espaciado (ej. `max-w-2xl` → 32px) en vez de contra el ancho de
-   * contenedor que evidentemente se pretende (42rem). Efecto real: texto
-   * partido palabra por palabra en varias pantallas.
-   *
-   * La corrección: declarar `--max-width-*` explícito para cada clave que
-   * colisiona, apuntando con `var()` al `--container-*` que Tailwind ya
-   * trae por defecto (no hace falta declararlo: lo aporta
-   * `@import "tailwindcss"` de la línea 7). Esto intercepta la resolución
-   * en el primer escalón de la tabla, antes de que llegue a `--spacing`, sin
-   * tocar ni un valor ni una clase de espaciado existente. El CSS
-   * compilado queda `.max-w-2xl { max-width: var(--max-width-2xl) }`, y esa
-   * variable vale a su vez `var(--container-2xl)`: es la única forma
-   * estructural de que `max-w-2xl` "salte" `--spacing` sin renombrar la
-   * escala de espaciado (que sigue rigiendo para `px-lg`, `py-2xl`,
-   * `gap-md`, etc., sin cambios). El resultado visual y funcional es
-   * idéntico a usar `--container-2xl` directo: solo cambia el nombre de la
-   * variable intermedia.
-   *
-   * No cubre `w-*`/`min-w-*` (misma tabla de prioridades, pero sin ningún
-   * `w-lg`/`min-w-lg` hoy en el código que la necesite) ni las utilidades
-   * lógicas `inline-*`/`max-inline-*`/`min-inline-*` (misma ambigüedad
-   * --spacing/--container, pero sin un namespace propio como --max-width
-   * que permita interceptarlas del mismo modo, y sin uso hoy en el
-   * código). Quedan documentados como riesgo residual, no como bug abierto.
-   */
-  --max-width-sm:  var(--container-sm);
-  --max-width-md:  var(--container-md);
-  --max-width-lg:  var(--container-lg);
-  --max-width-xl:  var(--container-xl);
-  --max-width-2xl: var(--container-2xl);
 
   /*
    * ==========================================================================

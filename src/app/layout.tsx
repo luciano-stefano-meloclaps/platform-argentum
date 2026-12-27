@@ -9,9 +9,6 @@ import "./globals.css";
  * petición a un tercero desde el navegador del lector. Cada una expone una
  * variable CSS que `globals.css` toma como `--ar-fuente-*`.
  *
- * Las pantallas sin migrar usan las dos primeras con otros nombres,
- * `font-titulo` y `font-cuerpo`, y Lora además en peso 500.
- *
  * Van sin `weight`: es la fuente variable, con todos sus pesos. No conviene
  * volver a una lista. Para esos pedidos Google responde a veces con direcciones
  * `/l/font?kit=…&skey=…`, que Turbopack no sabe leer: `next dev` y `next build`
@@ -51,9 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${cormorantGaramond.variable} ${lora.variable} ${montserrat.variable}`}>
       {/*
-       * El fondo y la letra son los de las pantallas sin migrar. Una pantalla
-       * migrada pone los suyos con `ar-pantalla`, y el cierre de la migración
-       * (#273) los pasa acá.
+       * El fondo y la letra son los del juego viejo. Cada pantalla pone los
+       * suyos con `ar-pantalla`, y el cierre de la migración (#273) los pasa acá.
        *
        * La barra no está en este layout: la lleva cada pantalla, porque en el
        * diseño a veces va adentro del marco de la portada (`barra.tsx`).

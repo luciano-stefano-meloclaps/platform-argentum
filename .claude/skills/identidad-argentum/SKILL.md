@@ -177,7 +177,6 @@ componentes, en `src/app/adornos.tsx`: `FileteConRombo`, `FileteConSol` y `Cinta
 - **En celular**, extensión nuestra: la barra va en dos renglones; la
   portada y el contenido, a 12px del borde, y el marco, a 8px. El sol de fondo mide 240px, contra 380 en escritorio, y el texto
   termina antes para no taparlo.
-- `Header` es la barra de las pantallas sin migrar. No la uses en una nueva.
 
 ## 6. Componentes
 
