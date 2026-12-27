@@ -15,7 +15,7 @@ export function EncabezadoDeCapitulo({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-8">
-        <span aria-hidden="true" className="font-ar-titulo text-ar-capitulo text-ar-oro-700">
+        <span aria-hidden="true" className={`font-ar-titulo text-ar-capitulo ${capitulo.color.texto}`}>
           {capitulo.numero}
         </span>
         <div className="flex min-w-0 flex-col gap-2">

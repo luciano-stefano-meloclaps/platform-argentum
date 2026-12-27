@@ -36,7 +36,8 @@ export function Lamina({ capitulo, entidad, sizes, cargaInmediata = false }: Pro
   const { color } = capitulo;
 
   return (
-    <article className="group relative flex h-full flex-col items-center gap-4 rounded-ar border-ar-oro bg-ar-tarjeta p-4 pb-6 text-center ar-doble-filete outline-ar-filete-oro hover:shadow-ar has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ar-oro-700 motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-1">
+    <article
+      className={`group ar-chaflan flex h-full flex-col items-center gap-4 p-4 pb-6 text-center has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ar-celeste-700 motion-safe:transition-[translate] motion-safe:duration-200 motion-safe:hover:-translate-y-1 ${color.marco}`}>
       <h3 className="order-3 mt-1 font-ar-titulo text-ar-2xl text-balance">
         <Link
           href={`/catalogo/${slug}`}
@@ -51,36 +52,35 @@ export function Lamina({ capitulo, entidad, sizes, cargaInmediata = false }: Pro
         <EtiquetaDeCapitulo capitulo={capitulo} />
       </div>
 
-      {/* El triple marco. El retrato va adentro de la última línea, para que se vean las tres. */}
-      <div className={`order-2 w-full border border-current p-1 ${color.texto}`}>
-        <div
-          className={`relative flex aspect-square items-center justify-center border border-current ${color.tinte}`}
+      <div
+        className={`relative order-2 flex aspect-square w-full items-center justify-center ${color.texto} ${color.tinte}`}
+      >
+        {imagen === undefined ? (
+          <Icono nombre={capitulo.icono} className="size-20" />
+        ) : (
+          <Image
+            src={imagen.ruta}
+            alt={imagen.textoAlternativo}
+            fill
+            loading={cargaInmediata ? "eager" : "lazy"}
+            sizes={sizes}
+            className="object-cover object-top"
+          />
+        )}
+        {/* Sobre el tinte se lee solo; sobre una foto necesita fondo. */}
+        <p
+          className={`absolute right-3.5 bottom-2.5 font-ar-titulo text-ar-2xl whitespace-nowrap ${imagen === undefined ? "" : "bg-ar-tarjeta px-2"}`}
         >
-          <div className="absolute inset-1.25 border border-current/45">
-            {imagen !== undefined && (
-              <Image
-                src={imagen.ruta}
-                alt={imagen.textoAlternativo}
-                fill
-                loading={cargaInmediata ? "eager" : "lazy"}
-                sizes={sizes}
-                className="object-cover object-top"
-              />
-            )}
-          </div>
-          {imagen === undefined && <Icono nombre={capitulo.icono} className="size-20" />}
-          <p className="absolute right-2.5 bottom-2.5 border border-current bg-ar-tarjeta px-2 py-1 font-ar-titulo text-ar-xl whitespace-nowrap">
-            {dato.etiqueta !== undefined && <span className="sr-only">{dato.etiqueta}: </span>}
-            {dato.valor}
-          </p>
-        </div>
+          {dato.etiqueta !== undefined && <span className="sr-only">{dato.etiqueta}: </span>}
+          {dato.valor}
+        </p>
       </div>
 
       <p className="order-4 max-w-75 flex-1 text-pretty text-ar-texto-suave">{resumen}</p>
 
       <span
         aria-hidden="true"
-        className="order-5 mt-2 flex min-h-11 items-center justify-center gap-3 self-stretch rounded-ar px-4 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-marino uppercase ar-doble-filete group-hover:bg-ar-oro-100 group-hover:text-ar-oro-700 motion-safe:transition-colors motion-safe:duration-200"
+        className="order-5 mt-2 flex min-h-11 items-center justify-center gap-3 self-stretch rounded-ar border border-ar-marino px-4 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-marino uppercase group-hover:border-ar-celeste-700 group-hover:bg-ar-celeste-100 group-hover:text-ar-celeste-700 motion-safe:transition-colors motion-safe:duration-200"
       >
         Ver más
         <Icono nombre="arrow-right" className="size-4.5" />

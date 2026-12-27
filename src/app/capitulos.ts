@@ -10,8 +10,9 @@ import type { Entidad } from "../catalogo/catalogo.ts";
  *
  * El color va en clases de Tailwind, enteras, porque Tailwind lee el código como
  * texto y no encuentra una clase armada por partes. `texto` sirve también para
- * los trazos y el ícono, con `currentColor`. En Geografía el rombo es más claro
- * que el resto: ese tono es solo para adornos (ADR 0033).
+ * los trazos y el ícono, con `currentColor`. `marco` es la línea del chaflán. En
+ * Geografía el rombo es más claro que el resto: ese tono es solo para adornos
+ * (ADR 0035).
  */
 export const CAPITULOS = [
   {
@@ -19,35 +20,35 @@ export const CAPITULOS = [
     numero: "I",
     nombre: "Historia",
     icono: "scroll",
-    color: { texto: "text-ar-vino", rombo: "text-ar-vino", tinte: "bg-ar-vino-100" },
+    color: { texto: "text-ar-vino", rombo: "text-ar-vino", tinte: "bg-ar-vino-100", marco: "after:bg-ar-vino" },
   },
   {
     id: "geografia",
     numero: "II",
     nombre: "Geografía",
     icono: "mountains",
-    color: { texto: "text-ar-celeste-700", rombo: "text-ar-celeste", tinte: "bg-ar-celeste-100" },
+    color: { texto: "text-ar-celeste-700", rombo: "text-ar-celeste", tinte: "bg-ar-celeste-100", marco: "after:bg-ar-celeste-700" },
   },
   {
     id: "arquitectura",
     numero: "III",
     nombre: "Arquitectura",
     icono: "buildings",
-    color: { texto: "text-ar-violeta", rombo: "text-ar-violeta", tinte: "bg-ar-violeta-100" },
+    color: { texto: "text-ar-violeta", rombo: "text-ar-violeta", tinte: "bg-ar-violeta-100", marco: "after:bg-ar-violeta" },
   },
   {
     id: "cultura",
     numero: "IV",
     nombre: "Cultura",
     icono: "music-notes",
-    color: { texto: "text-ar-laurel", rombo: "text-ar-laurel", tinte: "bg-ar-laurel-100" },
+    color: { texto: "text-ar-laurel", rombo: "text-ar-laurel", tinte: "bg-ar-laurel-100", marco: "after:bg-ar-laurel" },
   },
   {
     id: "proceres",
     numero: "V",
     nombre: "Próceres",
     icono: "feather",
-    color: { texto: "text-ar-marino", rombo: "text-ar-marino", tinte: "bg-ar-marino-100" },
+    color: { texto: "text-ar-marino", rombo: "text-ar-marino", tinte: "bg-ar-marino-100", marco: "after:bg-ar-marino" },
   },
 ] as const;
 

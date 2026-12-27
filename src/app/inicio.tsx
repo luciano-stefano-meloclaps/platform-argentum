@@ -47,7 +47,7 @@ function Capitulo({ capitulo }: Readonly<{ capitulo: CapituloDelInicio }>) {
   const { nombre, descripcion, icono, color, enlace } = capitulo;
 
   return (
-    <div className="group relative flex h-full gap-4 rounded-ar has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ar-oro-700 lg:flex-col lg:gap-3">
+    <div className="group relative flex h-full gap-4 rounded-ar has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ar-celeste-700 lg:flex-col lg:gap-3">
       <span
         className={`m-1 grid size-13 shrink-0 place-items-center rounded-full border border-current outline outline-offset-3 outline-current ${color.texto}`}
       >
@@ -60,7 +60,7 @@ function Capitulo({ capitulo }: Readonly<{ capitulo: CapituloDelInicio }>) {
           ) : (
             <Link
               href={enlace}
-              className="touch-manipulation outline-none group-hover:text-ar-oro-700 after:absolute after:inset-0 motion-safe:transition-colors motion-safe:duration-200"
+              className="touch-manipulation outline-none group-hover:text-ar-celeste-700 after:absolute after:inset-0 motion-safe:transition-colors motion-safe:duration-200"
             >
               {nombre}
             </Link>
@@ -72,7 +72,7 @@ function Capitulo({ capitulo }: Readonly<{ capitulo: CapituloDelInicio }>) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex items-center gap-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-oro-700 uppercase"
+            className="flex items-center gap-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-celeste-700 uppercase"
           >
             Ver las fichas
             <Icono nombre="arrow-right" className="size-4.5" />
@@ -95,7 +95,7 @@ function Destacadas({ destacadas }: Readonly<{ destacadas: Destacada[] }>) {
             <Lamina
               capitulo={capitulo}
               entidad={entidad}
-              sizes="(min-width: 1280px) 224px, (min-width: 640px) 44vw, 88vw"
+              sizes="(min-width: 1280px) 234px, (min-width: 640px) 43vw, 92vw"
             />
           </li>
         ))}

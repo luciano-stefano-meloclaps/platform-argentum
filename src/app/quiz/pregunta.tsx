@@ -24,7 +24,7 @@ const ENUNCIADO_LARGO = 120;
 
 const LETRAS = ["A", "B", "C", "D"];
 
-/* El borde de una opción informa que se puede tocar: `linea` no alcanza el contraste (ADR 0033). */
+/* El borde de una opción informa que se puede tocar: `linea` no alcanza el contraste (ADR 0035). */
 const OPCION = {
   libre: { caja: "border-ar-texto-suave bg-ar-fondo", icono: undefined, color: "", estado: undefined },
   acierto: { caja: "border-ar-laurel bg-ar-laurel-100", icono: "check", color: "text-ar-laurel", estado: "la correcta" },
@@ -85,7 +85,7 @@ export function Pregunta({ ref, pregunta, numero, total, elegida, alResponder, a
               onClick={(evento) => {
                 alResponder(evento, opcion);
               }}
-              className={`flex min-h-12 touch-manipulation items-center gap-4 rounded-ar border px-4 py-3 text-left text-ar-texto anillo-foco enabled:cursor-pointer enabled:hover:border-ar-celeste-700 enabled:hover:bg-ar-celeste-100 motion-safe:transition-colors motion-safe:duration-200 ${caja}`}
+              className={`flex min-h-12 touch-manipulation items-center gap-4 rounded-ar border px-4 py-3 text-left text-ar-texto anillo-foco enabled:cursor-pointer enabled:hover:border-ar-celeste-700 enabled:hover:bg-ar-celeste-100 enabled:hover:text-ar-celeste-700 motion-safe:transition-colors motion-safe:duration-200 ${caja}`}
             >
               <span className="flex size-7 shrink-0 items-center justify-center rounded-ar-pill border border-current font-ar-titulo leading-ar-display">
                 {LETRAS[i]}

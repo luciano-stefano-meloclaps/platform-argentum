@@ -68,7 +68,7 @@ export function Campo({
       <div className="relative">
         <Icono
           nombre={icono}
-          className="pointer-events-none absolute top-1/2 left-0 size-4.5 -translate-y-1/2 text-ar-oro-700"
+          className="pointer-events-none absolute top-1/2 left-0 size-4.5 -translate-y-1/2 text-ar-texto-suave"
         />
         {/* Edge dibuja su propio ojo (`::-ms-reveal`): se saca, para que no haya dos. */}
         <input
@@ -85,7 +85,7 @@ export function Campo({
           minLength={minLength}
           aria-invalid={error !== undefined}
           aria-describedby={hayMensaje ? idMensaje : undefined}
-          className={`block min-h-11 w-full appearance-none border-b bg-transparent pl-7.5 font-ar-texto text-ar-m text-ar-texto anillo-foco placeholder:text-ar-m placeholder:text-ar-texto-suave placeholder:italic placeholder:opacity-100 pointer-coarse:text-ar-l [&::-ms-reveal]:hidden ${esContrasena ? "pr-12" : ""} ${error === undefined ? "border-ar-oro-700" : "border-ar-punzo"}`}
+          className={`block min-h-11 w-full appearance-none border-b bg-transparent pl-7.5 font-ar-texto text-ar-m text-ar-texto anillo-foco placeholder:text-ar-m placeholder:text-ar-texto-suave placeholder:italic placeholder:opacity-100 pointer-coarse:text-ar-l [&::-ms-reveal]:hidden ${esContrasena ? "pr-12" : ""} ${error === undefined ? "border-ar-texto-suave" : "border-ar-punzo"}`}
         />
         {esContrasena && (
           // El nombre dice qué va a hacer, y cambia con cada clic: por eso no lleva `aria-pressed`.
@@ -96,7 +96,7 @@ export function Campo({
             onClick={() => {
               setVisible(!visible);
             }}
-            className="absolute top-0 right-0 grid size-11 cursor-pointer touch-manipulation place-items-center rounded-ar text-ar-texto-suave anillo-foco hover:text-ar-oro-700 motion-safe:transition-colors motion-safe:duration-200"
+            className="absolute top-0 right-0 grid size-11 cursor-pointer touch-manipulation place-items-center rounded-ar text-ar-texto-suave anillo-foco hover:text-ar-celeste-700 motion-safe:transition-colors motion-safe:duration-200"
           >
             <Icono nombre={visible ? "eye-slash" : "eye"} className="size-4.5" />
           </button>

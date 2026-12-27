@@ -76,11 +76,11 @@ export function Acceso({ ruta, panel, titulo, bajada, pie, children }: Props) {
               <BotonContinuarConGoogle />
             </div>
 
-            <p className="flex flex-wrap items-center gap-x-1.5 border-t border-ar-filete-oro pt-2 text-ar-texto-suave">
+            <p className="flex flex-wrap items-center gap-x-1.5 border-t border-ar-linea pt-2 text-ar-texto-suave">
               {pie.pregunta}
               <Link
                 href={pie.ruta}
-                className="flex min-h-11 touch-manipulation items-center rounded-ar text-ar-oro-700 underline decoration-ar-oro underline-offset-4 anillo-foco hover:decoration-ar-oro-700 hover:decoration-2"
+                className="flex min-h-11 touch-manipulation items-center rounded-ar text-ar-celeste-700 underline underline-offset-4 anillo-foco hover:text-ar-texto motion-safe:transition-colors motion-safe:duration-200"
               >
                 {pie.enlace}
               </Link>
@@ -93,8 +93,8 @@ export function Acceso({ ruta, panel, titulo, bajada, pie, children }: Props) {
 }
 
 /**
- * El sol va apoyado en la línea celeste del marco, detrás de las ventajas: lo que
- * le pasa por delante va en `ar-texto`, porque el texto suave ahí no llega a AA.
+ * El sol va detrás de las ventajas, siempre al 20%: lo que le pasa por delante
+ * va en `ar-texto`, porque el texto suave ahí no llega a AA.
  */
 function Presentacion({ panel }: Readonly<{ panel: Panel }>) {
   return (
@@ -102,9 +102,9 @@ function Presentacion({ panel }: Readonly<{ panel: Panel }>) {
       <div aria-hidden="true" className="ar-marco max-md:inset-2" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 bottom-3.75 ar-sol w-45 text-ar-filete-oro-tenue md:right-14 md:bottom-4.75 md:w-57.5"
+        className="pointer-events-none absolute right-6 bottom-3.75 ar-sol w-45 opacity-20 md:right-14 md:bottom-4.75 md:w-57.5"
       />
-      <p className="relative flex items-center gap-3 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-oro-700 uppercase">
+      <p className="relative flex items-center gap-3 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-celeste-700 uppercase">
         <span aria-hidden="true" className="ar-raya" />
         {panel.rotulo}
       </p>
@@ -116,7 +116,7 @@ function Presentacion({ panel }: Readonly<{ panel: Panel }>) {
       <ul className="relative mt-auto flex flex-col gap-4 max-md:hidden">
         {panel.ventajas.map((ventaja) => (
           <li key={ventaja.titulo} className="flex items-start gap-3">
-            <span className="mt-0.5 grid size-6.5 shrink-0 place-items-center rounded-full border border-ar-filete-oro text-ar-oro-700">
+            <span className="mt-0.5 grid size-6.5 shrink-0 place-items-center rounded-full border border-ar-filete-marino text-ar-marino">
               <Icono nombre={ventaja.icono} className="size-3.75" />
             </span>
             <div>
@@ -141,13 +141,13 @@ function Presentacion({ panel }: Readonly<{ panel: Panel }>) {
 function CambioDeRuta({ actual }: Readonly<{ actual: Ruta }>) {
   return (
     <nav aria-label="Acceso">
-      <ul className="flex flex-wrap rounded-ar border border-ar-oro-700">
+      <ul className="flex flex-wrap rounded-ar border border-ar-marino">
         {RUTAS.map(({ ruta, etiqueta }) => (
           <li key={ruta} className="min-w-max flex-1">
             <Link
               href={ruta}
               aria-current={ruta === actual ? "page" : undefined}
-              className="flex min-h-12 touch-manipulation items-center justify-center rounded-ar-s px-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-texto-suave uppercase decoration-1 underline-offset-8 anillo-foco hover:text-ar-oro-700 aria-[current=page]:bg-ar-oro-100 aria-[current=page]:text-ar-oro-700 aria-[current=page]:underline motion-safe:transition-colors motion-safe:duration-200"
+              className="flex min-h-12 touch-manipulation items-center justify-center rounded-ar-s px-2 font-ar-rotulo text-ar-s font-semibold tracking-ar text-ar-texto-suave uppercase decoration-1 underline-offset-8 anillo-foco hover:text-ar-celeste-700 aria-[current=page]:bg-ar-marino-100 aria-[current=page]:text-ar-marino aria-[current=page]:underline motion-safe:transition-colors motion-safe:duration-200"
             >
               {etiqueta}
             </Link>

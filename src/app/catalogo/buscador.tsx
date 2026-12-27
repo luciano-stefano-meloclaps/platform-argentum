@@ -38,7 +38,7 @@ export function Buscador({ valor, alCambiar, cantidad }: Props) {
       </label>
       <Icono
         nombre="magnifying-glass"
-        className="pointer-events-none absolute top-1/2 left-0 size-4.5 -translate-y-1/2 text-ar-oro-700"
+        className="pointer-events-none absolute top-1/2 left-0 size-4.5 -translate-y-1/2 text-ar-texto-suave"
       />
       {/* La cruz que dibuja el navegador es chica y no está en todos: va la de abajo. */}
       <input
@@ -54,7 +54,7 @@ export function Buscador({ valor, alCambiar, cantidad }: Props) {
         onChange={(evento) => {
           alCambiar(evento.target.value);
         }}
-        className={`block min-h-11 w-full appearance-none border-b border-ar-oro-700 bg-transparent pl-7.5 font-ar-texto text-ar-m text-ar-texto italic anillo-foco placeholder:text-ar-m placeholder:text-ar-texto-suave placeholder:opacity-100 pointer-coarse:text-ar-l [&::-webkit-search-cancel-button]:hidden ${valor === "" ? "" : "pr-30"}`}
+        className={`block min-h-11 w-full appearance-none border-b border-ar-texto-suave bg-transparent pl-7.5 font-ar-texto text-ar-m text-ar-texto italic anillo-foco placeholder:text-ar-m placeholder:text-ar-texto-suave placeholder:opacity-100 pointer-coarse:text-ar-l [&::-webkit-search-cancel-button]:hidden ${valor === "" ? "" : "pr-30"}`}
       />
       {/*
        * Siempre está, para que el lector de pantalla anuncie el cambio. A la vista,
@@ -79,7 +79,7 @@ export function Buscador({ valor, alCambiar, cantidad }: Props) {
             // Este botón desaparece con el texto: sin esto, el foco se pierde.
             entrada.current?.focus();
           }}
-          className="absolute top-0 right-0 grid size-11 cursor-pointer touch-manipulation place-items-center rounded-ar text-ar-texto-suave anillo-foco hover:text-ar-oro-700 motion-safe:transition-colors motion-safe:duration-200"
+          className="absolute top-0 right-0 grid size-11 cursor-pointer touch-manipulation place-items-center rounded-ar text-ar-texto-suave anillo-foco hover:text-ar-celeste-700 motion-safe:transition-colors motion-safe:duration-200"
         >
           <Icono nombre="x" className="size-4.5" />
         </button>

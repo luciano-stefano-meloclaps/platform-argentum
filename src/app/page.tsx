@@ -26,11 +26,11 @@ export default async function PaginaInicio() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12 p-6">
         <Portada
           fondo={
-            // Centrado y apoyado en la línea celeste del marco. Mide 620px y no los 820 del diseño, para
+            // Centrado y siempre al 20%, porque los botones le pasan por delante. Mide 620px y no los 820 del diseño, para
             // empezar debajo de la bajada: sin la pregunta de muestra (#278), el encabezado es más bajo.
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3.75 left-1/2 ar-sol w-9/10 max-w-155 -translate-x-1/2 text-ar-filete-oro-tenue md:bottom-4.75"
+              className="pointer-events-none absolute bottom-3.75 left-1/2 ar-sol w-9/10 max-w-155 -translate-x-1/2 opacity-20 md:bottom-4.75"
             />
           }
         >
@@ -42,7 +42,7 @@ export default async function PaginaInicio() {
               </p>
             )}
             <h1 id="titulo-inicio" className="font-ar-titulo text-ar-capitulo text-balance">
-              La Argentina, <em className="text-ar-oro-700">capítulo</em> por capítulo.
+              La Argentina, <em>capítulo</em> por capítulo.
             </h1>
             <p className="max-w-130 text-ar-xl text-pretty italic">
               Fichas para leer el país a través de su gente: quién fue cada uno, qué hizo y qué tiempo le tocó vivir.

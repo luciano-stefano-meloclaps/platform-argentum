@@ -1,7 +1,11 @@
 # 0033 — «La Biblia» es el sistema de diseño, y las pantallas del CTO se copian
 
-- **Estado:** Aceptado — **supersede** al
-  [ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)
+- **Estado:** Aceptado — supersedido parcialmente por
+  [0035](0035-el-dorado-se-gana-y-la-firma-es-el-chaflan.md): el dorado queda solo
+  para el sol y lo que se gana, el chaflán reemplaza al doble filete (filas
+  «Lámina» y «Botón primario» de la tabla), y la sección «Correcciones de
+  accesibilidad» se lee allá, entera
+- **Supersede** al [ADR 0032](0032-el-sistema-de-diseno-argentum-es-la-fuente.md)
 - **Fecha:** 2026-12-24
 - **Decide:** el CTO, qué sistema rige y con qué modo sale; el
   `super-architect`, cómo se aplica acá y las correcciones de accesibilidad

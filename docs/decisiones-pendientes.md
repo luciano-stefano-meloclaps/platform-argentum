@@ -470,3 +470,22 @@ decide el CTO.
 
 **Regla interina.** No se escribe ningún descriptor por adelantado ni se agrega el
 capítulo a los **datos**. Un capítulo sin fichas se muestra como dice el ADR 0034.
+
+---
+
+## 15. La forma y la letra de los botones
+
+**Qué está pendiente.** El CTO armó una hoja con diez formas de botón y tres
+letras. ¿Se queda la de hoy, o elige otra?
+
+**Por qué no se decide hoy.** Es gusto, y eso es siempre suyo
+(`docs/agents/ciclo-de-trabajo.md`). En la hoja, dos formas llevan la nota «El que
+te gustó», «Chaflán» y «Libro», pero ninguna pasó a la Biblia.
+
+**Disparador.** El CTO elige una, o publica una Biblia con otro botón.
+
+**Regla interina.** Rige el botón de la Biblia vigente (ADR 0035): una línea de
+1px, esquina de 4px y letra Montserrat en mayúsculas. No es el que tenía el sitio
+al abrir #301, que llevaba un segundo filete adentro. Todos los botones salen de
+`src/app/_componentes/botones.ts`, así que cambiarlos después toca un solo
+archivo, más el «Ver más» de la lámina.

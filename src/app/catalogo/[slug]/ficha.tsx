@@ -44,19 +44,19 @@ function PortadaDeFicha({ ficha }: Readonly<{ ficha: DatosDeLaFicha }>) {
         </a>
       </div>
 
-      {retrato === undefined ? <SinRetrato capitulo={capitulo} /> : <Retrato retrato={retrato} />}
+      {retrato === undefined ? <SinRetrato capitulo={capitulo} /> : <Retrato retrato={retrato} capitulo={capitulo} />}
     </div>
   );
 }
 
-/* El marco dorado del retrato. En una sola columna se limita, para que no ocupe toda la pantalla. */
+/* El marco del retrato. En una sola columna se limita, para que no ocupe toda la pantalla. */
 const ANCHO_DEL_MARCO = "w-full max-md:max-w-100";
-const MARCO = "border border-ar-oro bg-ar-tarjeta p-2";
+const MARCO = "ar-chaflan p-3";
 
-function Retrato({ retrato }: Readonly<{ retrato: DatosDelRetrato }>) {
+function Retrato({ retrato, capitulo }: Readonly<{ retrato: DatosDelRetrato; capitulo: Capitulo }>) {
   return (
     <figure className={`flex flex-col gap-3 ${ANCHO_DEL_MARCO}`}>
-      <div className={MARCO}>
+      <div className={`${MARCO} ${capitulo.color.marco}`}>
         {/*
          * Un retrato entero no llena el 4:5. Multiplicado, el blanco de la foto
          * toma el crema de la ventana y no se ve dónde termina. En alto contraste
@@ -94,7 +94,7 @@ function Retrato({ retrato }: Readonly<{ retrato: DatosDelRetrato }>) {
  */
 function SinRetrato({ capitulo }: Readonly<{ capitulo: Capitulo }>) {
   return (
-    <div aria-hidden="true" className={`${MARCO} ${ANCHO_DEL_MARCO}`}>
+    <div aria-hidden="true" className={`${MARCO} ${ANCHO_DEL_MARCO} ${capitulo.color.marco}`}>
       <div
         className={`grid aspect-3/2 place-items-center md:aspect-4/5 ${capitulo.color.texto} ${capitulo.color.tinte}`}
       >

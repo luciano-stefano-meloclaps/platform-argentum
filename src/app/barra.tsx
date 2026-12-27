@@ -23,12 +23,12 @@ const transicion = "motion-safe:transition-colors motion-safe:duration-200";
  */
 const clasesPalabra = `font-ar-rotulo text-ar-s font-semibold tracking-ar uppercase decoration-1 underline-offset-13 ${transicion}`;
 const clasesReposo =
-  "text-ar-texto group-hover:text-ar-oro-700 group-hover:underline group-hover:decoration-ar-oro";
-const clasesActivo = "text-ar-oro-700 underline decoration-ar-oro-700";
+  "text-ar-texto group-hover:text-ar-celeste-700 group-hover:underline";
+const clasesActivo = "text-ar-marino underline decoration-ar-celeste-700";
 
 /**
- * La barra del sitio: «Ir al contenido», la marca, los destinos y el filete
- * de oro debajo. Va dentro del `<header>` de cada pantalla, que es quien le da el
+ * La barra del sitio: «Ir al contenido», la marca, los destinos y una
+ * línea debajo. Va dentro del `<header>` de cada pantalla, que es quien le da el
  * ancho y el fondo, porque el diseño la usa en dos lugares:
  *
  * - adentro del marco, en las pantallas que abren con portada (`Portada`);
@@ -46,7 +46,7 @@ const clasesActivo = "text-ar-oro-700 underline decoration-ar-oro-700";
  */
 export function Barra({ seccion, interior = false }: UbicacionEnLaBarra) {
   return (
-    <div className="relative flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-ar-filete-oro pt-2 pb-4 md:pb-6">
+    <div className="relative flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-ar-linea pt-2 pb-4 md:pb-6">
       {/*
        * Oculto hasta que recibe foco, y ahí ocupa el lugar de la marca, que se
        * vuelve transparente (`peer`). Con este texto y este relleno termina antes
@@ -62,7 +62,7 @@ export function Barra({ seccion, interior = false }: UbicacionEnLaBarra) {
 
       <Link
         href="/"
-        className={`flex min-h-11 touch-manipulation items-center gap-3 rounded-ar font-ar-titulo text-ar-2xl leading-ar-display text-ar-texto hover:text-ar-oro-700 peer-focus:opacity-0 anillo-foco ${transicion}`}
+        className={`flex min-h-11 touch-manipulation items-center gap-3 rounded-ar font-ar-titulo text-ar-2xl leading-ar-display text-ar-texto hover:text-ar-celeste-700 peer-focus:opacity-0 anillo-foco ${transicion}`}
       >
         <span aria-hidden="true" className="ar-escarapela" />
         <span translate="no">Argentum</span>

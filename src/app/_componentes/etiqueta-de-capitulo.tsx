@@ -1,7 +1,7 @@
 import type { Capitulo } from "../capitulos";
 
-/* Sobre `noche` ningún color de capítulo se lee: va en oro. */
-const SOBRE_NOCHE = { texto: "text-ar-oro", rombo: "text-ar-oro", tinte: "" };
+/* Sobre `noche` va en crema, y no en el color del capítulo, porque así lo decide el ADR 0035. */
+const SOBRE_NOCHE = { texto: "text-ar-crema", rombo: "text-ar-crema", tinte: "" };
 
 /** El capítulo de una entidad, en su color y con su rombo. La llevan la lámina, la ficha y la tarjeta. */
 export function EtiquetaDeCapitulo({

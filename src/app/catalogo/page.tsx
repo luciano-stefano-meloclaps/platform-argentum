@@ -25,10 +25,10 @@ export default async function PaginaCatalogo() {
         <Portada
           seccion="catalogo"
           fondo={
-            // Se apoya en la línea celeste del marco. En celular el texto termina más arriba, para no taparlo.
+            // Desde 1200px va pleno, porque nada lo toca. En celular el texto termina más arriba, para no taparlo.
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-6 bottom-3.75 ar-sol w-60 text-ar-filete-oro-tenue md:right-14 md:bottom-4.75 md:w-95"
+              className="pointer-events-none absolute right-6 bottom-3.75 ar-sol ar-sol-fondo w-60 md:right-14 md:bottom-4.75 md:w-95"
             />
           }
         >
