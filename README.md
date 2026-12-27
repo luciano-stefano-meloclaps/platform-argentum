@@ -6,12 +6,11 @@ Catálogo web sobre Argentina, con prosa épica de registro alto.
 > Existen tres módulos: `catalogo`, con la tabla `entidad`, el registro de
 > descriptores y la primera ficha curada (`contenido/procer/manuel-belgrano.ts`);
 > `identidad`, con cuentas de email y contraseña o Google sobre Better Auth
-> (ADR 0019); y `aprendizaje`, que genera el mazo de tarjetas desde el catálogo
-> y todavía no genera el quiz (#268). `/catalogo`, `/catalogo/[slug]` y
-> `/tarjetas` se sirven contra los módulos reales, y `/ingresar` y `/registrarse`
+> (ADR 0019); y `aprendizaje`, que genera desde el catálogo el mazo de tarjetas
+> y las preguntas del quiz. `/catalogo`, `/catalogo/[slug]`, `/tarjetas` y
+> `/quiz` se sirven contra los módulos reales, y `/ingresar` y `/registrarse`
 > contra `identidad`; el inicio de sesión en producción espera la configuración
-> de sus variables (#123). **Todavía no existen** `moderacion` ni `progreso`. Las
-> pantallas de `/quiz` y `/quiz/resultado` son presentación con datos simulados.
+> de sus variables (#123). **Todavía no existen** `moderacion` ni `progreso`.
 > La arquitectura y el stack están decididos en [`docs/adr/`](docs/adr/).
 
 ## Qué es
