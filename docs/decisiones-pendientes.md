@@ -160,57 +160,41 @@ prosa:
 
 ---
 
-## 4. El contrato del quiz en el módulo `aprendizaje`
+## 4. El contrato del módulo `aprendizaje` — resuelta
 
-**La parte de las tarjetas está resuelta (2026-12-27, #267).** El módulo existe y
-su contrato es el encabezado de `src/aprendizaje/aprendizaje.ts`: `obtenerMazo()`
-devuelve el único **mazo**, ya mezclado. Lo diseñó el `backend-specialist` y no
-lleva ADR: es una función sin nada persistido, barata de revertir, y aplica lo
-que ya fijan los ADR 0016, 0026, 0031 y 0034. Con eso queda respondida también la
-nota #92 en lo que era del mazo (`decisiones-menores.md` §3).
+**Las tarjetas, el 2026-12-27 con #267; el quiz, el mismo día con #268.** El
+contrato es el encabezado de `src/aprendizaje/aprendizaje.ts`. Lo diseñó el
+`backend-specialist` y no lleva ADR: son dos funciones sin nada persistido,
+baratas de revertir, que aplican los ADR 0016, 0026, 0031 y 0034.
 
-**Qué está pendiente.** ¿Qué función suma `aprendizaje` para el **quiz**, con qué
-firma, y qué le devuelve a la capa web para una **partida** y sus preguntas?
+- **`obtenerMazo()`** devuelve el único **mazo**, ya mezclado.
+- **`obtenerQuiz()`** devuelve `{ preguntas, preguntasPorPartida }`: todas las
+  preguntas que da el catálogo, siempre las mismas y en el mismo orden, y el
+  máximo de una **partida** (diez).
 
-**Por qué no se decide hoy.** Porque su rebanada (#268) no arrancó, y la
-información que haría falta aparece recién ahí. Lo que es de producto ya lo cerró
-el [ADR 0031](adr/0031-alcance-del-mvp.md): las preguntas **se generan** desde el
-catálogo, no se curan a mano, y en el MVP **no se guarda nada** de una respuesta.
+Del encuadre del `super-architect` se aceptó todo: los tres campos, los
+**distractores** del mismo tipo, sin pista ni explicación, la lectura por
+`listarPorTipo`, y la corrección en el navegador. Lo que se precisó al diseñar:
 
-Los mocks de `src/app/quiz/quiz-pregunta.datos.ts` y
-`src/app/quiz/resultado/resultado-quiz.datos.ts` (este último, también para
-`progreso`) dicen en su encabezado que anticipan la firma de la consulta real.
-Nadie aprobó esa firma. Es la decisión que se toma sola por acumulación, y por
-eso existe esta entrada. El mock de `src/app/tarjetas/` se va con la pantalla de
-#267.
+- **La partida la sortea la pantalla, en el navegador.** El módulo no corta a
+  diez: la página se prerenderiza, y un corte fijo dejaría siempre afuera las
+  mismas preguntas.
+- **Nadie a quien el resumen nombra es distractor de ese resumen.** El de Güemes
+  nombra a San Martín, así que con cuatro fichas esa pregunta no se genera.
+- **La correcta viaja como texto**, no como posición: la pantalla puede volver a
+  mezclar las opciones.
 
-**Disparador.** El arranque de #268. El contrato se diseña ahí, con el
-`backend-specialist`, y si merece un ADR se escribe **antes** de la primera
-función del quiz, no durante.
+**Limitación conocida: una pregunta puede responder a otra.** El resumen de San
+Martín dice que murió en 1850, y otra pregunta es el año de su muerte. Pasa lo
+mismo con el de Güemes, cuando haya fichas para generar su pregunta de resumen.
+El módulo no lo evita: las dos pueden salir en la misma partida.
 
-**Regla interina.** **Los mocks no son contrato.** El del quiz se diseña mirando
-el problema y no los archivos de la capa web; si la firma que sale es distinta,
-la que se cambia es la de las pantallas. Mientras tanto, ningún archivo nuevo
-puede citar a `obtenerQuizMock` como si fuera la interfaz del módulo, ni a
-`obtenerMazoDeRepaso`, que nunca lo fue. Un `*.datos.ts` nuevo que anticipe una
-firma tiene que decir en su encabezado que es simulada.
+**La regla que sigue vigente: los mocks no son contrato.** La firma la define el
+módulo; si la de una pantalla es distinta, cambia la de la pantalla. Un
+`*.datos.ts` nuevo que anticipe una firma dice en su encabezado que es simulada.
+Vale hoy para `progreso`, que todavía no existe.
 
-**Encuadre para el arranque.** Las preguntas que hay que cerrar antes de escribir
-código. La marcada «producto» **ya la decidió el CTO** (ADR 0031). El resto de la
-columna derecha es **recomendación del `super-architect`, no decisión**: el
-contrato lo diseña el `backend-specialist` al arrancar.
-
-| Pregunta | Recomendación |
-| -------- | ------------- |
-| ¿De qué campos sale una pregunta? | De `anioDeNacimiento`, `anioDeMuerte` y `resumen` (de quién habla). `nombreCompleto` contiene la respuesta. `contexto` y `semblanza` son prosa libre: sacarles una pregunta es redactarla. La imagen, no por ahora: la de Belgrano es provisoria |
-| ¿Qué pasa si falta un dato? | No se genera esa pregunta. `anioDeMuerte` es opcional |
-| ¿El `resumen` puede delatar la respuesta? | Hoy ninguno de los cuatro nombra a su prócer, pero nada lo garantiza. Las tarjetas ya descartan el que nombra a su entidad por el apellido; el quiz necesita lo mismo. Ojo: el de San Martín y el de Güemes dicen el año de su muerte, así que no sirven de pista para esa pregunta |
-| ¿De dónde salen los distractores? | De otras entidades del mismo tipo (`CONTEXT.md`), sin valores repetidos ni iguales al correcto. Con cuatro opciones hacen falta cuatro entidades con el dato; si no alcanzan, la pregunta no se genera |
-| ¿Cuántas preguntas tiene una partida? (producto) | Hasta diez, y menos si no alcanzan. Cinco próceres dan quince como máximo: tres por ficha |
-| ¿Y la pista y la explicación del mock del quiz? | Salen: ningún campo las sostiene. Tras responder, el dato correcto y el enlace a la ficha |
-| ¿De dónde lee el módulo? | De la interfaz de `catalogo` (`listarPorTipo`), nunca de la tabla `entidad` ni de `contenido/` |
-| ¿Dónde está el azar? | Fuera de la generación, que es determinista y se prueba sin sorteos. Si se sorteara al prerenderizar, el orden quedaría congelado en el build (ADR 0016, Regla 5) |
-| ¿Quién corrige y dónde vive la partida? | La respuesta correcta viaja con la pregunta y la partida vive en la memoria de la pestaña. No hay competencia ni nada guardado que proteger, y evita una Server Action |
+La entrada queda como marcador, para no renumerar las demás.
 
 ---
 

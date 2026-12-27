@@ -16,7 +16,8 @@ viejo.
     Auth, con email y contraseña más Google (ADR 0019 y 0020). En producción
     espera sus variables de Vercel (#123).
   - `aprendizaje`: punto de entrada `src/aprendizaje/aprendizaje.ts`, con
-    `obtenerMazo`, que genera las tarjetas desde `catalogo`. El quiz falta (#268).
+    `obtenerMazo` y `obtenerQuiz`, que generan las tarjetas y las preguntas del
+    quiz desde `catalogo`.
 - **Todavía no existen** `moderacion` ni `progreso`.
 
 **El árbol se entrega verde.** Quien termina un ticket corre esto antes de

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useReducer, useRef, type MouseEvent, type MouseEventHandler, type Ref } from "react";
 
 import { BOTON_NEUTRO_CHICO, BOTON_PRIMARIO, BOTON_SECUNDARIO } from "../_componentes/botones.ts";
+import { esDobleToque } from "../_componentes/doble-toque.ts";
 import { EstadoVacio } from "../_componentes/estado-vacio.tsx";
 import { FileteConSol } from "../adornos.tsx";
 import { Icono } from "../iconos.tsx";
-import { esDobleToque, estadoInicialDelMazo, reducirMazo, type AccionDelMazo } from "./mazo.ts";
+import { estadoInicialDelMazo, reducirMazo, type AccionDelMazo } from "./mazo.ts";
 import { Tarjeta } from "./tarjeta.tsx";
 import type { TarjetaDelMazo } from "./tarjetas-repaso.datos";
 

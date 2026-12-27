@@ -416,11 +416,11 @@
  *   --radius-*  → rounded-*
  *   --shadow-*  → shadow-*
  *
- * Los nombres de la marca (`--celeste-400`, `--texto-titulo`, `--type-h1`,
+ * Los nombres de la marca (`--celeste-600`, `--texto-titulo`, `--type-h1`,
  * `--space-md`, `--sombra-sm`, `--borde-default`) no traen ese prefijo, así
  * que quedan traducidos, no copiados. Resumen de las adaptaciones:
  *
- *   --celeste-400   → --color-celeste-400   (namespace --color-*)
+ *   --celeste-600   → --color-celeste-600   (namespace --color-*)
  *   --texto-titulo  → --color-texto-titulo  (namespace --color-*)
  *   --type-h1       → --text-h1             (--type-* no es un namespace de
  *                                            Tailwind; --text-* sí lo es, y
@@ -432,8 +432,8 @@
  *                                            traducirlo a "shadow": es el
  *                                            nombre que eligió la marca,
  *                                            igual que "borde" en vez de
- *                                            "border" más abajo)
- *   --radius-sm     → --radius-sm           (el namespace ya se llama
+ *                                            "border")
+ *   --radius-md     → --radius-md           (el namespace ya se llama
  *                                            "radius": sin cambio de
  *                                            nombre, pero sobrescribe el
  *                                            valor por defecto de Tailwind)
@@ -441,8 +441,8 @@
  *                                            "font": sin cambio)
  *   --borde-default → sin namespace propio: Tailwind v4 no tiene un
  *                     namespace de borde compuesto (ancho + estilo + color
- *                     en un solo valor). Se descompone — ver la sección
- *                     "Bordes" más abajo.
+ *                     en un solo valor). El color es un --color-* y el
+ *                     ancho lo da la utilidad `border`.
  *
  * Lo que NO hace este archivo: no carga las fuentes (eso es
  * `next/font/google` en `src/app/layout.tsx`, ADR 0008 corrección 5) y no
@@ -455,39 +455,9 @@
  * ============================================================================
  */
 @theme {
-  /* --- Celeste — primario (sistema de diseño, §3) --- */
-  --color-celeste-50:  #EAF4FE; /* fondos de página, cabeceras suaves */
-  --color-celeste-150: #BFE0FC; /* bordes sobre fondos celeste */
-
-  /*
-   * --celeste-400 es el color de marca, protagonista visual — pero es
-   * SUPERFICIE, nunca fondo de texto (ADR 0008). Blanco encima da 2.46:1 y
-   * no hay corrección de hex que lo salve sin perder el color de marca: la
-   * franja de la tarjeta de contenido es decorativa. Si alguna vez lleva
-   * texto, va en --color-texto-titulo (4.77:1) o --color-celeste-900
-   * (4.56:1) — nunca blanco, y nunca --color-texto-sobre-celeste.
-   */
-  --color-celeste-400: #5DADE2;
-
-  /*
-   * --celeste-600 queda para superficies y bordes SIN texto encima: blanco
-   * a 13–14px sobre #1E96F5 da 3.12:1 y no pasa AA. El botón primario usa
-   * --celeste-700, no este.
-   */
-  --color-celeste-600: #1E96F5;
-
-  /*
-   * --celeste-700 (ADR 0008 — no existía en la marca original). Fondo del
-   * botón primario. Blanco encima: 4.56:1, medido con la fórmula WCAG
-   * (luminancia relativa, canales linealizados) — ver "Contraste
-   * verificado" en el informe del ticket #26.
-   */
-  --color-celeste-700: #0978D0;
-
+  /* --- Celeste (sistema de diseño, §3) --- */
   --color-celeste-text: #0A5FA8; /* texto y links sobre blanco o crema */
-
-  /* Texto oscuro sobre celeste claro, y fondo del panel invertido del resultado del quiz. */
-  --color-celeste-900: #0A3D66;
+  --color-celeste-600: #1E96F5; /* sin uso */
 
   /* Sin uso: era de la cinta del header, que se retiró en el #125. */
   --color-celeste-cinta: #4FA8DE;
@@ -500,13 +470,13 @@
   /*
    * --dorado-text (ADR 0008): #C98A00 → #9A6900. Verificado: sobre
    * --color-dorado-bg da 4.52:1 (coincide con el número del ADR). Sobre
-   * --color-blanco da ~4.78:1. Medido también sobre --color-crema —el
+   * blanco da ~4.78:1. Medido también sobre --color-crema —el
    * propio documento de marca declara ese contexto en su §3 ("texto
    * dorado sobre fondo crema o blanco")— y da ~4.48:1: por debajo del
    * piso AA para texto normal (aunque muy por encima del piso AA-large,
    * 3:1). El ADR presenta este valor como si resolviera los dos contextos
    * a la vez, pero mi medición sobre --crema queda corta. Hasta que se
-   * revise: restringir este token a --color-dorado-bg o --color-blanco;
+   * revise: restringir este token a --color-dorado-bg o blanco;
    * no usarlo como texto corrido sobre --color-crema.
    */
   --color-dorado-text: #9A6900;
@@ -515,18 +485,14 @@
    * --- Dorado institucional — acento de marca v2 (ADR 0015, giro
    * museístico): próceres, cifras destacadas, marcos. Familia de tokens
    * DISTINTA de `--color-dorado-*` de arriba, que sigue rigiendo sin
-   * cambios para logros y ligas (v1, no se toca). `--color-accent` y
-   * `--color-accent-600` son decorativos —filete, superficie, borde— y
-   * NUNCA van como color de texto: el dorado base sobre `--color-crema` da
-   * 1.93:1, muy por debajo de AA. `--color-accent-700` y `--color-accent-800`
-   * sí son texto, derivados bajando *lightness* en HSL conservando tono y
-   * saturación, mismo método que corrigió `--color-dorado-text` en el ADR
-   * 0008. Valores citados de `sistema-de-diseno-v2.md` §3, no recalculados
-   * acá.
+   * cambios para logros y ligas (v1, no se toca). `--color-accent-300`
+   * es fondo de hover, nunca texto sobre claro. `--color-accent-700` y
+   * `--color-accent-800` sí son texto, derivados bajando *lightness* en HSL
+   * conservando tono y saturación, mismo método que corrigió
+   * `--color-dorado-text` en el ADR 0008. Valores citados de
+   * `sistema-de-diseno-v2.md` §3, no recalculados acá.
    */
-  --color-accent:     #E0AC4C; /* decorativo — filete, superficie, ícono; NUNCA fondo de texto */
   --color-accent-300: #F7DE9B;
-  --color-accent-600: #D99A26; /* decorativo/borde — NUNCA texto */
 
   /* --color-accent-700: texto y borde — sobre --color-crema da 4.58:1 (ADR 0015 §3). */
   --color-accent-700: #94691A;
@@ -540,48 +506,15 @@
   --color-laurel-text:  #4B6A2C;
   --color-laurel-dark:  #33471F;
 
-  /* --- La única categoría de contenido (§3) que sigue en uso, en el quiz --- */
-  --color-cat-proceres-bg:      #EAF0DF;
-  --color-cat-proceres-borde:   #D6E2C2;
-  --color-cat-proceres-text:    #4B6A2C;
-
-  /*
-   * --- Acento morado de repaso (ticket #91) ---
-   * Lo usa el resultado del quiz (`resultado-quiz.tsx`). #6B3FA0 da 5.98:1
-   * sobre #EDE4F5 y 7.38:1 sobre blanco.
-   */
-  --color-acento-repaso-100: #EDE4F5;
-  --color-acento-repaso-700: #6B3FA0;
-
   /* --- Neutrales cálidos (§3) — la clave anti-gubernamental --- */
-  --color-crema:             #FBF7F0; /* fondo de página principal — nunca blanco puro */
-  --color-blanco:            #FFFFFF; /* tarjetas y superficies elevadas */
-  --color-arena-borde:       #EDE4D6; /* bordes de tarjetas sobre blanco/crema */
-  --color-arena-borde-suave: #F5EFE4; /* divisores finos */
+  --color-crema: #FBF7F0; /* fondo de página principal — nunca blanco puro */
 
   /* --- Textos (§3) --- */
   --color-texto-titulo:     #1F3B4D; /* títulos, nombres, valores destacados */
   --color-texto-cuerpo:     #4A4235; /* párrafos de contenido */
   --color-texto-secundario: #6B5D4A; /* subtítulos, descripciones */
 
-  /* --texto-terciario (ADR 0008): #8A7B66 → #7E705D. Sobre --color-crema: 4.51:1 (medido). */
-  --color-texto-terciario: #7E705D;
-
-  /*
-   * ADR 0008: deja de ser válido sobre --color-celeste-400 (blanco ahí da
-   * 2.46:1). Solo aplica sobre --color-celeste-700 o --color-celeste-900.
-   */
-  --color-texto-sobre-celeste: #FFFFFF;
-
-  /* --- Feedback (§3) — reservados, no usar para categorías --- */
-  /* --ok (ADR 0008): #2E7D5B → #2E7C5A. Sobre --color-ok-bg: 4.53:1 (medido). */
-  --color-ok:    #2E7C5A;
-  --color-ok-bg: #E9F5EF;
-
-  /* --error (ADR 0008): #C94A4A → #C23A3A. Sobre --color-error-bg: 4.53:1 (medido). */
-  --color-error:    #C23A3A;
-  --color-error-bg: #FBE9E9;
-
+  /* --- Feedback (§3) --- */
   /* --alerta (ADR 0008): #B26A00 → #9F5F00. Sobre --color-alerta-bg: 4.52:1 (según el ADR; no remedido en este ticket). */
   --color-alerta:    #9F5F00;
   --color-alerta-bg: #FBF0DA;
@@ -602,17 +535,14 @@
    * luminancia relativa, piso no-texto 3:1 de WCAG 1.4.11 — un anillo de
    * foco no es texto):
    *   sobre --color-crema/--color-bg (#FBF7F0): 4.58:1 (ya medido, ADR 0015)
-   *   sobre --color-blanco (#FFFFFF):           4.89:1 (medido en este ticket)
-   *   sobre --color-celeste-900 (panel invertido): 2.29:1 — FALLA el piso de
-   *     3:1. No usar --color-foco dentro de un panel invertido.
+   *   sobre blanco (#FFFFFF):                   4.89:1 (medido en este ticket)
    */
   --color-foco: var(--color-accent-700);
 
   /*
    * Grosor y separación del anillo (2px / 2px) se aplican con las
    * utilidades estáticas de Tailwind `outline-2 outline-offset-2` — mismo
-   * criterio que ya resuelve --borde-default con la utilidad `border` más
-   * abajo: el token resuelve el color, la utilidad estática resuelve ancho
+   * criterio que --borde-default con la utilidad `border`: el token resuelve el color, la utilidad estática resuelve ancho
    * y estilo, y ninguna pantalla escribe ninguno de los dos a mano. Uso:
    * `outline-2 outline-offset-2 outline-foco`. Documentado con su regla de
    * aplicación completa en sistema-de-diseno-v2.md §6, "Foco visible y objetivo
@@ -696,24 +626,6 @@
   --text-button--line-height: 1;
   --text-button--font-weight: 600;
 
-  /*
-   * type-chip: el documento de marca se contradice consigo mismo en el
-   * letter-spacing — §4 (escala tipográfica) declara 0.06em, el
-   * componente "Chip de categoría" en §7 declara 0.05em. Uso el valor de
-   * §4 porque es la escala tipográfica, que es la fuente de este token; si
-   * el chip construido necesita 0.05em, es una corrección al documento de
-   * marca, no a este archivo. §4 tampoco declara line-height para este
-   * token: asumo 1 (mismo criterio que --text-button). La versalita
-   * ("VERSALITA" en el documento) no es una propiedad que Tailwind
-   * empareje en --text-*: se aplica en el componente con la utilidad
-   * `uppercase`, que es la aproximación disponible sin instalar nada ni
-   * escribir una utilidad nueva.
-   */
-  --text-chip: 11px;
-  --text-chip--line-height: 1;
-  --text-chip--font-weight: 600;
-  --text-chip--letter-spacing: 0.06em;
-
   --text-meta: 12px;
   --text-meta--line-height: 1.5;
   --text-meta--font-weight: 500;
@@ -727,7 +639,6 @@
    * con el "space" de la marca). No toca la variable base `--spacing` de
    * Tailwind, la que multiplica p-4, gap-8, w-17, etc.: esto es aditivo.
    */
-  --spacing-xs:  4px;
   --spacing-sm:  8px;
   --spacing-md:  12px;
   --spacing-lg:  16px;
@@ -757,7 +668,7 @@
    * "Audiencia y voz").
    *
    * Separación mínima entre dos objetivos táctiles adyacentes que ya
-   * cumplen este mínimo: --spacing-xs (4px) de espacio libre entre sus
+   * cumplen este mínimo: 4px de espacio libre entre sus
    * bordes. No hace falta más: a 44px ya se supera con margen el radio de
    * 24px de la excepción de espaciado de WCAG 2.5.8, que solo se activa
    * para objetivos más chicos que el mínimo — algo que este sistema no
@@ -773,9 +684,9 @@
    * `node_modules/tailwindcss/dist/lib.mjs`, build 4.3.3: la entrada
    * `["max-w", ["--max-width", "--spacing", "--container"], "max-width"]`).
    * Se queda con la primera que exista y no sigue buscando. Como arriba
-   * definimos `--spacing-xs/sm/md/lg/xl/2xl` para `px-*`/`py-*`/`gap-*`
+   * definimos `--spacing-sm/md/lg/xl/2xl` para `px-*`/`py-*`/`gap-*`
    * —y tienen que seguir existiendo, esos tokens son de la marca (§5)—,
-   * `max-w-xs`, `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` y `max-w-2xl`
+   * `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` y `max-w-2xl`
    * quedaban atrapados en el segundo escalón, resolviendo contra el
    * espaciado (ej. `max-w-2xl` → 32px) en vez de contra el ancho de
    * contenedor que evidentemente se pretende (42rem). Efecto real: texto
@@ -802,7 +713,6 @@
    * que permita interceptarlas del mismo modo, y sin uso hoy en el
    * código). Quedan documentados como riesgo residual, no como bug abierto.
    */
-  --max-width-xs:  var(--container-xs);
   --max-width-sm:  var(--container-sm);
   --max-width-md:  var(--container-md);
   --max-width-lg:  var(--container-lg);
@@ -815,7 +725,7 @@
    * ==========================================================================
    * Namespace --radius-*: coincide letra por letra con el nombre de la
    * marca. OJO: esto SOBRESCRIBE los valores por defecto de Tailwind para
-   * rounded-sm/md/lg/xl (que traen 4/6/8/12px de fábrica) — es
+   * rounded-md/xl (que traen 6/12px de fábrica) — es
    * intencional: cualquier `rounded-md` en el código va a usar el radio de
    * Argentum, no el genérico de Tailwind. --radius-full es documentación
    * de referencia: `rounded-full` de Tailwind ya usa
@@ -824,30 +734,9 @@
    * disponible como `var(--radius-full)` para el caso puntual que la
    * necesite explícita.
    */
-  --radius-sm:   8px;  /* chips, badges, botones chicos */
   --radius-md:   12px; /* tarjetas de categoría */
-  --radius-lg:   14px; /* bloques de estadística */
   --radius-xl:   16px; /* tarjeta principal de contenido */
   --radius-full: 9999px; /* pills y avatares — ver nota arriba */
-
-  /*
-   * ==========================================================================
-   * Bordes (§6)
-   * ==========================================================================
-   * La marca declara --borde-default y --borde-strong como shorthand
-   * compuesto ("1px solid #hex"). Tailwind v4 no tiene un namespace de
-   * borde compuesto (ancho + estilo + color en una sola utilidad): el
-   * color de borde es lo único que vive en un namespace (--color-*), y el
-   * ancho/estilo los aporta la utilidad estática `border` de Tailwind
-   * (1px solid por defecto). Uso: `border border-borde-strong`.
-   *
-   * El sistema de diseño también documenta --borde-celeste en su §6
-   * (1px solid #CFE4F8, el mismo valor que --color-celeste-150), pero no
-   * está en la lista de la sección 11 y ninguna pantalla lo pide todavía:
-   * no lo agrego acá. Cuando haga falta, sigue el mismo patrón:
-   * --color-borde-celeste: var(--color-celeste-150).
-   */
-  --color-borde-strong:  #D6CAB8; /* énfasis, hover */
 
   /*
    * ==========================================================================
@@ -855,7 +744,7 @@
    * ==========================================================================
    * Namespace --shadow-*. Se conserva la palabra "sombra" en vez de
    * traducirla a "shadow": es el nombre que eligió la marca, igual que
-   * "borde" en vez de "border" más arriba — los nombres de la marca son
+   * "borde" en vez de "border": los nombres de la marca son
    * los nombres de los tokens. Esto además deja intactos los shadow-sm/md/lg
    * por defecto de Tailwind en vez de pisarlos con valores tintados de
    * celeste que no coinciden con lo que ese nombre significa en el resto
@@ -864,47 +753,4 @@
   --shadow-sombra-sm: 0 1px 3px rgba(31, 59, 77, 0.06), 0 1px 2px rgba(31, 59, 77, 0.04);
   --shadow-sombra-md: 0 2px 8px rgba(31, 59, 77, 0.07);
   --shadow-sombra-lg: 0 4px 14px rgba(93, 173, 226, 0.12); /* sombra teñida de celeste */
-}
-
-/*
- * `.au-dark` — gradiente metálico de texto **para panel invertido** (fondo
- * `--color-celeste-900`). Primera implementación: la clase estaba
- * especificada en `sistema-de-diseno-v2.md` §143-155 y adoptada por el
- * ADR 0015, pero nunca había bajado a esta hoja de estilos porque ninguna
- * pantalla la consumía. Su primer consumidor real es la cifra de 96px de
- * la pantalla de resultado del quiz (ticket #106).
- *
- * Los stops son **los originales de v2, sin recalcular**, y eso es
- * deliberado: el gradiente vive sobre `--color-celeste-900`, y ahí el problema de
- * contraste se invierte: el dorado claro es el que pasa. El extremo
- * `#E8BE63` da **6.40:1** contra `#0A3D66` (ADR 0015), así que todo el
- * rango de stops —que solo se aclara desde ahí hacia el centro `#FFF3D0`—
- * pasa AA con margen. No se toca ninguno de los siete valores.
- *
- * No se mueve, así que no necesita bloque de `prefers-reduced-motion`.
- *
- * El fallback sólido **no puede ser `--color-accent-700`**: sobre
- * `--color-celeste-900` da 2.29:1 y no llega ni al piso no-texto de 3:1. Va
- * `--color-accent-300` (`#F7DE9B`), **8.48:1 sobre `#0A3D66`** (medido por el `brand-specialist` para el ticket #106,
- * es el mismo token del badge de liga de esa pantalla): un navegador sin
- * `background-clip: text` ve un dorado claro sólido que pasa AA, y queda
- * consistente con el resto del panel invertido. El
- * `-webkit-text-fill-color: transparent` es mecánica CSS: sin él el color sólido
- * pintaría por encima del recorte y el gradiente nunca se vería.
- */
-.au-dark {
-  background-image: linear-gradient(
-    100deg,
-    #e8be63 0%,
-    #f2d488 18%,
-    #f7de9b 36%,
-    #fff3d0 50%,
-    #f7de9b 64%,
-    #f2d488 82%,
-    #e8be63 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: var(--color-accent-300); /* fallback sólido, 8.48:1 sobre --color-celeste-900 */
-  -webkit-text-fill-color: transparent;
 }

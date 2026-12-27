@@ -1,36 +1,33 @@
 import type { Metadata } from "next";
 
-import { Header } from "../header.tsx";
-import { obtenerQuizMock } from "./quiz-pregunta.datos.ts";
-import { QuizPregunta } from "./quiz-pregunta.tsx";
+import { Barra } from "../barra.tsx";
+import { obtenerDatosDelQuiz } from "./quiz.datos.ts";
+import { Quiz } from "./quiz.tsx";
 
 /**
- * La pantalla "Quiz" (ticket #94): repaso de opción múltiple contra el mock
- * de `quiz-pregunta.datos.ts`. Presentación pura, sin conexión a ningún
- * módulo ni a la base: `aprendizaje` todavía no genera el quiz (#268).
+ * El quiz (ticket #268): una partida de hasta diez preguntas, de principio a fin.
  *
- * Server Component: solo lee el mock y se lo pasa al Client Component.
- * Ningún callback se pasa a propósito — no hay pantalla de destino más allá
- * del link a la ficha de la entidad, que `QuizPregunta` arma como navegación
- * real (`<Link>`), no como acción de cliente.
+ * Next la prerenderiza en el build, igual que las tarjetas: las preguntas salen
+ * siempre iguales, y el sorteo y la partida corren en el navegador.
  */
-
 export const metadata: Metadata = {
   title: "Quiz | Argentum",
+  description: "Jugá una partida de hasta diez preguntas sobre las fichas de Argentum.",
 };
 
-export default async function PaginaDeQuiz() {
-  const quiz = await obtenerQuizMock();
+export default async function PaginaDelQuiz() {
+  const quiz = await obtenerDatosDelQuiz();
 
   return (
-    <>
-      <Header seccion="quiz" />
-      <QuizPregunta
-        pregunta={quiz.pregunta}
-        progreso={quiz.progreso}
-        aciertos={quiz.aciertos}
-        errores={quiz.errores}
-      />
-    </>
+    <div className="ar-pantalla">
+      <div className="mx-auto flex max-w-295 flex-col gap-6 p-6 md:gap-12">
+        <header>
+          <Barra seccion="quiz" />
+        </header>
+        <main id="contenido" className="pb-12 max-md:-mx-3">
+          <Quiz quiz={quiz} />
+        </main>
+      </div>
+    </div>
   );
 }
